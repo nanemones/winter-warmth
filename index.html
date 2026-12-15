@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2C5243">
+  <title>冬日拾暖｜想對你說的話</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --cream: #FAF5EB;
+    --paper: #FFFDF8;
+    --paper-soft: #F4EBDD;
+    --wood-tint: rgba(139, 90, 60, 0.05);
+    --warm-yellow: #F3C66E;
+    --warm-yellow-soft: #FDF1D3;
+    --caramel: #8B5A3C;
+    --caramel-dark: #4A3123;
+    --caramel-muted: #7C6657;
+    --forest: #2C5243;
+    --forest-mid: #467360;
+    --forest-soft: #E5EFE8;
+    --brick: #C76152;
+    --brick-soft: #FCEAE6;
+    --border: rgba(139, 90, 60, 0.18);
+    --shadow-sm: 0 4px 14px rgba(74, 49, 35, 0.06);
+    --shadow-md: 0 10px 28px rgba(74, 49, 35, 0.10);
+    --shadow-lg: 0 18px 46px rgba(44, 82, 67, 0.14);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --font-display: 'LXGW WenKai TC', 'Klee One', 'PingFang TC', 'Noto Serif TC', serif;
+    --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      repeating-linear-gradient(90deg, rgba(139, 90, 60, 0.018) 0px, rgba(139, 90, 60, 0.018) 2px, transparent 2px, transparent 28px),
+      radial-gradient(circle at 15% 10%, #FFF7E4 0%, #FAF5EB 48%, #EEE5D5 100%);
+    color: var(--caramel-dark);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--caramel-muted); }
+  .tiny-hint { font-size: 0.84rem; color: var(--caramel-muted); margin: 0.55rem 0 0; }
+
+  /* ================= 漂浮氛圍背景（支援減少動畫） ================= */
+  .ambient-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .ambient-particle {
+    position: absolute;
+    top: -10%;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: wwFloat var(--dur, 19s) linear var(--delay, 0s) infinite;
+    font-size: var(--size, 14px);
+    filter: drop-shadow(0 0 6px rgba(243, 198, 110, 0.4));
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 198, 110, 0.42) 0%, rgba(243, 198, 110, 0) 70%);
+    animation: wwOrb var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+  }
+  @keyframes wwFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.58; }
+    85% { opacity: 0.5; }
+    100% { transform: translate3d(var(--drift, 28px), 115vh, 0) rotate(130deg); opacity: 0; }
+  }
+  @keyframes wwOrb {
+    0% { transform: scale(0.92); opacity: 0.24; }
+    100% { transform: scale(1.14); opacity: 0.52; }
+  }
+
+  body.reduced-motion .ambient-layer { display: none; }
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  @media (prefers-reduced-motion: reduce) { .ambient-layer { display: none; } }
+
+  /* ================= 頂部導覽列 ================= */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 245, 235, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: none;
+    border: none;
+    padding: 0.2rem 0.35rem;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--forest);
+  }
+  .brand-chip:hover { background: rgba(44, 82, 67, 0.06); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-text strong { font-family: var(--font-display); font-size: 1.08rem; letter-spacing: 0.04em; }
+  .brand-text small { font-size: 0.74rem; color: var(--caramel-muted); }
+
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .icon-pill, .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--caramel-dark);
+    border-radius: 999px;
+    padding: 0.42rem 0.8rem;
+    min-height: 38px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .user-pill { padding: 0.25rem 0.85rem 0.25rem 0.28rem; }
+  .mini-avatar { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; display: inline-flex; flex-shrink: 0; }
+  .user-pill-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+
+  .network-banner {
+    position: sticky;
+    top: 56px;
+    z-index: 29;
+    background: var(--brick);
+    color: #fff;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  /* ================= 主容器 ================= */
+  .app-main {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.2rem 1rem 6rem; /* 預留底部空間避免手機鍵盤遮住輸入區 */
+  }
+  .view { animation: fadeSlideIn 0.26s ease; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= 首頁 ================= */
+  .view-landing {
+    min-height: calc(100vh - 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .landing-card {
+    width: 100%;
+    max-width: 680px;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.97) 0%, rgba(249, 242, 229, 0.97) 100%);
+    border: 1.5px solid rgba(139, 90, 60, 0.2);
+    border-radius: 32px;
+    padding: 1.5rem 1.75rem 1.8rem;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .landing-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .school-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--forest-soft);
+    color: var(--forest);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+  }
+  .text-chip {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--caramel-muted);
+    border-radius: 999px;
+    padding: 0.3rem 0.78rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hero-illustration { max-width: 420px; margin: 0.7rem auto 0.25rem; }
+  .eyebrow { font-size: 0.86rem; letter-spacing: 0.16em; color: var(--caramel); margin: 0.2rem 0; font-weight: 500; }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 3.1rem);
+    color: var(--forest);
+    margin: 0.15rem 0 0;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+    color: var(--brick);
+    margin: 0.25rem 0 1.2rem;
+    letter-spacing: 0.08em;
+  }
+  .hero-quote {
+    margin: 0 auto 1.6rem;
+    max-width: 520px;
+    background: rgba(255, 253, 248, 0.88);
+    border: 1px dashed rgba(139, 90, 60, 0.3);
+    border-radius: 20px;
+    padding: 1.15rem 1.35rem;
+    font-size: 1.02rem;
+    color: var(--caramel-dark);
+    line-height: 1.85;
+  }
+  .landing-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 1.3rem;
+    font-size: 0.83rem;
+    color: var(--caramel-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .privacy-note {
+    font-size: 0.78rem;
+    color: var(--caramel-muted);
+    max-width: 520px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ================= 按鈕（手機觸控友善 >= 44px） ================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.96rem;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 0.62rem 1.3rem;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #2C5243 0%, #3E6C59 100%);
+    color: #FFFDF8;
+    box-shadow: 0 8px 22px rgba(44, 82, 67, 0.24);
+  }
+  .btn-primary:hover:not(:disabled) { box-shadow: 0 10px 26px rgba(44, 82, 67, 0.34); transform: translateY(-1px); }
+  .btn-warm {
+    background: linear-gradient(135deg, #C76152 0%, #D97A67 100%);
+    color: #FFFDF8;
+    box-shadow: 0 6px 18px rgba(199, 97, 82, 0.24);
+  }
+  .btn-soft { background: var(--paper-soft); color: var(--caramel-dark); border-color: var(--border); }
+  .btn-soft:hover:not(:disabled) { background: var(--warm-yellow-soft); }
+  .btn-ghost { background: transparent; color: var(--caramel); border-color: var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: rgba(139, 90, 60, 0.07); }
+  .btn-danger { background: var(--brick); color: #fff; }
+  .btn-xl { min-height: 54px; padding: 0.9rem 2.4rem; font-size: 1.12rem; font-weight: 700; letter-spacing: 0.08em; }
+  .btn-sm { min-height: 38px; padding: 0.42rem 0.95rem; font-size: 0.87rem; }
+  .btn-xs { min-height: 32px; padding: 0.28rem 0.68rem; font-size: 0.8rem; }
+  .btn-block { width: 100%; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--caramel);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0.2rem 0.3rem;
+  }
+
+  /* ================= 頭像 ================= */
+  .avatar-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--warm-yellow-soft);
+    border: 2.5px solid #FFFDF8;
+    box-shadow: 0 4px 12px rgba(74, 49, 35, 0.12);
+    flex-shrink: 0;
+  }
+  .avatar-wrap img, .avatar-wrap svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-xs { width: 38px; height: 38px; }
+  .avatar-sm { width: 50px; height: 50px; }
+  .avatar-md { width: 72px; height: 72px; }
+  .avatar-lg { width: 88px; height: 88px; }
+  .avatar-xl { width: 122px; height: 122px; }
+
+  /* ================= 表單與篩選列 ================= */
+  .section-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; margin-bottom: 1.2rem; }
+  .section-title-group h2 { font-family: var(--font-display); color: var(--forest); font-size: 1.65rem; margin: 0; }
+  .section-title-group p { margin: 0.25rem 0 0; }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+    background: rgba(255, 253, 248, 0.84);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+  }
+  .search-wrap { position: relative; width: 100%; }
+  .search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+
+  .input-search, .input-text, .input-textarea, .input-select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--caramel-dark);
+    background: var(--paper);
+    border: 1.5px solid rgba(139, 90, 60, 0.24);
+    border-radius: 14px;
+    padding: 0.72rem 0.95rem;
+    min-height: 44px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .input-search { padding-left: 2.45rem; }
+  .input-search:focus, .input-text:focus, .input-textarea:focus, .input-select:focus {
+    outline: none;
+    border-color: var(--forest-mid);
+    box-shadow: 0 0 0 3px rgba(44, 82, 67, 0.12);
+  }
+  .input-textarea { resize: vertical; min-height: 122px; line-height: 1.75; }
+  .input-otp { text-align: center; letter-spacing: 0.35em; font-size: 1.4rem; font-weight: 700; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--caramel-dark);
+    border-radius: 999px;
+    padding: 0.38rem 0.9rem;
+    min-height: 36px;
+    font-size: 0.87rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+  /* ================= 14 位長老選擇格線 ================= */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+    gap: 1rem;
+  }
+  .identity-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .identity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--forest-mid); }
+  .identity-card:active { transform: scale(0.97); }
+  .identity-name { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: var(--forest); }
+
+  /* ================= 個人主頁 ================= */
+  .home-hero-card {
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF2E1 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .home-profile { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+  .avatar-edit-trigger { position: relative; background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%; }
+  .avatar-edit-badge {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--forest);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 0.14rem 0.56rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .home-greeting h2 { font-family: var(--font-display); color: var(--forest); margin: 0.1rem 0 0.25rem; font-size: clamp(1.38rem, 4vw, 1.85rem); }
+  .home-greeting p { margin: 0; }
+  .home-quick-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; padding-top: 0.85rem; border-top: 1px dashed var(--border); }
+
+  .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; margin-bottom: 1.4rem; }
+  .portal-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .portal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .portal-write { border-color: rgba(44, 82, 67, 0.24); }
+  .portal-inbox { border-color: rgba(199, 97, 82, 0.28); background: linear-gradient(135deg, #FFFDF8 0%, #FFF4EE 100%); }
+  .portal-art { width: 74px; height: 74px; flex-shrink: 0; }
+  .portal-body { flex: 1; }
+  .portal-tag { display: inline-block; font-size: 0.76rem; color: var(--caramel); background: var(--warm-yellow-soft); padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.35rem; }
+  .portal-body h3 { font-family: var(--font-display); font-size: 1.42rem; color: var(--forest); margin: 0 0 0.3rem; }
+  .portal-inbox .portal-body h3 { color: var(--brick); }
+  .portal-body p { font-size: 0.92rem; color: var(--caramel-muted); margin: 0 0 0.65rem; }
+  .portal-meta { font-size: 0.85rem; font-weight: 500; color: var(--forest-mid); }
+  .portal-go { font-size: 1.4rem; color: var(--caramel-muted); opacity: 0.55; }
+
+  /* ================= 書寫工作坊 ================= */
+  .write-top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1rem; }
+  .warmth-progress-pill {
+    background: var(--warm-yellow-soft);
+    color: var(--caramel-dark);
+    border: 1px solid rgba(243, 198, 110, 0.7);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 0.45rem;
+    background: rgba(255, 253, 248, 0.8);
+    border: 1px solid var(--border);
+    padding: 0.35rem;
+    border-radius: 18px;
+    margin-bottom: 1.1rem;
+    overflow-x: auto;
+  }
+  .mode-tab {
+    flex: 1;
+    min-width: max-content;
+    border: none;
+    background: transparent;
+    color: var(--caramel-muted);
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0.55rem 0.95rem;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+  .mode-tab.active { background: var(--forest); color: #fff; box-shadow: var(--shadow-sm); }
+
+  .notice-banner { border-radius: 16px; padding: 0.85rem 1.1rem; margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.6; }
+  .notice-warm { background: var(--warm-yellow-soft); border: 1px solid rgba(243, 198, 110, 0.72); color: var(--caramel-dark); }
+  .notice-forest { background: var(--forest-soft); border: 1px solid rgba(44, 82, 67, 0.24); color: var(--forest); }
+  .notice-danger { background: var(--brick-soft); border: 1px solid rgba(199, 97, 82, 0.32); color: #8A2D22; }
+
+  .write-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.1rem; }
+  .member-write-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+  }
+  .member-write-card.status-submitted { border-color: rgba(44, 82, 67, 0.35); background: linear-gradient(180deg, #FFFDF8 0%, #F5FBF6 100%); }
+  .member-write-card.status-draft { border-color: rgba(243, 198, 110, 0.85); background: linear-gradient(180deg, #FFFDF8 0%, #FFF9EC 100%); }
+
+  .card-member-head { display: flex; align-items: center; gap: 0.78rem; }
+  .card-member-info { flex: 1; min-width: 0; }
+  .card-member-name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--forest); }
+
+  .status-pill { font-size: 0.76rem; padding: 0.18rem 0.65rem; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+  .status-pill-empty { background: #F1EAE0; color: var(--caramel-muted); }
+  .status-pill-draft { background: var(--warm-yellow-soft); color: #8A5A10; }
+  .status-pill-submitted { background: var(--forest-soft); color: var(--forest); }
+  .status-pill-locked { background: var(--brick-soft); color: var(--brick); }
+
+  .prompt-strip {
+    background: #FBF5E9;
+    border-left: 3px solid var(--warm-yellow);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
+    color: var(--caramel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .prompt-shuffle-btn {
+    background: none;
+    border: none;
+    color: var(--forest-mid);
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    padding: 0.2rem 0.4rem;
+    border-radius: 8px;
+  }
+
+  /* 圖片上傳、順序調整與失敗重試 */
+  .photo-section { display: flex; flex-direction: column; gap: 0.55rem; }
+  .photo-thumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .photo-thumb-item {
+    position: relative;
+    width: 86px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--paper-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-thumb-box { width: 86px; height: 76px; position: relative; }
+  .photo-thumb-box img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+  .photo-thumb-loading { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--caramel-muted); text-align: center; padding: 0.25rem; }
+  .photo-remove-btn {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(45, 29, 20, 0.78);
+    color: #fff;
+    font-size: 0.74rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-order-bar {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(250, 245, 235, 0.95);
+    border-top: 1px solid var(--border);
+  }
+  .photo-order-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--caramel);
+    font-size: 0.74rem;
+    padding: 0.18rem 0;
+    cursor: pointer;
+  }
+  .photo-order-btn:disabled { opacity: 0.28; cursor: default; }
+
+  .photo-upload-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .hidden-file-input { display: none; }
+  .card-save-meta { font-size: 0.82rem; color: var(--caramel-muted); min-height: 1.25em; }
+  .card-save-meta.saving { color: var(--forest-mid); }
+  .card-save-meta.error { color: var(--brick); }
+  .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.25rem; }
+
+  /* 隨機暖語翻牌動畫 */
+  .random-stage { max-width: 640px; margin: 0 auto; perspective: 1000px; }
+  .random-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem 1.45rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: cardFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardFlipIn {
+    from { opacity: 0; transform: rotateY(-8deg) translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: rotateY(0) translateY(0) scale(1); }
+  }
+  .random-recipient { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.45rem; }
+  .random-recipient h3 { font-family: var(--font-display); font-size: 1.7rem; color: var(--forest); margin: 0.2rem 0 0; }
+  .random-prompt-box {
+    background: linear-gradient(135deg, #FDF6E5 0%, #FAF0D7 100%);
+    border: 1px dashed rgba(139, 90, 60, 0.3);
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    color: var(--caramel-dark);
+    font-size: 0.97rem;
+  }
+  .random-nav-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .random-sub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding-top: 0.45rem; border-top: 1px dashed var(--border); }
+
+  /* ================= 頭像互動裁切器 ================= */
+  .cropper-stage {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 0.85rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--forest);
+    background: var(--paper-soft);
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: var(--shadow-md);
+  }
+  .cropper-stage:active { cursor: grabbing; }
+  .cropper-stage canvas { width: 100%; height: 100%; display: block; }
+  .cropper-controls { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.8rem; }
+  .cropper-controls input[type="range"] { flex: 1; accent-color: var(--forest); }
+
+  /* ================= 我的冬日暖語信箱 ================= */
+  .inbox-hero {
+    text-align: center;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FCEEE4 100%);
+    border: 1px solid rgba(199, 97, 82, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.2rem;
+    margin-bottom: 1.4rem;
+  }
+  .inbox-hero h2 { font-family: var(--font-display); color: var(--forest); font-size: clamp(1.35rem, 4vw, 1.8rem); margin: 0.25rem 0 0.4rem; }
+
+  .sealed-box, .empty-card {
+    background: var(--paper);
+    border: 1.5px dashed rgba(139, 90, 60, 0.26);
+    border-radius: var(--radius-lg);
+    padding: 2.3rem 1.4rem;
+    text-align: center;
+    max-width: 560px;
+    margin: 1rem auto;
+    box-shadow: var(--shadow-sm);
+  }
+  .sealed-box h3, .empty-card h3 { font-family: var(--font-display); color: var(--forest); font-size: 1.42rem; margin: 0.75rem 0 0.5rem; }
+  .sealed-art { max-width: 186px; margin: 0 auto; }
+
+  .inbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.2rem; }
+  .envelope-card {
+    background: linear-gradient(160deg, #FFFDF8 0%, #FBF0DF 100%);
+    border: 1.5px solid rgba(199, 97, 82, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem 1.25rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .envelope-card.is-closed {
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 245px;
+    gap: 0.65rem;
+  }
+  .envelope-card.is-closed:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .envelope-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 68px;
+    background: linear-gradient(180deg, rgba(243, 198, 110, 0.28) 0%, rgba(243, 198, 110, 0.04) 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 0.42s ease;
+    transform-origin: top center;
+  }
+  .envelope-card.is-opening .envelope-flap { transform: rotateX(180deg); }
+  .wax-seal {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #DF7A6A 0%, #B84F41 100%);
+    color: #FFF7E8;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(184, 79, 65, 0.34);
+  }
+  .letter-opened { animation: letterReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes letterReveal {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .letter-sender-row { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; border-bottom: 1px dashed rgba(139, 90, 60, 0.22); margin-bottom: 0.85rem; }
+  .letter-body-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 1.02rem;
+    line-height: 1.88;
+    color: var(--caramel-dark);
+    margin: 0 0 0.9rem;
+    animation: textFloatIn 0.7s ease;
+  }
+  @keyframes textFloatIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .letter-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin-bottom: 0.9rem; }
+  .letter-photo-frame { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--paper-soft); border: 1px solid var(--border); cursor: zoom-in; }
+  .letter-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .letter-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid rgba(139, 90, 60, 0.12); font-size: 0.83rem; color: var(--caramel-muted); }
+
+  /* ================= 管理員後台專用樣式 ================= */
+  .admin-login-card {
+    max-width: 470px;
+    margin: 2.2rem auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .admin-badge { display: inline-block; background: var(--forest); color: #fff; font-size: 0.78rem; padding: 0.2rem 0.72rem; border-radius: 999px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+  .stat-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+  .stat-label { font-size: 0.84rem; color: var(--caramel-muted); }
+  .stat-value { font-size: 1.85rem; font-weight: 700; color: var(--forest); line-height: 1.25; margin-top: 0.18rem; }
+  .stat-sub { font-size: 0.78rem; color: var(--caramel-muted); margin-top: 0.15rem; }
+
+  .admin-panel-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); margin-bottom: 1rem; }
+  .admin-panel-card h3 { font-family: var(--font-display); color: var(--forest); margin: 0 0 0.85rem; font-size: 1.2rem; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+  .field-label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 500; color: var(--caramel-dark); }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.68rem 0.88rem; background: var(--cream); border-radius: 12px; border: 1px solid var(--border); }
+  .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--forest); cursor: pointer; flex-shrink: 0; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--paper); }
+  .data-table th, .data-table td { padding: 0.62rem 0.72rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .data-table th { background: var(--forest-soft); color: var(--forest); font-weight: 600; }
+
+  .matrix-cell { text-align: center !important; min-width: 34px; font-size: 0.8rem; }
+  .matrix-self { background: #F1ECE3; color: #BBB; }
+  .matrix-submitted { background: #E3F2E7; color: #2C5243; font-weight: 700; }
+  .matrix-draft { background: #FDF3D7; color: #9A6412; }
+
+  .qr-box { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .qr-canvas-frame { background: #fff; padding: 12px; border-radius: 16px; border: 1px solid var(--border); display: inline-flex; box-shadow: var(--shadow-sm); }
+
+  /* ================= 彈窗、燈箱、Toast ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(34, 24, 18, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.55rem;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-sm { max-width: 440px; }
+  .modal-md { max-width: 640px; }
+  .modal-close {
+    position: absolute; top: 0.85rem; right: 0.85rem;
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: var(--paper-soft); color: var(--caramel-dark); font-size: 1rem; cursor: pointer;
+  }
+  .auth-member-preview { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1rem; }
+  .auth-member-preview h3 { font-family: var(--font-display); color: var(--forest); margin: 0.55rem 0 0.15rem; font-size: 1.5rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.15rem; flex-wrap: wrap; }
+
+  .lightbox-inner { position: relative; max-width: 94vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; }
+  .lightbox-inner img { max-width: 92vw; max-height: 80vh; border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); background: #fff; }
+  .lightbox-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; color: var(--caramel-dark); font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow-md); }
+  .lightbox-caption { color: #FAF5EB; font-size: 0.88rem; margin-top: 0.6rem; }
+
+  .stack-sm { display: flex; flex-direction: column; gap: 0.55rem; }
+  .stack-md { display: flex; flex-direction: column; gap: 0.9rem; }
+  .form-error { color: var(--brick); font-size: 0.88rem; margin: 0; line-height: 1.5; }
+
+  .toast-container {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(92vw, 420px);
+    pointer-events: none;
+  }
+  .toast { background: rgba(44, 82, 67, 0.96); color: #FFFDF8; padding: 0.75rem 1.05rem; border-radius: 14px; box-shadow: var(--shadow-md); font-size: 0.92rem; text-align: center; }
+  .toast.toast-error { background: rgba(186, 73, 59, 0.97); }
+  .toast.toast-warm { background: rgba(124, 79, 51, 0.97); }
+
+  /* ================= 個人冬日回憶冊（預覽與列印） ================= */
+  .memory-book-overlay { position: fixed; inset: 0; z-index: 75; background: var(--cream); overflow-y: auto; padding: 1.5rem 1rem 3rem; }
+  .memory-book-toolbar { max-width: 780px; margin: 0 auto 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--border); padding: 0.85rem 1.1rem; border-radius: 16px; }
+  .memory-book-sheet { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.35rem; }
+  .book-cover {
+    background: linear-gradient(155deg, #2C5243 0%, #3F6D59 100%);
+    color: #FAF5EB;
+    border-radius: 26px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    page-break-after: always;
+  }
+  .book-cover h1 { font-family: var(--font-display); font-size: 2.15rem; margin: 0.6rem 0 0.3rem; }
+  .book-entry { background: var(--paper); border: 1px solid var(--border); border-radius: 20px; padding: 1.45rem; page-break-inside: avoid; }
+
+  @media print {
+    body > *:not(#memory-book-overlay) { display: none !important; }
+    #memory-book-overlay { position: static !important; display: block !important; padding: 0 !important; background: #fff !important; }
+    .memory-book-toolbar { display: none !important; }
+    .book-cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .hide-xs { display: none; }
+    .landing-card { padding: 1.25rem 1.1rem 1.45rem; border-radius: 24px; }
+    .identity-grid { grid-template-columns: repeat(2, 1fr); gap: 0.78rem; }
+    .write-cards-grid, .inbox-grid { grid-template-columns: 1fr; }
+    .random-nav-actions { grid-template-columns: 1fr; }
+    .portal-card { flex-direction: column; text-align: center; }
+    .portal-go { display: none; }
+  }
+</style>
+
+<script>window.__GAS_API_URL__ = "https://script.google.com/macros/s/AKfycbyr7Y6ei1WvylStARuehlEAzZHraOZWNPZrMZoPGQ2TOI4whsbU9xUZ4EitGJBGZD68wg/exec";</script>
+
+</head>
+<body>
+  <!-- 柔和冬日漂浮氛圍層 -->
+  <div id="ambient-layer" class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- 頂部導覽列 -->
+  <header id="app-header" class="app-header hidden">
+    <div class="header-inner">
+      <button type="button" class="brand-chip" id="btn-header-home" title="回到主頁">
+        <span id="header-brand-icon"></span>
+        <span class="brand-text">
+          <strong id="header-title">冬日拾暖</strong>
+          <small id="header-theme-sub">和平魔法森林 冬至慶典</small>
+        </span>
+      </button>
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="btn-toggle-motion" aria-pressed="false" title="切換柔和動畫">
+          <span>✨</span>
+          <span class="hide-xs" id="motion-label">減少動畫</span>
+        </button>
+        <button type="button" class="user-pill hidden" id="btn-header-profile" title="個人主頁">
+          <span class="mini-avatar" id="header-avatar"></span>
+          <span class="user-pill-name" id="header-user-name"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 網路連線提示條 -->
+  <div id="network-banner" class="network-banner hidden" role="status" aria-live="polite"></div>
+
+  <main class="app-main">
+    <!-- ================= 視圖 1：首頁 ================= -->
+    <section id="view-landing" class="view view-landing">
+      <div class="landing-card">
+        <div class="landing-top-bar">
+          <span class="school-pill" id="landing-theme-pill">和平魔法森林 冬至慶典</span>
+          <button type="button" class="text-chip" id="btn-landing-motion">✨ 減少動畫</button>
+        </div>
+
+        <div class="hero-illustration" id="hero-forest-svg" aria-hidden="true"></div>
+
+        <p class="eyebrow" id="landing-spirit">傳承暖意，讓愛延續</p>
+        <h1 class="hero-title" id="landing-title">冬日拾暖</h1>
+        <p class="hero-subtitle">想對你說的話</p>
+
+        <blockquote class="hero-quote" id="landing-intro-quote">
+          「這個冬天，我們一起經歷了好多事情。有沒有一句感謝、一段回憶，或是一份祝福，想留給某個人？」
+        </blockquote>
+
+        <div style="margin-bottom:0.6rem;">
+          <button type="button" class="btn btn-primary btn-xl" id="btn-start-warmth">
+            <span>開始拾暖</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="tiny-hint hidden" id="landing-resume-hint"></p>
+        </div>
+
+        <footer class="landing-footer">
+          <p class="privacy-note">
+            隱私說明：長老之間僅能閱讀自己收到（且已揭曉）與自己寫出的留言，無法查看他人的私人信箱或電子郵件；本平台活動管理員與試算表擁有者皆為赫曼陸龜，基於系統維護與備份需求，仍可能具有底層資料庫存取權限。
+          </p>
+          <div>
+            <span id="landing-year-label">和平實驗國民小學 · 115冬</span>
+            <span> · </span>
+            <a id="link-admin-console" class="link-btn" href="admin.html">管理員後台（赫曼陸龜）</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ================= 視圖 2：14 位長老成員選擇 ================= -->
+    <section id="view-identity" class="view hidden">
+      <div class="section-header">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-identity-back">← 返回首頁</button>
+        <div class="section-title-group">
+          <h2>請選擇你的長老身分</h2>
+          <p class="muted">點選自己的森林動物頭像；首次進入可綁定專屬電子郵件，已綁定長老直接驗證登入。</p>
+        </div>
+      </div>
+
+      <div id="identity-grid" class="identity-grid"></div>
+    </section>
+
+    <!-- ================= 視圖 3：個人主頁 ================= -->
+    <section id="view-home" class="view hidden">
+      <div class="home-hero-card">
+        <div class="home-profile">
+          <button type="button" class="avatar-edit-trigger" id="btn-home-avatar" title="編輯個人頭像">
+            <span class="avatar-lg" id="home-avatar"></span>
+            <span class="avatar-edit-badge">更換頭像</span>
+          </button>
+          <div class="home-greeting">
+            <p class="eyebrow" id="home-theme-eyebrow">和平魔法森林 冬至慶典</p>
+            <h2 id="home-welcome-title">歡迎回到冬日拾暖</h2>
+            <p class="muted">把這個冬天的感謝、回憶與祝福，輕輕寫進信封裡，讓愛延續。</p>
+          </div>
+        </div>
+        <div class="home-quick-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-home-edit-avatar">🖼️ 編輯個人頭像</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-home-view-drafts">✎ 查看草稿</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btn-home-view-sent">💌 查看已送出的留言</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-home-to-landing">🏠 返回首頁</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-home-logout">🚪 登出</button>
+        </div>
+      </div>
+
+      <div class="portal-grid">
+        <button type="button" class="portal-card portal-write" id="btn-enter-write">
+          <div class="portal-art" id="portal-write-art" aria-hidden="true"></div>
+          <div class="portal-body">
+            <span class="portal-tag">寫給其他長老</span>
+            <h3>我想對你說</h3>
+            <p>選擇夥伴，寫下想對他說的話，也可以附上這個冬天一起拍的照片。</p>
+            <div class="portal-meta" id="portal-write-meta">載入中…</div>
+          </div>
+          <span class="portal-go" aria-hidden="true">→</span>
+        </button>
+
+        <button type="button" class="portal-card portal-inbox" id="btn-enter-inbox">
+          <div class="portal-art" id="portal-inbox-art" aria-hidden="true"></div>
+          <div class="portal-body">
+            <span class="portal-tag">我的冬日暖語信箱</span>
+            <h3>有人想對我說</h3>
+            <p>閱讀其他夥伴寫給自己的話，珍藏屬於這個冬天的溫暖回憶。</p>
+            <div class="portal-meta" id="portal-inbox-meta">載入中…</div>
+          </div>
+          <span class="portal-go" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 視圖 4：留言書寫工作坊（全覽 / 隨機） ================= -->
+    <section id="view-write" class="view hidden">
+      <div class="write-top-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-write-back">← 返回主頁</button>
+        <div class="btn-row">
+          <div class="warmth-progress-pill" id="write-progress-pill">✨ 你已經留下了 0 份暖語</div>
+          <button type="button" class="btn btn-warm btn-sm hidden" id="btn-open-batch-submit">📨 一次送出多筆</button>
+        </div>
+      </div>
+
+      <div id="write-closed-banner" class="notice-banner notice-warm hidden"></div>
+
+      <div class="mode-tabs" role="tablist" aria-label="書寫模式">
+        <button type="button" class="mode-tab active" data-mode="full" role="tab">📋 全覽書寫</button>
+        <button type="button" class="mode-tab" data-mode="random" role="tab">🎲 隨機暖語</button>
+      </div>
+
+      <!-- 模式 A：全覽書寫 -->
+      <div id="panel-full-mode">
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="write-search" class="input-search" placeholder="搜尋長老名稱…" autocomplete="off">
+          </div>
+          <div class="chip-row" id="write-status-filters">
+            <button type="button" class="chip active" data-status="all">全部長老</button>
+            <button type="button" class="chip" data-status="empty">尚未留言</button>
+            <button type="button" class="chip" data-status="draft">草稿</button>
+            <button type="button" class="chip" data-status="submitted">已送出</button>
+          </div>
+        </div>
+
+        <div id="write-cards-grid" class="write-cards-grid"></div>
+        <div id="write-empty-state" class="empty-card hidden">
+          <p id="write-empty-text">這個篩選條件下目前沒有長老喔。</p>
+        </div>
+      </div>
+
+      <!-- 模式 B：隨機暖語 -->
+      <div id="panel-random-mode" class="hidden">
+        <div id="random-stage" class="random-stage"></div>
+      </div>
+    </section>
+
+    <!-- ================= 視圖 5：我的冬日暖語信箱 ================= -->
+    <section id="view-inbox" class="view hidden">
+      <div class="write-top-bar">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-inbox-back">← 返回主頁</button>
+        <div class="hidden" id="inbox-export-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-open-memory-book">📖 個人冬日回憶冊（列印／存 PDF）</button>
+        </div>
+      </div>
+      <div id="inbox-content"></div>
+    </section>
+  </main>
+
+  <!-- ================= 彈窗 1：首次電子郵件綁定 & 後續登入 ================= -->
+  <div id="modal-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="modal-auth" aria-label="關閉">✕</button>
+      <div class="auth-member-preview">
+        <span class="avatar-lg" id="auth-modal-avatar"></span>
+        <h3 id="auth-modal-title">長老身分驗證</h3>
+        <p class="muted" id="auth-modal-subtitle" style="margin:0;"></p>
+      </div>
+      <div id="auth-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 2：個人頭像上傳、互動裁切與預設切換 ================= -->
+  <div id="modal-avatar" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="modal-avatar" aria-label="關閉">✕</button>
+      <h3 id="avatar-modal-title" style="margin-top:0; font-family:var(--font-display); color:var(--forest);">編輯個人頭像</h3>
+      <p class="muted" id="avatar-modal-desc" style="margin-top:0; font-size:0.9rem;">你可以繼續使用可愛動物插圖，或上傳自己的照片並裁切預覽。</p>
+
+      <!-- 一般預覽態 -->
+      <div id="avatar-preview-mode" style="text-align:center;">
+        <div style="margin:0.8rem auto 1rem;">
+          <span class="avatar-xl" id="avatar-current-preview"></span>
+        </div>
+        <input type="file" id="avatar-file-input" accept="image/*" class="hidden-file-input">
+        <div class="stack-sm">
+          <button type="button" class="btn btn-primary btn-block" id="btn-avatar-pick">📷 從相簿選擇或拍攝照片</button>
+          <button type="button" class="btn btn-soft btn-block hidden" id="btn-avatar-remove">🌿 恢復預設可愛動物頭像</button>
+          <button type="button" class="btn btn-ghost btn-block hidden" id="btn-avatar-skip-first">先使用預設動物頭像，直接進入主頁 →</button>
+        </div>
+      </div>
+
+      <!-- 裁切預覽態 -->
+      <div id="avatar-crop-mode" class="hidden">
+        <div class="cropper-stage" id="cropper-stage">
+          <canvas id="cropper-canvas" width="320" height="320"></canvas>
+        </div>
+        <p class="tiny-hint" style="text-align:center; margin:0 0 0.55rem;">拖曳圖片調整位置，或滑動下方拉桿縮放</p>
+        <div class="cropper-controls">
+          <span style="font-size:0.85rem;">縮放</span>
+          <input type="range" id="cropper-zoom" min="1" max="3" step="0.05" value="1">
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-crop-cancel">重新選擇</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-crop-upload">✓ 確認裁切並上傳</button>
+        </div>
+      </div>
+
+      <p class="tiny-hint" id="avatar-upload-status" style="text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 3：一次送出多筆留言確認 ================= -->
+  <div id="modal-batch-submit" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" data-close-modal="modal-batch-submit" aria-label="關閉">✕</button>
+      <h3 style="margin-top:0; font-family:var(--font-display); color:var(--forest);">📨 一次送出多筆暖語</h3>
+      <p class="muted" style="font-size:0.9rem;">請勾選確定要送出的長老名單（空白留言不會列入）：</p>
+      <div id="batch-submit-list" class="stack-sm" style="max-height:280px; overflow-y:auto; margin:0.8rem 0;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-batch-submit">取消</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-batch-submit">確認送出所選暖語</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 4：圖片放大檢視 ================= -->
+  <div id="modal-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="放大檢視照片">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" data-close-modal="modal-lightbox" aria-label="關閉">✕</button>
+      <img id="lightbox-img" src="" alt="放大檢視照片">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ================= 彈窗 5：共用確認對話框 ================= -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <h3 id="confirm-title" style="margin-top:0; font-family:var(--font-display); color:var(--forest);">請確認</h3>
+      <p id="confirm-message" class="muted"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-confirm-cancel">取消</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-ok">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 個人冬日回憶冊列印專屬層 -->
+  <div id="memory-book-overlay" class="memory-book-overlay hidden" aria-hidden="true"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <canvas id="helper-canvas" class="hidden"></canvas>
+
+  <script>
+/**
+ * 冬日拾暖｜想對你說的話
+ * Avatars.html — 14 位正式長老統一畫風繪本感 SVG 動物頭像、森林插畫與安全跳脫工具
+ * （絕不使用不同風格的 Emoji 作為正式預設頭像）
+ */
+(function(global) {
+  'use strict';
+
+  function escapeHtml(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // 共用柔和眼頰與外框輔助（維持全 14 隻動物高度一致的溫暖繪本畫風）
+  function wrapPortrait(bg, innerSvg) {
+    return (
+      '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+        '<circle cx="50" cy="50" r="48" fill="' + bg + '"/>' +
+        '<circle cx="50" cy="50" r="44" fill="none" stroke="#8B5A3C" stroke-opacity="0.16" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+        innerSvg +
+      '</svg>'
+    );
+  }
+
+  const ANIMAL_SVGS = {
+    // M001 獨角獸
+    '獨角獸': wrapPortrait('#F5ECF7', `
+      <path d="M29 36 Q24 22 36 28 Z" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M71 36 Q76 22 64 28 Z" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44 29 L50 8 L56 29 Z" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M46 23 L54 21 M47.5 17 L52.5 15.5" stroke="#FFFDF8" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M35 30 Q43 22 50 28 Q58 21 66 31 Q62 39 50 37 Q38 39 35 30 Z" fill="#E397A8"/>
+      <ellipse cx="50" cy="56" rx="24" ry="23" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="64" rx="15" ry="11" fill="#FBEAE4"/>
+      <circle cx="40" cy="51" r="2.8" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.8" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4.2" ry="2.6" fill="#F1A7A0" opacity="0.7"/>
+      <ellipse cx="67" cy="58" rx="4.2" ry="2.6" fill="#F1A7A0" opacity="0.7"/>
+      <circle cx="45" cy="62" r="1.4" fill="#8B5A3C"/><circle cx="55" cy="62" r="1.4" fill="#8B5A3C"/>
+      <path d="M44 68 Q50 72 56 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M002 橘貓（橘色貓咪）
+    '橘色貓咪': wrapPortrait('#FDF0DC', `
+      <polygon points="24,44 27,20 44,32" fill="#E89A4F" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="29,39 31,26 40,33" fill="#F7C2B6"/>
+      <polygon points="76,44 73,20 56,32" fill="#E89A4F" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="71,39 69,26 60,33" fill="#F7C2B6"/>
+      <ellipse cx="50" cy="56" rx="27" ry="23" fill="#F2AE63" stroke="#5A3E32" stroke-width="2"/>
+      <path d="M50 34 V43 M43 36 L45 43 M57 36 L55 43" stroke="#C76B2C" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="65" rx="14" ry="10" fill="#FFF7EB"/>
+      <circle cx="39" cy="53" r="3" fill="#4A3123"/><circle cx="38" cy="52" r="1" fill="#fff"/>
+      <circle cx="61" cy="53" r="3" fill="#4A3123"/><circle cx="60" cy="52" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="59" rx="4" ry="2.4" fill="#E99686" opacity="0.65"/>
+      <ellipse cx="68" cy="59" rx="4" ry="2.4" fill="#E99686" opacity="0.65"/>
+      <polygon points="47,59 53,59 50,62.5" fill="#D9726A"/>
+      <path d="M44 65 Q47 68 50 64 Q53 68 56 65" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M20 57 L31 59 M19 63 L31 63 M80 57 L69 59 M81 63 L69 63" stroke="#7C5338" stroke-width="1.5" stroke-linecap="round"/>
+    `),
+
+    // M003 水鹿
+    '水鹿': wrapPortrait('#E8F0E5', `
+      <path d="M36 33 L30 14 M32 23 L23 19 M33 19 L39 14" stroke="#7A5237" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M64 33 L70 14 M68 23 L77 19 M67 19 L61 14" stroke="#7A5237" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <ellipse cx="26" cy="41" rx="9" ry="5" transform="rotate(-22 26 41)" fill="#B58258" stroke="#5A3E32" stroke-width="1.8"/>
+      <ellipse cx="74" cy="41" rx="9" ry="5" transform="rotate(22 74 41)" fill="#B58258" stroke="#5A3E32" stroke-width="1.8"/>
+      <ellipse cx="50" cy="56" rx="23" ry="24" fill="#C49166" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="13" ry="11" fill="#F8EBD7"/>
+      <circle cx="40" cy="51" r="2.9" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.9" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="67" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="50" cy="61" rx="4.5" ry="3.2" fill="#4A3123"/>
+      <path d="M45 68 Q50 72 55 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M004 狸貓（森林狸貓／貉：圓潤暖棕毛色、頭頂招牌小綠葉、柔和雙頰斑紋，絕非黑眼罩浣熊）
+    '狸貓': wrapPortrait('#F3ECE0', `
+      <circle cx="29" cy="34" r="8.5" fill="#9E734E" stroke="#533928" stroke-width="2"/>
+      <circle cx="29" cy="34" r="4" fill="#6B472E"/>
+      <circle cx="71" cy="34" r="8.5" fill="#9E734E" stroke="#533928" stroke-width="2"/>
+      <circle cx="71" cy="34" r="4" fill="#6B472E"/>
+      <ellipse cx="50" cy="57" rx="27" ry="23" fill="#B98D63" stroke="#533928" stroke-width="2"/>
+      <!-- 狸貓柔和茶棕額頭與臉頰毛色（無浣熊黑眼罩） -->
+      <path d="M27 52 Q36 42 50 47 Q64 42 73 52 Q70 73 50 76 Q30 73 27 52 Z" fill="#E9D6BE"/>
+      <ellipse cx="37" cy="54" rx="6.2" ry="5.5" fill="#8C623F" opacity="0.58"/>
+      <ellipse cx="63" cy="54" rx="6.2" ry="5.5" fill="#8C623F" opacity="0.58"/>
+      <ellipse cx="50" cy="65" rx="12" ry="9" fill="#FFF8EE"/>
+      <circle cx="38.5" cy="53" r="2.9" fill="#3B2518"/><circle cx="37.5" cy="52" r="1" fill="#fff"/>
+      <circle cx="61.5" cy="53" r="2.9" fill="#3B2518"/><circle cx="60.5" cy="52" r="1" fill="#fff"/>
+      <ellipse cx="30" cy="61" rx="3.8" ry="2.2" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="70" cy="61" rx="3.8" ry="2.2" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="60.5" rx="3.8" ry="2.8" fill="#533928"/>
+      <path d="M45 66.5 Q50 70.5 55 66.5" fill="none" stroke="#533928" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 森林狸貓招牌頭頂小綠葉 -->
+      <path d="M50 34 C46 24, 57 18, 63 24 C60 31, 54 34, 50 34 Z" fill="#5B8F63" stroke="#2C5243" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M50 34 Q55 28 60 25" fill="none" stroke="#C9E3C5" stroke-width="1.2" stroke-linecap="round"/>
+    `),
+
+    // M005 花栗鼠
+    '花栗鼠': wrapPortrait('#FCEEE0', `
+      <ellipse cx="31" cy="32" rx="7" ry="9" fill="#C98A55" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="69" cy="32" rx="7" ry="9" fill="#C98A55" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="56" rx="26" ry="23" fill="#D99B66" stroke="#5A3E32" stroke-width="2"/>
+      <path d="M50 33 V44" stroke="#6E4429" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M38 35 Q41 42 43 45 M62 35 Q59 42 57 45" stroke="#FAF2E4" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="62" rx="10" ry="8" fill="#FBEBD6"/>
+      <ellipse cx="66" cy="62" rx="10" ry="8" fill="#FBEBD6"/>
+      <ellipse cx="50" cy="64" rx="12" ry="9" fill="#FFF8EE"/>
+      <circle cx="39" cy="51" r="2.9" fill="#4A3123"/><circle cx="38" cy="50" r="1" fill="#fff"/>
+      <circle cx="61" cy="51" r="2.9" fill="#4A3123"/><circle cx="60" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="59" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="68" cy="59" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="59" rx="3.5" ry="2.6" fill="#6E4429"/>
+      <path d="M45 65 Q50 69 55 65" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M006 灰狼
+    '灰狼': wrapPortrait('#E7EDF0', `
+      <polygon points="24,45 28,17 44,33" fill="#8C979E" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="29,40 31,24 40,34" fill="#DCE3E7"/>
+      <polygon points="76,45 72,17 56,33" fill="#8C979E" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="71,40 69,24 60,34" fill="#DCE3E7"/>
+      <path d="M23 58 Q22 33 50 33 Q78 33 77 58 L81 63 L72 67 Q66 79 50 79 Q34 79 28 67 L19 63 Z" fill="#9BA6AD" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 61 Q38 52 50 56 Q62 52 69 61 Q66 78 50 78 Q34 78 31 61 Z" fill="#F4F6F7"/>
+      <circle cx="39" cy="50" r="2.9" fill="#3E3834"/><circle cx="38" cy="49" r="1" fill="#F3C66E"/>
+      <circle cx="61" cy="50" r="2.9" fill="#3E3834"/><circle cx="60" cy="49" r="1" fill="#F3C66E"/>
+      <polygon points="46,61 54,61 50,66" fill="#3D464C"/>
+      <path d="M44 70 Q50 73.5 56 70" fill="none" stroke="#465056" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M007 赫曼陸龜
+    '赫曼陸龜': wrapPortrait('#E3EFE6', `
+      <path d="M20 62 C20 28, 72 28, 72 62 Z" fill="#5D7D5B" stroke="#3B4F3B" stroke-width="2"/>
+      <path d="M30 58 C33 40, 59 40, 62 58" fill="none" stroke="#E8BF6B" stroke-width="2.6"/>
+      <path d="M39 39 L46 49 L53 39" fill="none" stroke="#E8BF6B" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="18" y="59" width="56" height="8" rx="4" fill="#3F6652" stroke="#3B4F3B" stroke-width="1.8"/>
+      <circle cx="72" cy="51" r="14" fill="#9BB88E" stroke="#3B4F3B" stroke-width="2"/>
+      <circle cx="76" cy="48" r="2.6" fill="#2E3B2F"/><circle cx="75.2" cy="47.2" r="0.9" fill="#fff"/>
+      <ellipse cx="79" cy="54" rx="3.2" ry="2" fill="#E99B8E" opacity="0.78"/>
+      <path d="M72 56 Q76 59 80 56" fill="none" stroke="#2E3B2F" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M58 58 Q68 65 79 60" stroke="#C76152" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M62 61 L58 74" stroke="#C76152" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="31" cy="70" rx="7" ry="4.8" fill="#89A87E" stroke="#3B4F3B" stroke-width="1.8"/>
+      <ellipse cx="56" cy="70" rx="7" ry="4.8" fill="#89A87E" stroke="#3B4F3B" stroke-width="1.8"/>
+    `),
+
+    // M008 鱷魚
+    '鱷魚': wrapPortrait('#E2F0E8', `
+      <circle cx="37" cy="36" r="9" fill="#6FA378" stroke="#36573D" stroke-width="2"/>
+      <circle cx="63" cy="36" r="9" fill="#6FA378" stroke="#36573D" stroke-width="2"/>
+      <circle cx="37" cy="36" r="4" fill="#FFFDF8"/><circle cx="37" cy="36" r="2.2" fill="#2A3E2E"/>
+      <circle cx="63" cy="36" r="4" fill="#FFFDF8"/><circle cx="63" cy="36" r="2.2" fill="#2A3E2E"/>
+      <rect x="20" y="42" width="60" height="33" rx="16" fill="#7DB386" stroke="#36573D" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="22" ry="9" fill="#DDF0CE"/>
+      <circle cx="39" cy="51" r="2" fill="#36573D"/><circle cx="61" cy="51" r="2" fill="#36573D"/>
+      <ellipse cx="29" cy="56" rx="4" ry="2.4" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="71" cy="56" rx="4" ry="2.4" fill="#E99B8E" opacity="0.65"/>
+      <path d="M31 61 Q50 69 69 61" fill="none" stroke="#36573D" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="39,63 42,67 45,64" fill="#FFFDF8"/>
+      <polygon points="55,64 58,67 61,63" fill="#FFFDF8"/>
+    `),
+
+    // M009 台灣黑熊（招牌胸前白色 V 字領）
+    '台灣黑熊': wrapPortrait('#EAE6DF', `
+      <circle cx="28" cy="30" r="10" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <circle cx="28" cy="30" r="4.8" fill="#7D6B62"/>
+      <circle cx="72" cy="30" r="10" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <circle cx="72" cy="30" r="4.8" fill="#7D6B62"/>
+      <path d="M24 84 Q24 67 50 67 Q76 67 76 84 Z" fill="#3A3837"/>
+      <path d="M38 72 L50 82 L62 72" fill="none" stroke="#FFFDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="52" rx="26" ry="22" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <ellipse cx="50" cy="59" rx="12" ry="9" fill="#E6D2BC"/>
+      <circle cx="39" cy="48" r="2.7" fill="#FFFDF8"/><circle cx="39" cy="48" r="1.6" fill="#1F1D1D"/>
+      <circle cx="61" cy="48" r="2.7" fill="#FFFDF8"/><circle cx="61" cy="48" r="1.6" fill="#1F1D1D"/>
+      <ellipse cx="32" cy="55" rx="4" ry="2.4" fill="#E99B8E" opacity="0.6"/>
+      <ellipse cx="68" cy="55" rx="4" ry="2.4" fill="#E99B8E" opacity="0.6"/>
+      <ellipse cx="50" cy="56" rx="4.2" ry="3" fill="#242222"/>
+      <path d="M45 62 Q50 65.5 55 62" fill="none" stroke="#4A3123" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M010 刺蝟
+    '刺蝟': wrapPortrait('#F7EFE3', `
+      <path d="M18 58 L16 44 L26 39 L24 27 L36 28 L42 18 L50 24 L58 18 L64 28 L76 27 L74 39 L84 44 L82 58 Z" fill="#8C654A" stroke="#533928" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="59" rx="25" ry="20" fill="#F8E9D4" stroke="#533928" stroke-width="2"/>
+      <circle cx="29" cy="45" r="5.5" fill="#DFC3A6" stroke="#533928" stroke-width="1.8"/>
+      <circle cx="71" cy="45" r="5.5" fill="#DFC3A6" stroke="#533928" stroke-width="1.8"/>
+      <circle cx="40" cy="55" r="2.9" fill="#4A3123"/><circle cx="39" cy="54" r="1" fill="#fff"/>
+      <circle cx="60" cy="55" r="2.9" fill="#4A3123"/><circle cx="59" cy="54" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="62" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="67" cy="62" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <circle cx="50" cy="61" r="3.4" fill="#533928"/>
+      <path d="M45 67 Q50 71 55 67" fill="none" stroke="#533928" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M011 小雨蛙
+    '小雨蛙': wrapPortrait('#E5F3E6', `
+      <circle cx="35" cy="36" r="10.5" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <circle cx="65" cy="36" r="10.5" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <ellipse cx="50" cy="57" rx="28" ry="21" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="18" ry="9" fill="#E7F6D5"/>
+      <circle cx="35" cy="36" r="4.8" fill="#FFFDF8"/><circle cx="35" cy="36" r="2.7" fill="#2A3E26"/><circle cx="34" cy="35" r="0.9" fill="#fff"/>
+      <circle cx="65" cy="36" r="4.8" fill="#FFFDF8"/><circle cx="65" cy="36" r="2.7" fill="#2A3E26"/><circle cx="64" cy="35" r="0.9" fill="#fff"/>
+      <ellipse cx="31" cy="58" rx="4.5" ry="2.8" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="69" cy="58" rx="4.5" ry="2.8" fill="#F0A197" opacity="0.72"/>
+      <path d="M39 58 Q50 66 61 58" fill="none" stroke="#3F6638" stroke-width="2" stroke-linecap="round"/>
+    `),
+
+    // M012 羽龍（帶有羽毛或翅膀的龍）
+    '帶有羽毛或翅膀的龍': wrapPortrait('#E3F1EE', `
+      <path d="M26 56 Q8 38 18 26 Q26 34 31 44 Z" fill="#F3C66E" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M74 56 Q92 38 82 26 Q74 34 69 44 Z" fill="#F3C66E" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M37 32 L32 16 L44 28 Z" fill="#E8B85C" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M63 32 L68 16 L56 28 Z" fill="#E8B85C" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="55" rx="23" ry="22" fill="#5CA395" stroke="#2D524B" stroke-width="2"/>
+      <ellipse cx="50" cy="65" rx="14" ry="10" fill="#F8ECCB"/>
+      <circle cx="40" cy="50" r="3" fill="#243B36"/><circle cx="39" cy="49" r="1" fill="#F3C66E"/>
+      <circle cx="60" cy="50" r="3" fill="#243B36"/><circle cx="59" cy="49" r="1" fill="#F3C66E"/>
+      <ellipse cx="33" cy="57" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.7"/>
+      <ellipse cx="67" cy="57" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.7"/>
+      <circle cx="46" cy="59" r="1.4" fill="#2D524B"/><circle cx="54" cy="59" r="1.4" fill="#2D524B"/>
+      <path d="M43 65 Q50 70 57 65" fill="none" stroke="#2D524B" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M013 河狸
+    '河狸': wrapPortrait('#F5EBDF', `
+      <circle cx="29" cy="35" r="7.5" fill="#8C5C3E" stroke="#4F3322" stroke-width="2"/>
+      <circle cx="71" cy="35" r="7.5" fill="#8C5C3E" stroke="#4F3322" stroke-width="2"/>
+      <ellipse cx="50" cy="56" rx="26" ry="23" fill="#A6714E" stroke="#4F3322" stroke-width="2"/>
+      <ellipse cx="42" cy="63" rx="9" ry="7.5" fill="#F7E7D2"/>
+      <ellipse cx="58" cy="63" rx="9" ry="7.5" fill="#F7E7D2"/>
+      <rect x="45.5" y="65" width="4.2" height="7" rx="1.4" fill="#FFFDF8" stroke="#4F3322" stroke-width="1.4"/>
+      <rect x="50.3" y="65" width="4.2" height="7" rx="1.4" fill="#FFFDF8" stroke="#4F3322" stroke-width="1.4"/>
+      <circle cx="39" cy="50" r="2.9" fill="#3B2518"/><circle cx="38" cy="49" r="1" fill="#fff"/>
+      <circle cx="61" cy="50" r="2.9" fill="#3B2518"/><circle cx="60" cy="49" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="68" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="58" rx="4.5" ry="3.2" fill="#4F3322"/>
+    `),
+
+    // M014 袋鼠
+    '袋鼠': wrapPortrait('#FBF0DF', `
+      <ellipse cx="34" cy="24" rx="7" ry="15" transform="rotate(-14 34 24)" fill="#D29A67" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="34" cy="25" rx="3.4" ry="9" transform="rotate(-14 34 25)" fill="#F7D3C5"/>
+      <ellipse cx="66" cy="24" rx="7" ry="15" transform="rotate(14 66 24)" fill="#D29A67" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="66" cy="25" rx="3.4" ry="9" transform="rotate(14 66 25)" fill="#F7D3C5"/>
+      <ellipse cx="50" cy="57" rx="23" ry="23" fill="#DCA573" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="13" ry="11" fill="#FAF0E1"/>
+      <circle cx="40" cy="51" r="2.9" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.9" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4" ry="2.4" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="67" cy="58" rx="4" ry="2.4" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="50" cy="61" rx="4.6" ry="3.2" fill="#5A3E32"/>
+      <path d="M45 68 Q50 71.5 55 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M015 大熊（溫暖厚實的焦糖棕森林大熊，與台灣黑熊清楚區隔）
+    '大熊': wrapPortrait('#F5E9D8', `
+      <circle cx="26" cy="30" r="11" fill="#9E6B47" stroke="#4F3321" stroke-width="2"/>
+      <circle cx="26" cy="30" r="5.5" fill="#DFC0A0"/>
+      <circle cx="74" cy="30" r="11" fill="#9E6B47" stroke="#4F3321" stroke-width="2"/>
+      <circle cx="74" cy="30" r="5.5" fill="#DFC0A0"/>
+      <path d="M22 86 Q24 68 50 68 Q76 68 78 86 Z" fill="#8C5B39"/>
+      <path d="M35 72 Q50 79 65 72" fill="none" stroke="#2C5243" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="50" cy="53" rx="28" ry="24" fill="#A9744F" stroke="#4F3321" stroke-width="2"/>
+      <ellipse cx="50" cy="61" rx="14.5" ry="11" fill="#F8E9D2"/>
+      <circle cx="38" cy="48" r="3" fill="#3B2518"/><circle cx="37" cy="47" r="1" fill="#fff"/>
+      <circle cx="62" cy="48" r="3" fill="#3B2518"/><circle cx="61" cy="47" r="1" fill="#fff"/>
+      <ellipse cx="30" cy="56" rx="4.2" ry="2.6" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="70" cy="56" rx="4.2" ry="2.6" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="50" cy="57" rx="5.2" ry="3.8" fill="#4F3321"/>
+      <path d="M44 64 Q50 68.5 56 64" fill="none" stroke="#4F3321" stroke-width="2" stroke-linecap="round"/>
+    `),
+
+    // M016 吉娃娃（招牌大大立耳、圓蘋果頭與水亮大眼）
+    '吉娃娃': wrapPortrait('#FDF3E3', `
+      <path d="M32 45 L13 21 Q11 16 17 18 L43 32 Z" fill="#DFB68B" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 41 L18 24 L38 33 Z" fill="#F5C7BA"/>
+      <path d="M68 45 L87 21 Q89 16 83 18 L57 32 Z" fill="#DFB68B" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M69 41 L82 24 L62 33 Z" fill="#F5C7BA"/>
+      <ellipse cx="50" cy="56" rx="23" ry="21" fill="#E8C39B" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="64" rx="14" ry="10.5" fill="#FFF7EB"/>
+      <circle cx="39" cy="53" r="4.2" fill="#3B2518"/><circle cx="37.6" cy="51.4" r="1.4" fill="#fff"/>
+      <circle cx="61" cy="53" r="4.2" fill="#3B2518"/><circle cx="59.6" cy="51.4" r="1.4" fill="#fff"/>
+      <ellipse cx="32" cy="60" rx="3.8" ry="2.3" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="68" cy="60" rx="3.8" ry="2.3" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="50" cy="61" rx="3.6" ry="2.6" fill="#4A3123"/>
+      <path d="M45.5 66.5 Q50 70 54.5 66.5" fill="none" stroke="#5A3E32" stroke-width="1.7" stroke-linecap="round"/>
+    `)
+  };
+
+  // 別名對照（允許用長老名稱或 default_avatar 欄位對應）
+  const ALIAS_MAP = {
+    '橘貓': '橘色貓咪',
+    '羽龍': '帶有羽毛或翅膀的龍'
+  };
+
+  function buildDefaultAvatarSvg(member) {
+    const rawKey = (member && (member.default_avatar || member.name)) || '赫曼陸龜';
+    const mapped = ALIAS_MAP[rawKey] || rawKey;
+    if (ANIMAL_SVGS[mapped]) return ANIMAL_SVGS[mapped];
+    // 後續管理員新增自訂成員時的統一畫風森林徽章頭像
+    const ch = escapeHtml(String((member && member.name) || '暖').slice(0, 2));
+    return wrapPortrait('#E5EFE8', `
+      <circle cx="50" cy="50" r="30" fill="#FFFDF8" stroke="#2C5243" stroke-width="2"/>
+      <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#2C5243" font-family="LXGW WenKai TC, Noto Sans TC, serif">${ch}</text>
+    `);
+  }
+
+  // 頂部導覽列森林徽章 SVG
+  const BRAND_MINI_SVG = `
+    <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#E5EFE8"/>
+      <polygon points="24,8 12,31 36,31" fill="#2C5243"/>
+      <polygon points="24,14 15,31 33,31" fill="#467360"/>
+      <rect x="21.5" y="31" width="5" height="7" rx="1.5" fill="#8B5A3C"/>
+      <circle cx="24" cy="9" r="3" fill="#F3C66E"/>
+      <path d="M35 16 C35 16 31.5 13.4 31.5 11.7 C31.5 10.6 32.4 9.8 33.4 9.8 C34.1 9.8 34.7 10.3 35 10.9 C35.3 10.3 35.9 9.8 36.6 9.8 C37.6 9.8 38.5 10.6 38.5 11.7 C38.5 13.4 35 16 35 16Z" fill="#C76152"/>
+    </svg>
+  `;
+
+  // 首頁和平魔法森林冬季慶典主插畫
+  const HERO_FOREST_SVG = `
+    <svg viewBox="0 0 440 220" width="100%" height="auto" aria-hidden="true">
+      <defs>
+        <radialGradient id="wwGlow" cx="50%" cy="48%" r="50%">
+          <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.95"/>
+          <stop offset="58%" stop-color="#F3C66E" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#F3C66E" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wwSnowHill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E7F0E9"/>
+          <stop offset="100%" stop-color="#D2E2D7"/>
+        </linearGradient>
+      </defs>
+      <circle cx="220" cy="96" r="88" fill="url(#wwGlow)"/>
+      <g fill="#F3C66E" opacity="0.9">
+        <circle cx="64" cy="36" r="2.5"/><circle cx="144" cy="24" r="2"/>
+        <circle cx="308" cy="30" r="2.5"/><circle cx="372" cy="48" r="2"/>
+        <path d="M104 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M336 62l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/>
+      </g>
+      <g fill="#467360" opacity="0.45">
+        <polygon points="50,164 80,86 110,164"/>
+        <polygon points="90,168 116,106 142,168"/>
+        <polygon points="298,168 326,100 354,168"/>
+        <polygon points="340,164 370,82 400,164"/>
+      </g>
+      <g fill="#2C5243">
+        <polygon points="22,178 56,94 90,178"/>
+        <polygon points="350,178 384,92 418,178"/>
+      </g>
+      <g fill="#FFFDF8" opacity="0.9">
+        <polygon points="47,116 56,94 65,116 56,111"/>
+        <polygon points="375,114 384,92 393,114 384,109"/>
+      </g>
+      <path d="M10 184 Q126 144 220 162 Q324 180 430 156 L430 214 L10 214 Z" fill="url(#wwSnowHill)"/>
+      <!-- 暖燈串 -->
+      <path d="M114 58 Q220 84 326 56" stroke="#8B5A3C" stroke-width="1.8" fill="none" stroke-dasharray="4 4" opacity="0.55"/>
+      <g>
+        <rect x="209" y="66" width="22" height="26" rx="9" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8"/>
+        <line x1="220" y1="54" x2="220" y2="66" stroke="#8B5A3C" stroke-width="1.8"/>
+        <circle cx="220" cy="79" r="5.5" fill="#FFFDF8" opacity="0.88"/>
+      </g>
+      <!-- 中央森林信箱與戴圍巾小陸龜 -->
+      <g transform="translate(152, 114)">
+        <ellipse cx="64" cy="64" rx="56" ry="8" fill="rgba(44,82,67,0.16)"/>
+        <path d="M26 54 C26 22, 92 22, 92 54 Z" fill="#2C5243"/>
+        <path d="M36 50 C39 34, 79 34, 82 50" stroke="#F3C66E" stroke-width="2.2" fill="none" opacity="0.78"/>
+        <path d="M49 32 L59 44 L69 32" stroke="#F3C66E" stroke-width="2.2" fill="none" opacity="0.78"/>
+        <rect x="24" y="50" width="70" height="7" rx="3.5" fill="#467360"/>
+        <ellipse cx="40" cy="59" rx="9" ry="5.5" fill="#7EA189"/>
+        <ellipse cx="78" cy="59" rx="9" ry="5.5" fill="#7EA189"/>
+        <circle cx="100" cy="42" r="12" fill="#8FB39B"/>
+        <circle cx="104" cy="40" r="2.2" fill="#2B3D34"/>
+        <circle cx="107" cy="44" r="2.4" fill="#E89D91" opacity="0.78"/>
+        <path d="M101 46 Q105 49 108 46" stroke="#2B3D34" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M87 48 Q96 54 106 49" stroke="#C76152" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M91 50 L86 62" stroke="#C76152" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(-14, 34) rotate(-10)">
+          <rect x="0" y="0" width="34" height="23" rx="4.5" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="1.6"/>
+          <path d="M1 2 L17 13.5 L33 2" stroke="#8B5A3C" stroke-width="1.4" fill="none"/>
+          <path d="M17 15 C17 15 12 11.6 12 9.2 C12 7.8 13.2 6.8 14.4 6.8 C15.5 6.8 16.4 7.5 17 8.4 C17.6 7.5 18.5 6.8 19.6 6.8 C20.8 6.8 22 7.8 22 9.2 C22 11.6 17 15 17 15Z" fill="#C76152"/>
+        </g>
+      </g>
+    </svg>
+  `;
+
+  const PORTAL_WRITE_SVG = `
+    <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#E5EFE8"/>
+      <rect x="18" y="20" width="38" height="44" rx="8" fill="#FFFDF8" stroke="#2C5243" stroke-width="2"/>
+      <line x1="25" y1="32" x2="49" y2="32" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="25" y1="41" x2="46" y2="41" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="25" y1="50" x2="40" y2="50" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M47 52 L61 30 L67 34 L53 56 L45 58 Z" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="62" cy="24" r="4" fill="#C76152"/>
+    </svg>
+  `;
+
+  const PORTAL_INBOX_SVG = `
+    <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#FCEAE6"/>
+      <rect x="14" y="26" width="52" height="34" rx="7" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="2"/>
+      <path d="M16 28 L40 46 L64 28" fill="none" stroke="#8B5A3C" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="40" cy="45" r="7.5" fill="#C76152"/>
+      <path d="M40 48.5 C40 48.5 36.4 45.8 36.4 43.9 C36.4 42.8 37.3 42 38.3 42 C39.1 42 39.7 42.5 40 43.2 C40.3 42.5 40.9 42 41.7 42 C42.7 42 43.6 42.8 43.6 43.9 C43.6 45.8 40 48.5 40 48.5Z" fill="#FFFDF8"/>
+    </svg>
+  `;
+
+  const SEALED_INBOX_SVG = `
+    <svg viewBox="0 0 180 130" width="180" height="130" aria-hidden="true">
+      <circle cx="90" cy="65" r="56" fill="#FDF1D3"/>
+      <rect x="34" y="38" width="112" height="70" rx="12" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="2.4"/>
+      <path d="M36 42 L90 80 L144 42" fill="none" stroke="#8B5A3C" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="90" cy="76" r="14" fill="#C76152"/>
+      <path d="M90 81 C90 81 84.5 77 84.5 74.2 C84.5 72.5 85.8 71.2 87.3 71.2 C88.5 71.2 89.4 71.9 90 72.9 C90.6 71.9 91.5 71.2 92.7 71.2 C94.2 71.2 95.5 72.5 95.5 74.2 C95.5 77 90 81 90 81Z" fill="#FFFDF8"/>
+      <circle cx="34" cy="26" r="4" fill="#F3C66E"/>
+      <circle cx="150" cy="24" r="3" fill="#467360"/>
+    </svg>
+  `;
+
+  global.WWArt = {
+    escapeHtml: escapeHtml,
+    BRAND_MINI_SVG: BRAND_MINI_SVG,
+    HERO_FOREST_SVG: HERO_FOREST_SVG,
+    PORTAL_WRITE_SVG: PORTAL_WRITE_SVG,
+    PORTAL_INBOX_SVG: PORTAL_INBOX_SVG,
+    SEALED_INBOX_SVG: SEALED_INBOX_SVG,
+    ANIMAL_NAMES: Object.keys(ANIMAL_SVGS),
+    buildDefaultAvatarSvg: buildDefaultAvatarSvg
+  };
+})(window);
+</script>
+
+  <script>
+/**
+ * 冬日拾暖｜想對你說的話
+ * Scripts.html — 長老使用者端完整互動程式
+ * 包含：首次電子郵件綁定、簡易/OTP 雙模式登入、頭像裁切上傳、全覽書寫（自動存草稿與批次送出）、
+ *      隨機暖語（防重複抽卡）、圖片壓縮／排序／重試、暖語信箱拆信動畫、紀念卡與個人冬日回憶冊。
+ */
+(function(global) {
+  'use strict';
+
+  const STORAGE = {
+    MEMBER_TOKEN: 'ww2_member_token',
+    REDUCED_MOTION: 'ww2_reduced_motion',
+    DRAFT_PREFIX: 'ww2_draft_backup:'
+  };
+
+  const state = {
+    publicInit: null,
+    members: [],
+    memberMap: {},
+    writingPrompts: [],
+    token: '',
+    currentMember: null,
+    summaryStats: { sent_count: 0, draft_count: 0, inbox_count: null },
+    settings: {},
+
+    outgoingMap: {},
+    dirtyTextMap: {},
+    autoSaveTimers: {},
+    failedUploadMap: {},     // recipient_id -> { file, error }
+    inFlightRecipient: {},
+    avatarCache: {},
+    avatarLoading: {},
+    attachmentCache: {},
+    attachmentLoading: {},
+
+    currentView: 'landing',
+    writeMode: 'full',       // 'full' | 'random'
+    writeSearch: '',
+    writeStatusFilter: 'all',
+    cardPromptIdx: {},
+
+    // 隨機模式一輪不重複抽選狀態
+    randomCurrentId: null,
+    randomSeenRoundSet: {},
+    randomSkippedSet: {},
+    randomHistory: [],
+
+    // 信箱狀態
+    inboxData: null,
+    openedEnvelopes: {},
+    reducedMotion: false,
+
+    // 頭像裁切狀態
+    cropper: {
+      img: null,
+      zoom: 1,
+      offsetX: 0,
+      offsetY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      isFirstBindStep: false
+    },
+    otpCooldownTimer: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  // 安全儲存包裝（防止 iPhone Safari 在 Apps Script 跨網域 iframe 封鎖 localStorage 造成當機）
+  const memStore = {};
+  function safeStoreGet(key) {
+    try { return global.localStorage.getItem(key); } catch (e) {}
+    try { return global.sessionStorage.getItem(key); } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+  }
+  function safeStoreSet(key, val) {
+    memStore[key] = String(val);
+    try { global.localStorage.setItem(key, String(val)); return; } catch (e) {}
+    try { global.sessionStorage.setItem(key, String(val)); } catch (e) {}
+  }
+  function safeStoreRemove(key) {
+    delete memStore[key];
+    try { global.localStorage.removeItem(key); } catch (e) {}
+    try { global.sessionStorage.removeItem(key); } catch (e) {}
+  }
+
+  /* ============================================================================
+   * 伺服器呼叫封裝（支援真實 Apps Script 與本機預覽 Mock）
+   * ============================================================================ */
+  function callServer(fnName) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function(resolve, reject) {
+      if (global.__MOCK_GAS__ && typeof global.__MOCK_GAS__[fnName] === 'function') {
+        setTimeout(function() {
+          try {
+            handleEnvelope(global.__MOCK_GAS__[fnName].apply(null, args), resolve, reject);
+          } catch (err) {
+            reject(err);
+          }
+        }, 120);
+        return;
+      }
+      if (global.__GAS_API_URL__) {
+        fetch(global.__GAS_API_URL__, {
+          method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fn: fnName, args: args })
+        })
+          .then(function(resp) {
+            if (!resp.ok) throw new Error('伺服器暫時無法回應（HTTP ' + resp.status + '），請稍後再試。');
+            return resp.json();
+          })
+          .then(function(res) { handleEnvelope(res, resolve, reject); })
+          .catch(function(err) {
+            reject(new Error((err && err.message) ? err.message : '網路不穩定，請稍後再試。'));
+          });
+        return;
+      }
+      if (!global.google || !global.google.script || !global.google.script.run) {
+        reject(new Error('無法連線至 Google Apps Script 後端，請透過部署後的網頁開啟。'));
+        return;
+      }
+      const runner = global.google.script.run
+        .withSuccessHandler(function(res) { handleEnvelope(res, resolve, reject); })
+        .withFailureHandler(function(err) {
+          reject(new Error((err && err.message) ? err.message : '網路不穩定，請稍後再試。'));
+        });
+      runner[fnName].apply(runner, args);
+    });
+  }
+
+  function handleEnvelope(res, resolve, reject) {
+    if (!res) {
+      reject(new Error('伺服器無回應，請稍後再試。'));
+      return;
+    }
+    if (res.ok) { resolve(res.data); return; }
+    if (res.code === 'AUTH_REQUIRED') {
+      clearLocalSession();
+      showToast(res.error || '登入憑證已失效，請重新登入。', 'error');
+      navigateTo('identity');
+    }
+    const err = new Error(res.error || '操作失敗');
+    err.code = res.code || 'ERROR';
+    reject(err);
+  }
+
+  /* ============================================================================
+   * 共用 UI 工具
+   * ============================================================================ */
+  function showToast(msg, type) {
+    const box = $('toast-container');
+    if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' toast-error' : (type === 'warm' ? ' toast-warm' : ''));
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function() {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s ease';
+      setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, 3400);
+  }
+
+  function showConfirm(title, message, okLabel) {
+    return new Promise(function(resolve) {
+      $('confirm-title').textContent = title || '請確認';
+      $('confirm-message').textContent = message || '';
+      $('btn-confirm-ok').textContent = okLabel || '確認';
+      openModal('modal-confirm');
+
+      function done(v) {
+        closeModal('modal-confirm');
+        $('btn-confirm-ok').removeEventListener('click', onOk);
+        $('btn-confirm-cancel').removeEventListener('click', onCancel);
+        resolve(v);
+      }
+      function onOk() { done(true); }
+      function onCancel() { done(false); }
+      $('btn-confirm-ok').addEventListener('click', onOk);
+      $('btn-confirm-cancel').addEventListener('click', onCancel);
+    });
+  }
+
+  function openModal(id) { const el = $(id); if (el) el.classList.remove('hidden'); }
+  function closeModal(id) { const el = $(id); if (el) el.classList.add('hidden'); }
+
+  function formatTaipeiDateTime(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const p = function(n) { return ('0' + n).slice(-2); };
+      return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return String(iso); }
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.getFullYear() + ' 年 ' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+    } catch (e) { return ''; }
+  }
+
+  function renderAvatarHtml(member, sizeClass) {
+    const id = member ? member.member_id : '';
+    const cached = id ? state.avatarCache[id] : '';
+    const inner = cached
+      ? '<img src="' + cached + '" alt="' + WWArt.escapeHtml(member.name || '') + ' 的頭像">'
+      : WWArt.buildDefaultAvatarSvg(member);
+    if (member && member.has_avatar && !cached) lazyLoadAvatar(id);
+    return '<span class="avatar-wrap ' + (sizeClass || 'avatar-md') + '" data-avatar-member="' + WWArt.escapeHtml(id) + '">' + inner + '</span>';
+  }
+
+  function lazyLoadAvatar(memberId) {
+    if (!memberId || state.avatarCache[memberId] || state.avatarLoading[memberId]) return;
+    state.avatarLoading[memberId] = true;
+    callServer('apiGetAvatarData', memberId)
+      .then(function(res) {
+        if (res && res.dataUrl) {
+          state.avatarCache[memberId] = res.dataUrl;
+          updateAvatarInDom(memberId, res.dataUrl);
+        }
+      })
+      .catch(function() {})
+      .finally(function() { delete state.avatarLoading[memberId]; });
+  }
+
+  function updateAvatarInDom(memberId, dataUrl) {
+    const m = state.memberMap[memberId] || state.currentMember;
+    document.querySelectorAll('[data-avatar-member="' + memberId + '"]').forEach(function(node) {
+      node.innerHTML = dataUrl
+        ? '<img src="' + dataUrl + '" alt="' + WWArt.escapeHtml(m ? m.name : '') + ' 的頭像">'
+        : WWArt.buildDefaultAvatarSvg(m);
+    });
+  }
+
+  function lazyLoadAttachment(attId) {
+    if (!attId || !state.token) return Promise.resolve('');
+    if (state.attachmentCache[attId]) return Promise.resolve(state.attachmentCache[attId]);
+    if (state.attachmentLoading[attId]) return state.attachmentLoading[attId];
+    const p = callServer('apiGetMessageImage', state.token, attId)
+      .then(function(res) {
+        if (res && res.dataUrl) {
+          state.attachmentCache[attId] = res.dataUrl;
+          document.querySelectorAll('[data-att-preview="' + attId + '"]').forEach(function(node) {
+            node.innerHTML = '<img src="' + res.dataUrl + '" alt="冬日回憶照片">';
+            const img = node.querySelector('img');
+            if (img) img.addEventListener('click', function() { openLightbox(res.dataUrl, ''); });
+          });
+          return res.dataUrl;
+        }
+        return '';
+      })
+      .catch(function() { return ''; })
+      .finally(function() { delete state.attachmentLoading[attId]; });
+    state.attachmentLoading[attId] = p;
+    return p;
+  }
+
+  function openLightbox(src, caption) {
+    if (!src) return;
+    $('lightbox-img').src = src;
+    $('lightbox-caption').textContent = caption || '';
+    openModal('modal-lightbox');
+  }
+
+  /* ============================================================================
+   * 圖片壓縮與不支援格式檢測
+   * ============================================================================ */
+  function compressImageFile(file, maxDim, quality) {
+    return new Promise(function(resolve, reject) {
+      if (!file) { reject(new Error('未選擇任何檔案。')); return; }
+      const lower = (file.name || '').toLowerCase();
+      const mime = (file.type || '').toLowerCase();
+      const isHeic = mime.indexOf('heic') !== -1 || mime.indexOf('heif') !== -1 || /\.(heic|heif)$/.test(lower);
+      if (!isHeic && mime && !/^image\/(jpeg|jpg|png|webp|gif)$/.test(mime)) {
+        reject(new Error('不支援此檔案格式（' + mime + '），請改用 JPG、PNG 或 WebP 圖片。'));
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = function() { reject(new Error('讀取照片失敗，請再試一次。')); };
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onerror = function() {
+          reject(new Error(isHeic
+            ? '此瀏覽器無法直接讀取 HEIC 照片，請在手機相簿轉存為 JPG 或截圖後再上傳。'
+            : '無法解析這張圖片，請換一張 JPG 或 PNG 照片試試看。'));
+        };
+        img.onload = function() {
+          try {
+            const canvas = $('helper-canvas');
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            const limit = maxDim || 1400;
+            if (w > limit || h > limit) {
+              if (w >= h) { h = Math.round((h * limit) / w); w = limit; }
+              else { w = Math.round((w * limit) / h); h = limit; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve({
+              dataUrl: canvas.toDataURL('image/jpeg', quality || 0.82),
+              mimeType: 'image/jpeg'
+            });
+          } catch (e) {
+            reject(new Error('壓縮照片時發生錯誤，請改用較小的照片。'));
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ============================================================================
+   * 氛圍背景與「減少動畫」
+   * ============================================================================ */
+  function initAmbient() {
+    const saved = safeStoreGet(STORAGE.REDUCED_MOTION);
+    const pref = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    state.reducedMotion = saved === 'true' || (saved === null && pref);
+    applyMotionUi();
+
+    const layer = $('ambient-layer');
+    layer.innerHTML = '';
+    [
+      { left: '8%', top: '14%', size: 120, dur: 9, delay: 0 },
+      { left: '82%', top: '18%', size: 145, dur: 11, delay: 2 },
+      { left: '16%', top: '72%', size: 130, dur: 10, delay: 1 },
+      { left: '78%', top: '68%', size: 140, dur: 12, delay: 3 }
+    ].forEach(function(o) {
+      const d = document.createElement('div');
+      d.className = 'ambient-orb';
+      d.style.left = o.left; d.style.top = o.top;
+      d.style.width = o.size + 'px'; d.style.height = o.size + 'px';
+      d.style.setProperty('--dur', o.dur + 's'); d.style.setProperty('--delay', o.delay + 's');
+      layer.appendChild(d);
+    });
+
+    ['❄', '✦', '♡', '✉', '❄', '✦', '♡', '❄', '🍃', '✦'].forEach(function(sym, i) {
+      const s = document.createElement('span');
+      s.className = 'ambient-particle';
+      s.textContent = sym;
+      s.style.left = (6 + i * 9.5) + '%';
+      s.style.color = i % 3 === 0 ? '#9BB8A6' : (i % 3 === 1 ? '#E6B85C' : '#D5877B');
+      s.style.setProperty('--size', (12 + (i % 4) * 3) + 'px');
+      s.style.setProperty('--dur', (18 + (i % 5) * 4) + 's');
+      s.style.setProperty('--delay', (-i * 2.1) + 's');
+      s.style.setProperty('--drift', ((i % 2 === 0 ? 1 : -1) * (18 + i * 3)) + 'px');
+      layer.appendChild(s);
+    });
+  }
+
+  function applyMotionUi() {
+    document.body.classList.toggle('reduced-motion', state.reducedMotion);
+    if ($('motion-label')) $('motion-label').textContent = state.reducedMotion ? '已減少動畫' : '減少動畫';
+    if ($('btn-landing-motion')) $('btn-landing-motion').textContent = state.reducedMotion ? '🌙 已減少動畫' : '✨ 減少動畫';
+  }
+
+  function toggleMotion() {
+    state.reducedMotion = !state.reducedMotion;
+    safeStoreSet(STORAGE.REDUCED_MOTION, String(state.reducedMotion));
+    applyMotionUi();
+    showToast(state.reducedMotion ? '已切換為減少動畫模式。' : '已恢復冬日柔和動畫。', 'warm');
+  }
+
+  /* ============================================================================
+   * 導覽與本地狀態清理（登出時徹底清除私人快取）
+   * ============================================================================ */
+  function clearLocalSession() {
+    Object.keys(state.autoSaveTimers).forEach(function(k) { clearTimeout(state.autoSaveTimers[k]); });
+    state.autoSaveTimers = {};
+    state.token = '';
+    state.currentMember = null;
+    state.outgoingMap = {};
+    state.dirtyTextMap = {};
+    state.attachmentCache = {};
+    state.inboxData = null;
+    state.openedEnvelopes = {};
+    state.randomCurrentId = null;
+    state.randomSeenRoundSet = {};
+    state.randomSkippedSet = {};
+    state.randomHistory = [];
+    safeStoreRemove(STORAGE.MEMBER_TOKEN);
+  }
+
+  function navigateTo(viewName) {
+    state.currentView = viewName;
+    ['landing', 'identity', 'home', 'write', 'inbox'].forEach(function(v) {
+      const el = $('view-' + v);
+      if (el) el.classList.toggle('hidden', v !== viewName);
+    });
+    $('app-header').classList.toggle('hidden', viewName === 'landing');
+    syncHeaderUser();
+    window.scrollTo({ top: 0, behavior: state.reducedMotion ? 'auto' : 'smooth' });
+
+    if (viewName === 'identity') renderIdentityGrid();
+    if (viewName === 'home') renderHomeView();
+    if (viewName === 'write') enterWriteView();
+    if (viewName === 'inbox') loadAndRenderInbox();
+  }
+
+  function syncHeaderUser() {
+    const pill = $('btn-header-profile');
+    if (state.currentMember) {
+      pill.classList.remove('hidden');
+      $('header-user-name').textContent = state.currentMember.name;
+      $('header-avatar').innerHTML = renderAvatarHtml(state.currentMember, 'mini-avatar');
+    } else {
+      pill.classList.add('hidden');
+    }
+  }
+
+  function applyMemberSummary(data) {
+    state.token = data.token || state.token;
+    state.currentMember = data.member;
+    state.summaryStats = data.stats || { sent_count: 0, draft_count: 0, inbox_count: null };
+    state.settings = Object.assign({}, state.settings, data.settings || {});
+    if (data.member) state.memberMap[data.member.member_id] = data.member;
+  }
+
+  function draftBackupKey(rid) {
+    return STORAGE.DRAFT_PREFIX + (state.currentMember ? state.currentMember.member_id : 'anon') + ':' + rid;
+  }
+  function saveLocalBackup(rid, txt) {
+    if (txt && txt.trim()) safeStoreSet(draftBackupKey(rid), txt);
+    else safeStoreRemove(draftBackupKey(rid));
+  }
+  function readLocalBackup(rid) {
+    return safeStoreGet(draftBackupKey(rid)) || '';
+  }
+  function clearLocalBackup(rid) {
+    safeStoreRemove(draftBackupKey(rid));
+  }
+
+  /* ============================================================================
+   * 視圖 2：14 位長老選擇頁面與首次綁定／後續登入彈窗
+   * ============================================================================ */
+  function renderIdentityGrid() {
+    const grid = $('identity-grid');
+    grid.innerHTML = state.members.map(function(m) {
+      return (
+        '<button type="button" class="identity-card" data-elder-id="' + WWArt.escapeHtml(m.member_id) + '">' +
+          renderAvatarHtml(m, 'avatar-md') +
+          '<span class="identity-name">' + WWArt.escapeHtml(m.name) + '</span>' +
+        '</button>'
+      );
+    }).join('');
+
+    grid.querySelectorAll('[data-elder-id]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        openElderAuthFlow(btn.getAttribute('data-elder-id'));
+      });
+    });
+  }
+
+  function openElderAuthFlow(memberId) {
+    const member = state.memberMap[memberId];
+    if (!member) return;
+    if (state.otpCooldownTimer) { clearInterval(state.otpCooldownTimer); state.otpCooldownTimer = null; }
+
+    $('auth-modal-avatar').innerHTML = renderAvatarHtml(member, 'avatar-lg');
+    $('auth-modal-title').textContent = member.name + ' 長老';
+    $('auth-modal-subtitle').textContent = '正在確認帳號狀態…';
+    $('auth-modal-body').innerHTML = '<p class="muted" style="text-align:center;">請稍候…</p>';
+    openModal('modal-auth');
+
+    callServer('apiGetElderAuthEntry', memberId)
+      .then(function(entry) {
+        renderAuthModalBody(entry);
+      })
+      .catch(function(err) {
+        $('auth-modal-body').innerHTML = '<p class="form-error" style="text-align:center;">' + WWArt.escapeHtml(err.message) + '</p>';
+      });
+  }
+
+  function renderAuthModalBody(entry) {
+    const m = entry.member;
+    const body = $('auth-modal-body');
+
+    // 狀態 1：鎖定
+    if (entry.auth_state === 'locked') {
+      $('auth-modal-subtitle').textContent = '帳號暫時鎖定';
+      body.innerHTML = '<div class="notice-banner notice-danger">此長老帳號目前已被鎖定，請聯絡赫曼陸龜（活動管理員）協助解鎖。</div>';
+      return;
+    }
+
+    // 狀態 2：待審核
+    if (entry.auth_state === 'pending') {
+      $('auth-modal-subtitle').textContent = '等待赫曼陸龜核准中';
+      body.innerHTML = '<div class="notice-banner notice-warm">此長老的首次電子郵件綁定申請正在等待赫曼陸龜（活動管理員）核准，核准後即可登入使用！</div>';
+      return;
+    }
+
+    // 狀態 3：尚未綁定（首次設定流程）
+    if (entry.auth_state === 'unbound') {
+      $('auth-modal-subtitle').textContent = '首次登入｜專屬電子郵件綁定';
+      if (!entry.allow_self_binding) {
+        body.innerHTML = '<div class="notice-banner notice-warm">目前已關閉自行首次綁定功能，請聯絡赫曼陸龜（活動管理員）協助配對你的專屬電子郵件。</div>';
+        return;
+      }
+
+      let verificationId = '';
+      body.innerHTML =
+        '<form id="form-first-bind" class="stack-md">' +
+          '<label class="field-label"><span>請輸入你的電子郵件</span>' +
+            '<input type="email" id="bind-email-1" class="input-text" placeholder="name@example.com" autocomplete="email" required>' +
+          '</label>' +
+          '<label class="field-label"><span>請再次輸入電子郵件以確認</span>' +
+            '<input type="email" id="bind-email-2" class="input-text" placeholder="再次輸入相同電子郵件" autocomplete="off" required>' +
+          '</label>' +
+          '<div class="notice-banner notice-warm" style="margin:0; font-size:0.86rem;">' +
+            '「這個電子郵件將成為你之後登入冬日拾暖的專屬帳號，請確認輸入正確。如果未來需要更換，請聯絡赫曼陸龜（活動管理員）。」' +
+          '</div>' +
+          (entry.verify_email_on_bind
+            ? '<div class="stack-sm">' +
+                '<button type="button" class="btn btn-soft btn-block" id="btn-send-bind-otp">📧 寄送 6 碼電子郵件驗證碼</button>' +
+                '<label class="field-label hidden" id="bind-otp-wrap"><span>請輸入信箱收到的 6 碼驗證碼</span>' +
+                  '<input type="text" id="bind-otp-code" class="input-text input-otp" maxlength="6" inputmode="numeric" placeholder="000000">' +
+                '</label>' +
+              '</div>'
+            : '') +
+          '<p class="form-error hidden" id="auth-form-error"></p>' +
+          '<button type="submit" class="btn btn-primary btn-block" id="btn-submit-bind">' +
+            (entry.require_admin_approval ? '送出綁定申請' : '確認綁定並繼續') +
+          '</button>' +
+        '</form>';
+
+      if (entry.verify_email_on_bind) {
+        $('btn-send-bind-otp').addEventListener('click', function() {
+          const e1 = $('bind-email-1').value.trim();
+          const e2 = $('bind-email-2').value.trim();
+          const errEl = $('auth-form-error');
+          errEl.classList.add('hidden');
+          const btn = $('btn-send-bind-otp');
+          btn.disabled = true;
+          btn.textContent = '寄送驗證碼中…';
+          callServer('apiRequestBindOtp', m.member_id, e1, e2)
+            .then(function(res) {
+              verificationId = res.verification_id;
+              $('bind-otp-wrap').classList.remove('hidden');
+              $('bind-otp-code').focus();
+              showToast('驗證碼已寄至你的信箱（' + res.expires_in_minutes + ' 分鐘內有效）！');
+              startOtpCooldown(btn, res.cooldown_seconds || 60, '重新寄送驗證碼');
+            })
+            .catch(function(err) {
+              errEl.textContent = err.message;
+              errEl.classList.remove('hidden');
+              btn.disabled = false;
+              btn.textContent = '📧 寄送 6 碼電子郵件驗證碼';
+            });
+        });
+      }
+
+      $('form-first-bind').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        const e1 = $('bind-email-1').value.trim();
+        const e2 = $('bind-email-2').value.trim();
+        const otp = $('bind-otp-code') ? $('bind-otp-code').value.trim() : '';
+        const errEl = $('auth-form-error');
+        errEl.classList.add('hidden');
+
+        if (e1.toLowerCase() !== e2.toLowerCase()) {
+          errEl.textContent = '兩次輸入的電子郵件不一致，請再核對一次。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (entry.verify_email_on_bind && (!verificationId || !otp)) {
+          errEl.textContent = '請先點擊寄送驗證碼，並輸入信箱收到的 6 碼數字。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const btn = $('btn-submit-bind');
+        btn.disabled = true;
+        btn.textContent = '綁定處理中…';
+        callServer('apiCompleteFirstBind', m.member_id, e1, e2, verificationId, otp)
+          .then(function(res) {
+            if (res.pending_approval) {
+              closeModal('modal-auth');
+              showToast(res.message || '已送出綁定申請，請等候赫曼陸龜（活動管理員）核准。', 'warm');
+              return;
+            }
+            applyMemberSummary(res);
+            safeStoreSet(STORAGE.MEMBER_TOKEN, res.token);
+            closeModal('modal-auth');
+            showToast('電子郵件綁定成功！歡迎 ' + res.member.name + ' 長老！');
+            // 步驟 7：首次綁定完成後，引導選擇是否上傳個人頭像，接著進入主頁
+            navigateTo('home');
+            openAvatarModal(true);
+          })
+          .catch(function(err) {
+            errEl.textContent = err.message;
+            errEl.classList.remove('hidden');
+          })
+          .finally(function() {
+            btn.disabled = false;
+            btn.textContent = entry.require_admin_approval ? '送出綁定申請' : '確認綁定並繼續';
+          });
+      });
+      return;
+    }
+
+    // 狀態 4：已綁定（後續登入：簡易模式 或 電子郵件 OTP 驗證模式）
+    const isOtpMode = entry.login_mode === 'otp';
+    $('auth-modal-subtitle').textContent = isOtpMode
+      ? '電子郵件驗證碼登入'
+      : '輸入首次綁定的電子郵件即可登入';
+
+    let loginVerId = '';
+    body.innerHTML =
+      '<form id="form-member-login" class="stack-md">' +
+        '<label class="field-label"><span>請輸入你綁定的電子郵件</span>' +
+          '<input type="email" id="login-email-input" class="input-text" placeholder="name@example.com" autocomplete="email" required>' +
+        '</label>' +
+        (isOtpMode
+          ? '<div class="stack-sm">' +
+              '<button type="button" class="btn btn-soft btn-block" id="btn-send-login-otp">📧 寄送一次性登入驗證碼</button>' +
+              '<label class="field-label hidden" id="login-otp-wrap"><span>請輸入信箱收到的 6 碼驗證碼</span>' +
+                '<input type="text" id="login-otp-code" class="input-text input-otp" maxlength="6" inputmode="numeric" placeholder="000000">' +
+              '</label>' +
+            '</div>'
+          : '') +
+        '<p class="form-error hidden" id="auth-form-error"></p>' +
+        '<button type="submit" class="btn btn-primary btn-block" id="btn-submit-login">進入我的冬日空間</button>' +
+        '<p class="tiny-hint" style="text-align:center;">忘記當初綁定的電子郵件？請聯絡赫曼陸龜（活動管理員）協助重置。</p>' +
+      '</form>';
+
+    setTimeout(function() { if ($('login-email-input')) $('login-email-input').focus(); }, 100);
+
+    if (isOtpMode) {
+      $('btn-send-login-otp').addEventListener('click', function() {
+        const email = $('login-email-input').value.trim();
+        const errEl = $('auth-form-error');
+        errEl.classList.add('hidden');
+        const btn = $('btn-send-login-otp');
+        btn.disabled = true;
+        btn.textContent = '核對信箱並寄送驗證碼…';
+        callServer('apiRequestLoginOtp', m.member_id, email)
+          .then(function(res) {
+            loginVerId = res.verification_id;
+            $('login-otp-wrap').classList.remove('hidden');
+            $('login-otp-code').focus();
+            showToast('一次性驗證碼已寄到你的信箱！');
+            startOtpCooldown(btn, res.cooldown_seconds || 60, '重新寄送驗證碼');
+          })
+          .catch(function(err) {
+            errEl.textContent = err.message;
+            errEl.classList.remove('hidden');
+            btn.disabled = false;
+            btn.textContent = '📧 寄送一次性登入驗證碼';
+          });
+      });
+    }
+
+    $('form-member-login').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      const email = $('login-email-input').value.trim();
+      const errEl = $('auth-form-error');
+      errEl.classList.add('hidden');
+
+      const btn = $('btn-submit-login');
+      btn.disabled = true;
+      btn.textContent = '驗證登入中…';
+
+      let req;
+      if (isOtpMode) {
+        const otp = $('login-otp-code') ? $('login-otp-code').value.trim() : '';
+        if (!loginVerId || !otp) {
+          errEl.textContent = '請先點擊寄送驗證碼，再輸入 6 碼數字。';
+          errEl.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = '進入我的冬日空間';
+          return;
+        }
+        req = callServer('apiLoginWithOtp', m.member_id, email, loginVerId, otp);
+      } else {
+        req = callServer('apiLoginSimple', m.member_id, email);
+      }
+
+      req
+        .then(function(data) {
+          applyMemberSummary(data);
+          safeStoreSet(STORAGE.MEMBER_TOKEN, data.token);
+          closeModal('modal-auth');
+          showToast('歡迎回來，' + data.member.name + ' 長老！', 'warm');
+          navigateTo('home');
+        })
+        .catch(function(err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        })
+        .finally(function() {
+          btn.disabled = false;
+          btn.textContent = '進入我的冬日空間';
+        });
+    });
+  }
+
+  function startOtpCooldown(btn, seconds, readyLabel) {
+    let left = seconds;
+    btn.disabled = true;
+    btn.textContent = '已寄出（' + left + ' 秒後可重寄）';
+    if (state.otpCooldownTimer) clearInterval(state.otpCooldownTimer);
+    state.otpCooldownTimer = setInterval(function() {
+      left--;
+      if (left <= 0) {
+        clearInterval(state.otpCooldownTimer);
+        state.otpCooldownTimer = null;
+        btn.disabled = false;
+        btn.textContent = '📧 ' + readyLabel;
+      } else {
+        btn.textContent = '已寄出（' + left + ' 秒後可重寄）';
+      }
+    }, 1000);
+  }
+
+  /* ============================================================================
+   * 視圖 3：個人主頁與互動式頭像裁切上傳
+   * ============================================================================ */
+  function renderHomeView() {
+    if (!state.currentMember) { navigateTo('identity'); return; }
+    const m = state.currentMember;
+    $('home-avatar').innerHTML = renderAvatarHtml(m, 'avatar-lg');
+    $('home-theme-eyebrow').textContent = state.settings.activity_theme || '和平魔法森林 冬至慶典';
+    $('home-welcome-title').textContent = '嗨，' + m.name + ' 長老！';
+    $('portal-write-art').innerHTML = WWArt.PORTAL_WRITE_SVG;
+    $('portal-inbox-art').innerHTML = WWArt.PORTAL_INBOX_SVG;
+
+    updateHomePortalMeta();
+
+    if (state.token) {
+      callServer('apiGetHomeSummary', state.token)
+        .then(function(data) {
+          applyMemberSummary(data);
+          syncHeaderUser();
+          if (state.currentView === 'home') updateHomePortalMeta();
+        })
+        .catch(function() {});
+    }
+  }
+
+  function updateHomePortalMeta() {
+    const sent = state.summaryStats.sent_count || 0;
+    const draft = state.summaryStats.draft_count || 0;
+    const parts = [];
+    if (sent > 0) parts.push('已留下 ' + sent + ' 份暖語');
+    if (draft > 0) parts.push(draft + ' 份草稿');
+    if (parts.length === 0) parts.push('點這裡開始寫下第一份暖語');
+    if (state.settings.writing_open === false) parts.push('（目前暫停填寫）');
+    $('portal-write-meta').textContent = '✨ ' + parts.join(' · ');
+
+    if (state.settings.inbox_revealed) {
+      const c = state.summaryStats.inbox_count;
+      $('portal-inbox-meta').textContent = c > 0
+        ? '💌 有 ' + c + ' 封冬日暖語等你拆開'
+        : '💌 暖語信箱已開放，點此查看';
+    } else {
+      $('portal-inbox-meta').textContent = state.settings.reveal_datetime
+        ? '🔒 預計於 ' + formatTaipeiDateTime(state.settings.reveal_datetime) + ' 統一揭曉'
+        : '🔒 等待大家約定的揭曉時刻';
+    }
+  }
+
+  function openAvatarModal(isFirstBindStep) {
+    if (!state.currentMember) return;
+    state.cropper.isFirstBindStep = Boolean(isFirstBindStep);
+    $('avatar-modal-title').textContent = isFirstBindStep ? '設定你的個人頭像（可略過）' : '編輯個人頭像';
+    $('avatar-preview-mode').classList.remove('hidden');
+    $('avatar-crop-mode').classList.add('hidden');
+    $('avatar-current-preview').innerHTML = renderAvatarHtml(state.currentMember, 'avatar-xl');
+    $('btn-avatar-remove').classList.toggle('hidden', !state.currentMember.has_avatar);
+    $('btn-avatar-skip-first').classList.toggle('hidden', !isFirstBindStep);
+    $('avatar-upload-status').textContent = '支援相簿選擇與相機拍攝，上傳前可自由縮放裁切。';
+    openModal('modal-avatar');
+  }
+
+  function startAvatarCropperWithFile(file) {
+    const lower = (file.name || '').toLowerCase();
+    const mime = (file.type || '').toLowerCase();
+    const isHeic = mime.indexOf('heic') !== -1 || mime.indexOf('heif') !== -1 || /\.(heic|heif)$/.test(lower);
+
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onerror = function() {
+        $('avatar-upload-status').textContent = isHeic
+          ? '⚠️ 此裝置瀏覽器無法直接轉換 HEIC 照片，請轉存 JPG 或截圖後再選取。'
+          : '⚠️ 無法讀取此圖片格式，請選擇 JPG、PNG 或 WebP。';
+      };
+      img.onload = function() {
+        state.cropper.img = img;
+        state.cropper.zoom = 1;
+        state.cropper.offsetX = 0;
+        state.cropper.offsetY = 0;
+        $('cropper-zoom').value = '1';
+        $('avatar-preview-mode').classList.add('hidden');
+        $('avatar-crop-mode').classList.remove('hidden');
+        $('avatar-upload-status').textContent = '';
+        drawCropperCanvas();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function drawCropperCanvas() {
+    const c = state.cropper;
+    if (!c.img) return;
+    const canvas = $('cropper-canvas');
+    const size = canvas.width;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#FAF5EB';
+    ctx.fillRect(0, 0, size, size);
+
+    const iw = c.img.naturalWidth || c.img.width;
+    const ih = c.img.naturalHeight || c.img.height;
+    const baseScale = Math.max(size / iw, size / ih);
+    const scale = baseScale * c.zoom;
+    const drawW = iw * scale;
+    const drawH = ih * scale;
+    const maxX = Math.max(0, (drawW - size) / 2);
+    const maxY = Math.max(0, (drawH - size) / 2);
+    c.offsetX = Math.max(-maxX, Math.min(maxX, c.offsetX));
+    c.offsetY = Math.max(-maxY, Math.min(maxY, c.offsetY));
+
+    const x = (size - drawW) / 2 + c.offsetX;
+    const y = (size - drawH) / 2 + c.offsetY;
+    ctx.drawImage(c.img, x, y, drawW, drawH);
+  }
+
+  function uploadCroppedAvatar() {
+    const canvas = $('cropper-canvas');
+    const outCanvas = $('helper-canvas');
+    outCanvas.width = 400;
+    outCanvas.height = 400;
+    outCanvas.getContext('2d').drawImage(canvas, 0, 0, 400, 400);
+    const dataUrl = outCanvas.toDataURL('image/jpeg', 0.86);
+
+    const btn = $('btn-crop-upload');
+    btn.disabled = true;
+    btn.textContent = '上傳頭像中…';
+    $('avatar-upload-status').textContent = '正在壓縮並安全儲存你的頭像…';
+
+    callServer('apiUploadAvatar', state.token, dataUrl, 'image/jpeg')
+      .then(function(res) {
+        state.currentMember = res.member;
+        state.memberMap[res.member.member_id] = res.member;
+        state.avatarCache[res.member.member_id] = res.dataUrl;
+        updateAvatarInDom(res.member.member_id, res.dataUrl);
+        showToast('個人頭像已更新完成！');
+        closeModal('modal-avatar');
+      })
+      .catch(function(err) {
+        $('avatar-upload-status').textContent = '⚠️ ' + err.message;
+        showToast(err.message || '頭像上傳失敗', 'error');
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = '✓ 確認裁切並上傳';
+      });
+  }
+
+  /* ============================================================================
+   * 視圖 4：留言書寫工作坊（全覽自動存稿 + 批次送出 + 隨機抽卡 + 圖片排序/重試）
+   * ============================================================================ */
+  function getOtherElders() {
+    const meId = state.currentMember ? state.currentMember.member_id : '';
+    return state.members.filter(function(m) { return m.is_active && m.member_id !== meId; });
+  }
+
+  function getMsg(rid) {
+    return state.outgoingMap[rid] || { message_id: '', recipient_id: rid, message_text: '', status: 'empty', attachments: [] };
+  }
+
+  function getEditorText(rid) {
+    if (Object.prototype.hasOwnProperty.call(state.dirtyTextMap, rid)) return state.dirtyTextMap[rid];
+    const backup = readLocalBackup(rid);
+    const serverTxt = getMsg(rid).message_text || '';
+    if (backup && backup !== serverTxt) {
+      state.dirtyTextMap[rid] = backup;
+      return backup;
+    }
+    return serverTxt;
+  }
+
+  function hasUnsavedChanges(rid) {
+    if (!Object.prototype.hasOwnProperty.call(state.dirtyTextMap, rid)) return false;
+    return state.dirtyTextMap[rid] !== (getMsg(rid).message_text || '');
+  }
+
+  function updateWriteCountersAndBatchBtn() {
+    let sent = 0;
+    let draftCandidates = 0;
+    getOtherElders().forEach(function(m) {
+      const msg = getMsg(m.member_id);
+      if (msg.status === 'submitted') sent++;
+      else {
+        const txt = getEditorText(m.member_id);
+        if (txt.trim() || (msg.attachments && msg.attachments.length > 0)) draftCandidates++;
+      }
+    });
+    state.summaryStats.sent_count = sent;
+    $('write-progress-pill').textContent = sent > 0
+      ? '✨ 你已經留下了 ' + sent + ' 份暖語'
+      : '🌿 慢慢寫，把暖意留給想感謝的夥伴';
+    const batchBtn = $('btn-open-batch-submit');
+    if (state.settings.writing_open !== false && draftCandidates >= 2) {
+      batchBtn.classList.remove('hidden');
+      batchBtn.textContent = '📨 一次送出多筆（' + draftCandidates + ' 位）';
+    } else {
+      batchBtn.classList.add('hidden');
+    }
+  }
+
+  function enterWriteView() {
+    if (!state.currentMember) { navigateTo('identity'); return; }
+    const banner = $('write-closed-banner');
+    if (state.settings.writing_open === false) {
+      banner.textContent = '📌 ' + (state.settings.writing_closed_reason || '目前未開放留言填寫。');
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
+
+    $('write-cards-grid').innerHTML = '<div class="empty-card"><p>正在載入你的冬日暖語筆記…</p></div>';
+    callServer('apiGetOutgoingMessages', state.token)
+      .then(function(res) {
+        state.outgoingMap = (res && res.messages_by_recipient) || {};
+        updateWriteCountersAndBatchBtn();
+        renderWriteTabs();
+        renderActiveWriteMode();
+      })
+      .catch(function(err) {
+        showToast(err.message || '載入留言資料失敗', 'error');
+        renderActiveWriteMode();
+      });
+  }
+
+  function switchWriteMode(mode) {
+    if (state.writeMode === 'random' && state.randomCurrentId && hasUnsavedChanges(state.randomCurrentId)) {
+      autoSaveDraft(state.randomCurrentId, null);
+    }
+    state.writeMode = mode;
+    renderWriteTabs();
+    renderActiveWriteMode();
+  }
+
+  function renderWriteTabs() {
+    document.querySelectorAll('#view-write .mode-tab').forEach(function(tab) {
+      tab.classList.toggle('active', tab.getAttribute('data-mode') === state.writeMode);
+    });
+    $('panel-full-mode').classList.toggle('hidden', state.writeMode === 'random');
+    $('panel-random-mode').classList.toggle('hidden', state.writeMode !== 'random');
+    document.querySelectorAll('#write-status-filters .chip').forEach(function(c) {
+      c.classList.toggle('active', c.getAttribute('data-status') === state.writeStatusFilter);
+    });
+  }
+
+  function renderActiveWriteMode() {
+    if (state.writeMode === 'random') renderRandomMode();
+    else renderFullMode();
+  }
+
+  function getPromptFor(rid) {
+    const list = state.writingPrompts.length ? state.writingPrompts : ['這個冬天，你想對他說些什麼呢？'];
+    if (state.cardPromptIdx[rid] === undefined) {
+      let h = 0;
+      for (let i = 0; i < rid.length; i++) h = ((h << 5) - h) + rid.charCodeAt(i);
+      state.cardPromptIdx[rid] = Math.abs(h) % list.length;
+    }
+    return list[state.cardPromptIdx[rid] % list.length];
+  }
+
+  /* ---- 模式 A：全覽書寫 ---- */
+  function renderFullMode() {
+    const q = state.writeSearch.trim().toLowerCase();
+    const list = getOtherElders().filter(function(m) {
+      const st = getMsg(m.member_id).status || 'empty';
+      if (state.writeStatusFilter !== 'all' && st !== state.writeStatusFilter) return false;
+      if (q && m.name.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    const grid = $('write-cards-grid');
+    const emptyEl = $('write-empty-state');
+    if (list.length === 0) {
+      grid.innerHTML = '';
+      emptyEl.classList.remove('hidden');
+      $('write-empty-text').textContent = state.writeStatusFilter === 'submitted'
+        ? '你目前還沒有已送出的留言，隨時可以挑選想感謝的長老開始書寫！'
+        : (state.writeStatusFilter === 'draft' ? '目前沒有尚未送出的草稿喔。' : '找不到符合搜尋條件的長老。');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+    grid.innerHTML = list.map(buildFullCardHtml).join('');
+    list.forEach(function(m) {
+      bindCardEvents(grid.querySelector('[data-card-recipient="' + m.member_id + '"]'), m.member_id, false);
+    });
+  }
+
+  function buildFullCardHtml(member) {
+    const rid = member.member_id;
+    const msg = getMsg(rid);
+    const status = msg.status || 'empty';
+    const textVal = getEditorText(rid);
+    const atts = msg.attachments || [];
+    const maxImgs = state.settings.max_images_per_message || 3;
+    const editable = state.settings.writing_open !== false && !(status === 'submitted' && state.settings.allow_edit === false);
+    const badge = status === 'submitted'
+      ? '<span class="status-pill status-pill-submitted">✓ 已送出</span>'
+      : (status === 'draft'
+          ? '<span class="status-pill status-pill-draft">✎ 草稿</span>'
+          : '<span class="status-pill status-pill-empty">尚未留言</span>');
+
+    return (
+      '<article class="member-write-card status-' + status + '" data-card-recipient="' + WWArt.escapeHtml(rid) + '">' +
+        '<div class="card-member-head">' +
+          renderAvatarHtml(member, 'avatar-sm') +
+          '<div class="card-member-info"><div class="card-member-name">' + WWArt.escapeHtml(member.name) + '</div></div>' +
+          badge +
+        '</div>' +
+        (editable
+          ? '<div class="prompt-strip">' +
+              '<span class="prompt-text">💡 ' + WWArt.escapeHtml(getPromptFor(rid)) + '</span>' +
+              '<button type="button" class="prompt-shuffle-btn" data-shuffle-prompt="' + WWArt.escapeHtml(rid) + '">換一句</button>' +
+            '</div>'
+          : '') +
+        '<textarea class="input-textarea" data-msg-input="' + WWArt.escapeHtml(rid) + '" rows="4" maxlength="4000" ' +
+          (editable ? '' : 'readonly ') +
+          'placeholder="寫下想對 ' + WWArt.escapeHtml(member.name) + ' 說的話…（編輯時會自動儲存草稿）">' +
+          WWArt.escapeHtml(textVal) +
+        '</textarea>' +
+        buildPhotoSectionHtml(rid, atts, maxImgs, editable) +
+        '<div class="card-save-meta" data-save-meta="' + WWArt.escapeHtml(rid) + '">' +
+          (hasUnsavedChanges(rid) ? '● 編輯中（停止輸入後自動暫存）' : (msg.updated_at ? '上次更新：' + formatTaipeiDateTime(msg.updated_at) : '')) +
+        '</div>' +
+        (editable
+          ? '<div class="card-actions">' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-action-draft="' + WWArt.escapeHtml(rid) + '">儲存草稿</button>' +
+                '<button type="button" class="btn btn-primary btn-sm" data-action-submit="' + WWArt.escapeHtml(rid) + '">' +
+                  (status === 'submitted' ? '更新暖語' : '送出暖語') +
+                '</button>' +
+              '</div>' +
+              (status !== 'empty'
+                ? '<button type="button" class="link-btn" style="font-size:0.83rem;" data-action-delete="' + WWArt.escapeHtml(rid) + '">刪除</button>'
+                : '') +
+            '</div>'
+          : (status === 'submitted' ? '<div class="card-save-meta">🔒 目前已關閉已送出留言的修改權限。</div>' : '')) +
+      '</article>'
+    );
+  }
+
+  function buildPhotoSectionHtml(rid, atts, maxImgs, editable) {
+    const failed = state.failedUploadMap[rid];
+    const thumbs = (atts || []).map(function(att, idx) {
+      const cached = state.attachmentCache[att.attachment_id];
+      if (!cached) lazyLoadAttachment(att.attachment_id);
+      return (
+        '<div class="photo-thumb-item">' +
+          '<div class="photo-thumb-box">' +
+            '<div data-att-preview="' + WWArt.escapeHtml(att.attachment_id) + '" class="photo-thumb-loading">' +
+              (cached ? '<img src="' + cached + '" alt="附加照片">' : '載入照片…') +
+            '</div>' +
+            (editable ? '<button type="button" class="photo-remove-btn" title="刪除圖片" data-remove-att="' + WWArt.escapeHtml(att.attachment_id) + '">✕</button>' : '') +
+          '</div>' +
+          (editable && atts.length > 1
+            ? '<div class="photo-order-bar">' +
+                '<button type="button" class="photo-order-btn" title="往前移" data-move-att="' + WWArt.escapeHtml(att.attachment_id) + '" data-dir="-1" ' + (idx === 0 ? 'disabled' : '') + '>◀</button>' +
+                '<button type="button" class="photo-order-btn" title="往後移" data-move-att="' + WWArt.escapeHtml(att.attachment_id) + '" data-dir="1" ' + (idx === atts.length - 1 ? 'disabled' : '') + '>▶</button>' +
+              '</div>'
+            : '') +
+        '</div>'
+      );
+    }).join('');
+
+    const canAdd = editable && (atts || []).length < maxImgs;
+    return (
+      '<div class="photo-section">' +
+        (thumbs ? '<div class="photo-thumbs">' + thumbs + '</div>' : '') +
+        (failed
+          ? '<div class="notice-banner notice-danger" style="margin:0; padding:0.5rem 0.75rem; font-size:0.82rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">' +
+              '<span>⚠️ 上傳失敗：' + WWArt.escapeHtml(failed.error) + '</span>' +
+              '<button type="button" class="btn btn-soft btn-xs" data-retry-upload="' + WWArt.escapeHtml(rid) + '">重新嘗試</button>' +
+            '</div>'
+          : '') +
+        (editable
+          ? '<div class="photo-upload-row">' +
+              '<input type="file" accept="image/*" class="hidden-file-input" data-photo-input="' + WWArt.escapeHtml(rid) + '">' +
+              '<button type="button" class="btn btn-ghost btn-xs" data-pick-photo="' + WWArt.escapeHtml(rid) + '" ' + (canAdd ? '' : 'disabled') + '>' +
+                '📷 附上照片（' + (atts || []).length + '/' + maxImgs + '）' +
+              '</button>' +
+              '<span class="tiny-hint" style="margin:0;">支援相簿與相機拍攝，自動壓縮</span>' +
+            '</div>'
+          : '') +
+      '</div>'
+    );
+  }
+
+  function bindCardEvents(rootEl, rid, isRandom) {
+    if (!rootEl) return;
+
+    rootEl.querySelectorAll('[data-att-preview] img').forEach(function(img) {
+      img.addEventListener('click', function() { openLightbox(img.src, ''); });
+    });
+
+    const ta = rootEl.querySelector('[data-msg-input="' + rid + '"]');
+    if (ta) {
+      ta.addEventListener('input', function() {
+        state.dirtyTextMap[rid] = ta.value;
+        saveLocalBackup(rid, ta.value);
+        updateWriteCountersAndBatchBtn();
+        const meta = rootEl.querySelector('[data-save-meta="' + rid + '"]');
+        if (meta) { meta.className = 'card-save-meta'; meta.textContent = '● 編輯中（稍後自動暫存草稿…）'; }
+
+        // 自動儲存草稿（停止輸入 2.5 秒後觸發，僅對尚未送出的內容自動存草稿）
+        if (state.autoSaveTimers[rid]) clearTimeout(state.autoSaveTimers[rid]);
+        const curStatus = getMsg(rid).status;
+        if (curStatus !== 'submitted' && ta.value.trim().length > 0) {
+          state.autoSaveTimers[rid] = setTimeout(function() {
+            autoSaveDraft(rid, rootEl);
+          }, 2500);
+        }
+      });
+    }
+
+    const shuf = rootEl.querySelector('[data-shuffle-prompt="' + rid + '"]');
+    if (shuf) {
+      shuf.addEventListener('click', function() {
+        if (!state.writingPrompts.length) return;
+        state.cardPromptIdx[rid] = ((state.cardPromptIdx[rid] || 0) + 1) % state.writingPrompts.length;
+        const p = rootEl.querySelector('.prompt-text');
+        if (p) p.textContent = '💡 ' + state.writingPrompts[state.cardPromptIdx[rid]];
+      });
+    }
+
+    const pickBtn = rootEl.querySelector('[data-pick-photo="' + rid + '"]');
+    const fileInp = rootEl.querySelector('[data-photo-input="' + rid + '"]');
+    if (pickBtn && fileInp) {
+      pickBtn.addEventListener('click', function() { fileInp.click(); });
+      fileInp.addEventListener('change', function(ev) {
+        const f = ev.target.files && ev.target.files[0];
+        ev.target.value = '';
+        if (f) handleUploadPhoto(rid, f, rootEl, isRandom);
+      });
+    }
+
+    const retryBtn = rootEl.querySelector('[data-retry-upload="' + rid + '"]');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', function() {
+        const failed = state.failedUploadMap[rid];
+        if (failed && failed.file) handleUploadPhoto(rid, failed.file, rootEl, isRandom);
+      });
+    }
+
+    rootEl.querySelectorAll('[data-remove-att]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        handleDeletePhoto(rid, btn.getAttribute('data-remove-att'), isRandom);
+      });
+    });
+
+    rootEl.querySelectorAll('[data-move-att]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        handleMovePhoto(rid, btn.getAttribute('data-move-att'), parseInt(btn.getAttribute('data-dir'), 10), isRandom);
+      });
+    });
+
+    const draftBtn = rootEl.querySelector('[data-action-draft="' + rid + '"]');
+    if (draftBtn) draftBtn.addEventListener('click', function() { handleSaveMessage(rid, 'draft', rootEl, isRandom); });
+
+    const subBtn = rootEl.querySelector('[data-action-submit="' + rid + '"]');
+    if (subBtn) subBtn.addEventListener('click', function() { handleSaveMessage(rid, 'submit', rootEl, isRandom); });
+
+    const delBtn = rootEl.querySelector('[data-action-delete="' + rid + '"]');
+    if (delBtn) delBtn.addEventListener('click', function() { handleDeleteMessage(rid, isRandom); });
+  }
+
+  function autoSaveDraft(rid, rootEl) {
+    if (state.inFlightRecipient[rid] || state.settings.writing_open === false) return;
+    if (!hasUnsavedChanges(rid)) return;
+    const text = getEditorText(rid);
+    if (!text.trim()) return;
+    const cur = getMsg(rid);
+    if (cur.status === 'submitted' && state.settings.allow_edit === false) return;
+    const action = cur.status === 'submitted' ? 'submit' : 'draft';
+
+    state.inFlightRecipient[rid] = true;
+    const meta = rootEl && rootEl.querySelector('[data-save-meta="' + rid + '"]');
+    if (meta) { meta.className = 'card-save-meta saving'; meta.textContent = '⏳ 自動暫存中…'; }
+
+    callServer('apiSaveMessage', state.token, { recipient_id: rid, message_text: text, action: action })
+      .then(function(res) {
+        state.outgoingMap[rid] = res.message;
+        if (state.dirtyTextMap[rid] === text) {
+          delete state.dirtyTextMap[rid];
+          clearLocalBackup(rid);
+        }
+        updateWriteCountersAndBatchBtn();
+        if (meta) { meta.className = 'card-save-meta'; meta.textContent = '✓ 已自動暫存（' + formatTaipeiDateTime(res.message.updated_at) + '）'; }
+      })
+      .catch(function() {
+        saveLocalBackup(rid, text);
+        if (meta) { meta.className = 'card-save-meta error'; meta.textContent = '⚠️ 自動暫存失敗，文字已保留於本機'; }
+      })
+      .finally(function() { delete state.inFlightRecipient[rid]; });
+  }
+
+  function handleSaveMessage(rid, action, rootEl, isRandom) {
+    if (state.inFlightRecipient[rid]) return;
+    if (state.autoSaveTimers[rid]) { clearTimeout(state.autoSaveTimers[rid]); delete state.autoSaveTimers[rid]; }
+
+    const text = getEditorText(rid);
+    const hasPhotos = (getMsg(rid).attachments || []).length > 0;
+    if (!text.trim() && !hasPhotos) {
+      showToast(action === 'submit' ? '請至少寫下一段文字或附上一張照片喔！' : '目前尚未輸入內容，無須儲存空白草稿。', 'error');
+      return;
+    }
+
+    state.inFlightRecipient[rid] = true;
+    const meta = rootEl && rootEl.querySelector('[data-save-meta="' + rid + '"]');
+    if (meta) { meta.className = 'card-save-meta saving'; meta.textContent = action === 'submit' ? '⏳ 正在送出暖語…' : '⏳ 正在儲存草稿…'; }
+    toggleCardButtons(rootEl, true);
+
+    callServer('apiSaveMessage', state.token, { recipient_id: rid, message_text: text, action: action })
+      .then(function(res) {
+        state.outgoingMap[rid] = res.message;
+        delete state.dirtyTextMap[rid];
+        clearLocalBackup(rid);
+        delete state.randomSkippedSet[rid];
+        updateWriteCountersAndBatchBtn();
+
+        const targetName = state.memberMap[rid] ? state.memberMap[rid].name : '長老';
+        if (action === 'submit') {
+          showToast('💌 已送出暖語給 ' + targetName + '！');
+          if (isRandom) { pickNextRandom(true); return; }
+        } else {
+          showToast('✎ 已儲存寫給 ' + targetName + ' 的草稿。', 'warm');
+        }
+        renderActiveWriteMode();
+      })
+      .catch(function(err) {
+        saveLocalBackup(rid, text);
+        if (meta) { meta.className = 'card-save-meta error'; meta.textContent = '⚠️ 儲存失敗（文字已保留）：' + err.message; }
+        showToast(err.message || '儲存失敗，文字已保留於本機。', 'error');
+      })
+      .finally(function() {
+        delete state.inFlightRecipient[rid];
+        toggleCardButtons(rootEl, false);
+      });
+  }
+
+  function handleDeleteMessage(rid, isRandom) {
+    const name = state.memberMap[rid] ? state.memberMap[rid].name : '這位長老';
+    showConfirm('刪除留言', '確定要刪除寫給「' + name + '」的留言與附加照片嗎？刪除後將無法復原。', '確定刪除')
+      .then(function(ok) {
+        if (!ok) return;
+        return callServer('apiDeleteMessage', state.token, rid).then(function() {
+          delete state.outgoingMap[rid];
+          delete state.dirtyTextMap[rid];
+          clearLocalBackup(rid);
+          updateWriteCountersAndBatchBtn();
+          showToast('已刪除該則留言。', 'warm');
+          if (isRandom) renderRandomMode();
+          else renderFullMode();
+        });
+      })
+      .catch(function(err) { showToast(err.message || '刪除失敗', 'error'); });
+  }
+
+  function handleUploadPhoto(rid, file, rootEl, isRandom) {
+    if (state.inFlightRecipient[rid]) return;
+    state.inFlightRecipient[rid] = true;
+    delete state.failedUploadMap[rid];
+    const meta = rootEl && rootEl.querySelector('[data-save-meta="' + rid + '"]');
+    if (meta) { meta.className = 'card-save-meta saving'; meta.textContent = '📷 正在壓縮並上傳照片（進度 30%）…'; }
+    toggleCardButtons(rootEl, true);
+
+    compressImageFile(file, 1400, 0.82)
+      .then(function(comp) {
+        if (meta) meta.textContent = '📷 正在安全儲存照片至雲端（進度 75%）…';
+        return callServer('apiUploadMessageImage', state.token, rid, comp.dataUrl, comp.mimeType)
+          .then(function(res) {
+            state.attachmentCache[res.attachment.attachment_id] = comp.dataUrl;
+            return res;
+          });
+      })
+      .then(function(res) {
+        const cur = getMsg(rid);
+        state.outgoingMap[rid] = {
+          message_id: res.message_id,
+          recipient_id: rid,
+          message_text: cur.message_text || '',
+          status: res.message_status || cur.status || 'draft',
+          updated_at: new Date().toISOString(),
+          attachments: (cur.attachments || []).concat([res.attachment])
+        };
+        updateWriteCountersAndBatchBtn();
+        showToast('照片上傳完成！');
+        if (isRandom) renderRandomMode();
+        else renderFullMode();
+      })
+      .catch(function(err) {
+        state.failedUploadMap[rid] = { file: file, error: err.message || '上傳失敗' };
+        showToast(err.message || '照片上傳失敗，可點擊重新嘗試。', 'error');
+        if (isRandom) renderRandomMode();
+        else renderFullMode();
+      })
+      .finally(function() {
+        delete state.inFlightRecipient[rid];
+        toggleCardButtons(rootEl, false);
+      });
+  }
+
+  function handleDeletePhoto(rid, attId, isRandom) {
+    showConfirm('移除照片', '確定要移除這張照片嗎？', '移除照片')
+      .then(function(ok) {
+        if (!ok) return;
+        return callServer('apiDeleteMessageImage', state.token, attId).then(function(res) {
+          const cur = state.outgoingMap[rid];
+          if (cur) {
+            cur.attachments = (cur.attachments || []).filter(function(a) { return a.attachment_id !== attId; });
+            if (res.message_status) cur.status = res.message_status;
+          }
+          delete state.attachmentCache[attId];
+          updateWriteCountersAndBatchBtn();
+          showToast('已移除照片', 'warm');
+          if (isRandom) renderRandomMode();
+          else renderFullMode();
+        });
+      })
+      .catch(function(err) { showToast(err.message || '移除照片失敗', 'error'); });
+  }
+
+  function handleMovePhoto(rid, attId, dir, isRandom) {
+    const cur = state.outgoingMap[rid];
+    if (!cur || !cur.attachments || cur.attachments.length < 2) return;
+    const ids = cur.attachments.map(function(a) { return a.attachment_id; });
+    const idx = ids.indexOf(attId);
+    const nextIdx = idx + dir;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= ids.length) return;
+    const swapped = ids.slice();
+    const tmp = swapped[idx];
+    swapped[idx] = swapped[nextIdx];
+    swapped[nextIdx] = tmp;
+
+    callServer('apiReorderMessageImages', state.token, rid, swapped)
+      .then(function(res) {
+        cur.attachments = res.attachments;
+        showToast('已調整照片順序');
+        if (isRandom) renderRandomMode();
+        else renderFullMode();
+      })
+      .catch(function(err) { showToast(err.message || '調整順序失敗', 'error'); });
+  }
+
+  function toggleCardButtons(rootEl, disabled) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll('button').forEach(function(b) {
+      if (!b.hasAttribute('data-shuffle-prompt')) b.disabled = disabled;
+    });
+  }
+
+  /* ---- 一次送出多筆留言確認彈窗 ---- */
+  function openBatchSubmitModal() {
+    const candidates = getOtherElders().filter(function(m) {
+      const msg = getMsg(m.member_id);
+      if (msg.status === 'submitted') return false;
+      const txt = getEditorText(m.member_id);
+      return Boolean(txt.trim() || (msg.attachments && msg.attachments.length > 0));
+    });
+    if (candidates.length === 0) {
+      showToast('目前沒有可批次送出的草稿或已完成留言。', 'warm');
+      return;
+    }
+
+    const listEl = $('batch-submit-list');
+    listEl.innerHTML = candidates.map(function(m) {
+      const txt = getEditorText(m.member_id).trim();
+      const preview = txt ? (txt.length > 26 ? txt.slice(0, 26) + '…' : txt) : '（含照片附件）';
+      return (
+        '<label class="toggle-row">' +
+          '<div><strong>' + WWArt.escapeHtml(m.name) + '</strong><div class="muted" style="font-size:0.8rem;">' + WWArt.escapeHtml(preview) + '</div></div>' +
+          '<input type="checkbox" class="batch-check" value="' + WWArt.escapeHtml(m.member_id) + '" checked>' +
+        '</label>'
+      );
+    }).join('');
+    openModal('modal-batch-submit');
+  }
+
+  function executeBatchSubmit() {
+    const selectedIds = [];
+    document.querySelectorAll('#batch-submit-list .batch-check:checked').forEach(function(cb) {
+      selectedIds.push(cb.value);
+    });
+    if (selectedIds.length === 0) {
+      showToast('請至少勾選一位長老。', 'error');
+      return;
+    }
+
+    const items = selectedIds.map(function(rid) {
+      return { recipient_id: rid, message_text: getEditorText(rid) };
+    });
+
+    const btn = $('btn-confirm-batch-submit');
+    btn.disabled = true;
+    btn.textContent = '批次送出中…';
+
+    callServer('apiBatchSubmitMessages', state.token, items)
+      .then(function(res) {
+        (res.submitted || []).forEach(function(msg) {
+          state.outgoingMap[msg.recipient_id] = msg;
+          delete state.dirtyTextMap[msg.recipient_id];
+          clearLocalBackup(msg.recipient_id);
+        });
+        updateWriteCountersAndBatchBtn();
+        closeModal('modal-batch-submit');
+        showToast('💌 已一次送出 ' + (res.submitted || []).length + ' 份暖語！');
+        renderActiveWriteMode();
+      })
+      .catch(function(err) {
+        showToast(err.message || '批次送出失敗', 'error');
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = '確認送出所選暖語';
+      });
+  }
+
+  /* ---- 模式 B：隨機暖語（同一輪不重複、跳過可再回池、完成一輪可再重抽） ---- */
+  function getUnsubmittedElders() {
+    return getOtherElders().filter(function(m) { return getMsg(m.member_id).status !== 'submitted'; });
+  }
+
+  function pickNextRandom(pushHistory) {
+    const prev = state.randomCurrentId;
+    if (pushHistory && prev) state.randomHistory.push(prev);
+
+    const unsubmitted = getUnsubmittedElders();
+    if (unsubmitted.length === 0) {
+      state.randomCurrentId = null;
+      renderRandomMode();
+      return;
+    }
+
+    // 同一輪盡量不重複：優先挑本輪未出現過且未跳過者
+    const unseen = unsubmitted.filter(function(m) {
+      return !state.randomSeenRoundSet[m.member_id] && m.member_id !== prev;
+    });
+
+    if (unseen.length > 0) {
+      const picked = unseen[Math.floor(Math.random() * unseen.length)];
+      state.randomCurrentId = picked.member_id;
+      state.randomSeenRoundSet[picked.member_id] = true;
+      state.cardPromptIdx[picked.member_id] = Math.floor(Math.random() * Math.max(1, state.writingPrompts.length));
+      renderRandomMode();
+    } else {
+      // 本輪所有尚未送出的長老皆已看過一輪 → 顯示「完成一輪，可重新抽選」柔和畫面
+      state.randomCurrentId = '__ROUND_DONE__';
+      renderRandomMode();
+    }
+  }
+
+  function renderRandomMode() {
+    const stage = $('random-stage');
+    const unsubmitted = getUnsubmittedElders();
+
+    if (unsubmitted.length === 0) {
+      stage.innerHTML =
+        '<div class="empty-card">' +
+          '<div class="sealed-art">' + WWArt.SEALED_INBOX_SVG + '</div>' +
+          '<h3>你已經為所有長老都留下暖語了！</h3>' +
+          '<p class="muted">謝謝你把這麼多溫暖放進和平魔法森林。若想補充文字或照片，隨時可切換至全覽模式編輯喔。</p>' +
+          '<div style="margin-top:1rem;"><button type="button" class="btn btn-primary" id="btn-rand-all-done">切換至全覽模式</button></div>' +
+        '</div>';
+      $('btn-rand-all-done').addEventListener('click', function() { switchWriteMode('full'); });
+      return;
+    }
+
+    if (state.randomCurrentId === '__ROUND_DONE__') {
+      stage.innerHTML =
+        '<div class="empty-card">' +
+          '<div class="sealed-art">' + WWArt.SEALED_INBOX_SVG + '</div>' +
+          '<h3>這一輪的長老都先見過面囉！</h3>' +
+          '<p class="muted">目前還有 ' + unsubmitted.length + ' 位尚未送出暖語的長老（包含剛剛先跳過的夥伴）。不強迫全部填寫，你可以休息一下，或重新開啟下一輪抽選。</p>' +
+          '<div class="btn-row" style="justify-content:center; margin-top:1.1rem;">' +
+            '<button type="button" class="btn btn-primary" id="btn-rand-restart">🎲 重新抽選尚未留言的長老</button>' +
+            '<button type="button" class="btn btn-soft" id="btn-rand-round-full">📋 切換至全覽模式</button>' +
+          '</div>' +
+        '</div>';
+      $('btn-rand-restart').addEventListener('click', function() {
+        state.randomSeenRoundSet = {};
+        state.randomSkippedSet = {};
+        state.randomCurrentId = null;
+        pickNextRandom(false);
+      });
+      $('btn-rand-round-full').addEventListener('click', function() { switchWriteMode('full'); });
+      return;
+    }
+
+    if (!state.randomCurrentId || !state.memberMap[state.randomCurrentId]) {
+      pickNextRandom(false);
+      return;
+    }
+
+    const member = state.memberMap[state.randomCurrentId];
+    const rid = member.member_id;
+    const msg = getMsg(rid);
+    const status = msg.status || 'empty';
+    const textVal = getEditorText(rid);
+    const atts = msg.attachments || [];
+    const maxImgs = state.settings.max_images_per_message || 3;
+    const editable = state.settings.writing_open !== false && !(status === 'submitted' && state.settings.allow_edit === false);
+
+    stage.innerHTML =
+      '<div class="random-card" data-card-recipient="' + WWArt.escapeHtml(rid) + '">' +
+        '<div class="random-recipient">' +
+          renderAvatarHtml(member, 'avatar-xl') +
+          '<h3>' + WWArt.escapeHtml(member.name) + '</h3>' +
+        '</div>' +
+        '<div class="random-prompt-box">' +
+          '<div class="prompt-text">💡 ' + WWArt.escapeHtml(getPromptFor(rid)) + '</div>' +
+          '<button type="button" class="prompt-shuffle-btn" style="margin-top:0.3rem;" data-shuffle-prompt="' + WWArt.escapeHtml(rid) + '">↻ 換一句靈感引導語</button>' +
+        '</div>' +
+        '<textarea class="input-textarea" style="min-height:150px;" data-msg-input="' + WWArt.escapeHtml(rid) + '" maxlength="4000" ' +
+          (editable ? '' : 'readonly ') +
+          'placeholder="想對 ' + WWArt.escapeHtml(member.name) + ' 說些什麼呢？引導語僅供參考，想到什麼就寫什麼…">' +
+          WWArt.escapeHtml(textVal) +
+        '</textarea>' +
+        buildPhotoSectionHtml(rid, atts, maxImgs, editable) +
+        '<div class="card-save-meta" data-save-meta="' + WWArt.escapeHtml(rid) + '">' +
+          (status === 'draft' ? '✎ 已有儲存的草稿' : (status === 'submitted' ? '✓ 已送出暖語' : '')) +
+        '</div>' +
+        (editable
+          ? '<div class="random-nav-actions">' +
+              '<button type="button" class="btn btn-primary" data-action-submit="' + WWArt.escapeHtml(rid) + '">💌 ' + (status === 'submitted' ? '更新暖語' : '送出暖語') + '</button>' +
+              '<button type="button" class="btn btn-soft" data-action-draft="' + WWArt.escapeHtml(rid) + '">✎ 儲存草稿</button>' +
+            '</div>'
+          : '') +
+        '<div class="random-sub-actions">' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-rand-prev" ' + (state.randomHistory.length === 0 ? 'disabled' : '') + '>← 返回上一位</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-rand-skip">先跳過</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-rand-next">換下一位 →</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-rand-to-full">📋 切換至全覽模式</button>' +
+        '</div>' +
+      '</div>';
+
+    const cardEl = stage.querySelector('.random-card');
+    bindCardEvents(cardEl, rid, true);
+
+    $('btn-rand-skip').addEventListener('click', function() {
+      if (hasUnsavedChanges(rid)) autoSaveDraft(rid, cardEl);
+      state.randomSkippedSet[rid] = true;
+      pickNextRandom(true);
+    });
+    $('btn-rand-next').addEventListener('click', function() {
+      if (hasUnsavedChanges(rid)) autoSaveDraft(rid, cardEl);
+      pickNextRandom(true);
+    });
+    $('btn-rand-prev').addEventListener('click', function() {
+      if (state.randomHistory.length === 0) return;
+      if (hasUnsavedChanges(rid)) autoSaveDraft(rid, cardEl);
+      state.randomCurrentId = state.randomHistory.pop();
+      renderRandomMode();
+    });
+    $('btn-rand-to-full').addEventListener('click', function() { switchWriteMode('full'); });
+  }
+
+  /* ============================================================================
+   * 視圖 5：我的冬日暖語信箱 + 第二階段紀念卡與回憶冊
+   * ============================================================================ */
+  function loadAndRenderInbox() {
+    if (!state.currentMember) { navigateTo('identity'); return; }
+    $('inbox-export-actions').classList.add('hidden');
+    $('inbox-content').innerHTML = '<div class="empty-card"><p>正在輕輕打開你的冬日暖語信箱…</p></div>';
+
+    callServer('apiGetInbox', state.token)
+      .then(function(data) {
+        state.inboxData = data;
+        renderInbox();
+      })
+      .catch(function(err) {
+        $('inbox-content').innerHTML = '<div class="empty-card"><p>無法載入暖語信箱：' + WWArt.escapeHtml(err.message) + '</p></div>';
+      });
+  }
+
+  function renderInbox() {
+    const data = state.inboxData;
+    const box = $('inbox-content');
+    if (!data) return;
+
+    // 統一揭曉之前：不顯示寄件人、內容、圖片或數量
+    if (!data.revealed) {
+      $('inbox-export-actions').classList.add('hidden');
+      box.innerHTML =
+        '<div class="sealed-box">' +
+          '<div class="sealed-art">' + WWArt.SEALED_INBOX_SVG + '</div>' +
+          '<h3>冬日暖語正在悄悄準備中</h3>' +
+          '<p style="font-size:1.06rem; line-height:1.88;">「' + WWArt.escapeHtml(data.sealed_message) + '」</p>' +
+          (data.reveal_datetime ? '<p class="muted" style="margin-top:0.85rem;">預定揭曉時間（台灣時間）：' + WWArt.escapeHtml(formatTaipeiDateTime(data.reveal_datetime)) + '</p>' : '') +
+        '</div>';
+      return;
+    }
+
+    if (!data.messages || data.messages.length === 0) {
+      $('inbox-export-actions').classList.add('hidden');
+      box.innerHTML =
+        '<div class="empty-card">' +
+          '<div class="sealed-art">' + WWArt.SEALED_INBOX_SVG + '</div>' +
+          '<h3>有些暖意，正在路上。</h3>' +
+          '<p class="muted">長老們正在慢慢書寫對你的感謝與回憶，過一陣子再回來拆信看看吧！</p>' +
+        '</div>';
+      return;
+    }
+
+    $('inbox-export-actions').classList.remove('hidden');
+    let html =
+      '<div class="inbox-hero">' +
+        '<p class="eyebrow">' + WWArt.escapeHtml(data.activity_theme || '和平魔法森林 冬至慶典') + '</p>' +
+        '<h2>「這個冬天，有 ' + data.total_count + ' 位長老想對你說些話。」</h2>' +
+        '<p class="muted">輕點信封，慢慢拆開專屬於你的冬日回憶。</p>' +
+      '</div><div class="inbox-grid">';
+
+    data.messages.forEach(function(item) {
+      if (!state.openedEnvelopes[item.message_id]) {
+        html +=
+          '<article class="envelope-card is-closed" data-open-env="' + WWArt.escapeHtml(item.message_id) + '">' +
+            '<div class="envelope-flap"></div>' +
+            renderAvatarHtml(item.sender, 'avatar-md') +
+            '<div style="font-family:var(--font-display); font-weight:700; font-size:1.18rem; color:var(--forest);">來自 ' + WWArt.escapeHtml(item.sender.name) + ' 的冬日信封</div>' +
+            '<span class="wax-seal" aria-hidden="true">❤</span>' +
+            '<div class="muted" style="font-size:0.86rem;">點擊拆開這封暖語</div>' +
+          '</article>';
+      } else {
+        const photos = (item.attachments || []).map(function(att) {
+          const cached = state.attachmentCache[att.attachment_id];
+          if (!cached) lazyLoadAttachment(att.attachment_id);
+          return '<div class="letter-photo-frame" data-att-preview="' + WWArt.escapeHtml(att.attachment_id) + '">' +
+            (cached ? '<img src="' + cached + '" alt="回憶照片">' : '<div class="photo-thumb-loading">載入照片中…</div>') +
+          '</div>';
+        }).join('');
+
+        html +=
+          '<article class="envelope-card letter-opened">' +
+            '<div class="letter-sender-row">' +
+              renderAvatarHtml(item.sender, 'avatar-sm') +
+              '<strong style="font-family:var(--font-display); font-size:1.18rem; color:var(--forest);">' + WWArt.escapeHtml(item.sender.name) + '</strong>' +
+            '</div>' +
+            (item.message_text ? '<p class="letter-body-text">' + WWArt.escapeHtml(item.message_text) + '</p>' : '') +
+            (photos ? '<div class="letter-photos">' + photos + '</div>' : '') +
+            '<div class="letter-footer">' +
+              '<span>🗓️ ' + WWArt.escapeHtml(formatShortDate(item.submitted_at)) + '</span>' +
+              '<button type="button" class="btn btn-soft btn-xs" data-download-card="' + WWArt.escapeHtml(item.message_id) + '">🖼️ 下載紀念卡</button>' +
+            '</div>' +
+          '</article>';
+      }
+    });
+
+    html += '</div>';
+    box.innerHTML = html;
+
+    box.querySelectorAll('[data-open-env]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        const id = el.getAttribute('data-open-env');
+        el.classList.add('is-opening');
+        setTimeout(function() {
+          state.openedEnvelopes[id] = true;
+          renderInbox();
+        }, state.reducedMotion ? 10 : 280);
+      });
+    });
+
+    box.querySelectorAll('[data-att-preview] img').forEach(function(img) {
+      img.addEventListener('click', function() { openLightbox(img.src, ''); });
+    });
+
+    box.querySelectorAll('[data-download-card]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const id = btn.getAttribute('data-download-card');
+        const found = data.messages.find(function(x) { return x.message_id === id; });
+        if (found) downloadCommemorativeCard(found);
+      });
+    });
+  }
+
+  function downloadCommemorativeCard(item) {
+    const canvas = $('helper-canvas');
+    const W = 900;
+    const text = item.message_text || '（附上了溫暖的冬日回憶照片）';
+    const ctx = canvas.getContext('2d');
+    ctx.font = '28px "Noto Sans TC", "PingFang TC", sans-serif';
+    const lines = wrapCjkLines(ctx, text, W - 180);
+    const H = Math.max(660, 340 + lines.length * 46 + 135);
+    canvas.width = W;
+    canvas.height = H;
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#FFFDF8');
+    grad.addColorStop(1, '#F6EBDA');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#2C5243'; ctx.lineWidth = 6; ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = 'rgba(139, 90, 60, 0.35)'; ctx.lineWidth = 2; ctx.strokeRect(42, 42, W - 84, H - 84);
+
+    ctx.fillStyle = '#2C5243';
+    ctx.font = 'bold 34px "LXGW WenKai TC", "Noto Sans TC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText((state.inboxData && state.inboxData.app_title) || '冬日拾暖｜想對你說的話', W / 2, 110);
+
+    ctx.fillStyle = '#8B5A3C';
+    ctx.font = '20px "Noto Sans TC", sans-serif';
+    ctx.fillText(((state.inboxData && state.inboxData.event_year) || '115冬') + ' · ' + ((state.inboxData && state.inboxData.activity_theme) || '和平魔法森林 冬至慶典'), W / 2, 148);
+
+    const recName = state.currentMember ? state.currentMember.name : '';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#C76152';
+    ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+    ctx.fillText('給親愛的 ' + recName + ' 長老：', 90, 218);
+
+    ctx.fillStyle = '#4A3123';
+    ctx.font = '28px "Noto Sans TC", "PingFang TC", sans-serif';
+    let y = 276;
+    lines.forEach(function(ln) { ctx.fillText(ln, 90, y); y += 46; });
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#2C5243';
+    ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+    ctx.fillText('—— ' + item.sender.name + ' 留', W - 90, H - 110);
+    ctx.fillStyle = '#7C6657';
+    ctx.font = '20px "Noto Sans TC", sans-serif';
+    ctx.fillText(formatShortDate(item.submitted_at) + ' · 傳承暖意，讓愛延續', W - 90, H - 72);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = '冬日拾暖_' + item.sender.name + '_給_' + recName + '.png';
+    a.click();
+    showToast('已下載冬日紀念卡圖片！');
+  }
+
+  function wrapCjkLines(ctx, text, maxW) {
+    const out = [];
+    String(text).split('\n').forEach(function(p) {
+      if (!p) { out.push(''); return; }
+      let line = '';
+      for (let i = 0; i < p.length; i++) {
+        if (ctx.measureText(line + p[i]).width > maxW && line) { out.push(line); line = p[i]; }
+        else line += p[i];
+      }
+      if (line) out.push(line);
+    });
+    return out;
+  }
+
+  function openMemoryBook() {
+    const data = state.inboxData;
+    if (!data || !data.revealed || !data.messages || !data.messages.length) return;
+    const overlay = $('memory-book-overlay');
+    overlay.classList.remove('hidden');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    const rec = data.recipient || state.currentMember;
+    let html =
+      '<div class="memory-book-toolbar">' +
+        '<strong>📖 ' + WWArt.escapeHtml(rec.name) + ' 的個人冬日回憶冊</strong>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btn-book-print">🖨️ 列印／另存 PDF</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="btn-book-close">✕ 關閉</button>' +
+        '</div>' +
+      '</div><div class="memory-book-sheet">' +
+        '<section class="book-cover">' +
+          '<p style="letter-spacing:0.16em; opacity:0.88;">' + WWArt.escapeHtml((data.event_year || '115冬') + ' · ' + (data.activity_theme || '和平魔法森林 冬至慶典')) + '</p>' +
+          '<h1>' + WWArt.escapeHtml(data.app_title || '冬日拾暖｜想對你說的話') + '</h1>' +
+          '<div style="margin:1.5rem auto;">' + renderAvatarHtml(rec, 'avatar-xl') + '</div>' +
+          '<h2 style="font-family:var(--font-display); margin:0.4rem 0;">給 ' + WWArt.escapeHtml(rec.name) + ' 長老的冬日回憶冊</h2>' +
+          '<p style="opacity:0.9;">收錄 ' + data.total_count + ' 份夥伴的感謝與祝福 · 傳承暖意，讓愛延續</p>' +
+        '</section>';
+
+    data.messages.forEach(function(item) {
+      const photos = (item.attachments || []).map(function(att) {
+        const cached = state.attachmentCache[att.attachment_id];
+        if (!cached) lazyLoadAttachment(att.attachment_id);
+        return '<div class="letter-photo-frame" data-att-preview="' + WWArt.escapeHtml(att.attachment_id) + '">' +
+          (cached ? '<img src="' + cached + '" alt="回憶照片">' : '<div class="photo-thumb-loading">載入照片中…</div>') +
+        '</div>';
+      }).join('');
+      html +=
+        '<article class="book-entry">' +
+          '<div class="letter-sender-row">' + renderAvatarHtml(item.sender, 'avatar-sm') +
+            '<div><strong style="font-family:var(--font-display); font-size:1.15rem; color:var(--forest);">' + WWArt.escapeHtml(item.sender.name) + '</strong>' +
+            '<div class="muted" style="font-size:0.82rem;">' + WWArt.escapeHtml(formatShortDate(item.submitted_at)) + '</div></div>' +
+          '</div>' +
+          (item.message_text ? '<p class="letter-body-text">' + WWArt.escapeHtml(item.message_text) + '</p>' : '') +
+          (photos ? '<div class="letter-photos">' + photos + '</div>' : '') +
+        '</article>';
+    });
+    html += '</div>';
+    overlay.innerHTML = html;
+
+    $('btn-book-print').addEventListener('click', function() { window.print(); });
+    $('btn-book-close').addEventListener('click', function() {
+      overlay.classList.add('hidden');
+      overlay.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  /* ============================================================================
+   * 綁定事件與啟動
+   * ============================================================================ */
+  function bindEvents() {
+    $('header-brand-icon').innerHTML = WWArt.BRAND_MINI_SVG;
+    $('hero-forest-svg').innerHTML = WWArt.HERO_FOREST_SVG;
+
+    $('btn-toggle-motion').addEventListener('click', toggleMotion);
+    $('btn-landing-motion').addEventListener('click', toggleMotion);
+    $('btn-header-home').addEventListener('click', function() { navigateTo(state.currentMember ? 'home' : 'landing'); });
+    $('btn-header-profile').addEventListener('click', function() { if (state.currentMember) navigateTo('home'); });
+
+    $('btn-start-warmth').addEventListener('click', function() { navigateTo(state.currentMember ? 'home' : 'identity'); });
+    $('btn-identity-back').addEventListener('click', function() { navigateTo('landing'); });
+
+    // 主頁事件
+    $('btn-home-avatar').addEventListener('click', function() { openAvatarModal(false); });
+    $('btn-home-edit-avatar').addEventListener('click', function() { openAvatarModal(false); });
+    $('btn-home-view-drafts').addEventListener('click', function() {
+      state.writeMode = 'full'; state.writeStatusFilter = 'draft'; navigateTo('write');
+    });
+    $('btn-home-view-sent').addEventListener('click', function() {
+      state.writeMode = 'full'; state.writeStatusFilter = 'submitted'; navigateTo('write');
+    });
+    $('btn-home-to-landing').addEventListener('click', function() { navigateTo('landing'); });
+    $('btn-home-logout').addEventListener('click', function() {
+      showConfirm('登出／切換身分', '登出後會清除本裝置的登入憑證與私人快取，重新進入時須再次驗證。確定要登出嗎？', '確認登出')
+        .then(function(ok) {
+          if (!ok) return;
+          const tok = state.token;
+          clearLocalSession();
+          if (tok) callServer('apiLogout', tok).catch(function() {});
+          showToast('已安全登出！', 'warm');
+          navigateTo('identity');
+        });
+    });
+
+    $('btn-enter-write').addEventListener('click', function() {
+      state.writeMode = 'full'; state.writeStatusFilter = 'all'; navigateTo('write');
+    });
+    $('btn-enter-inbox').addEventListener('click', function() { navigateTo('inbox'); });
+
+    // 頭像裁切器事件
+    $('btn-avatar-pick').addEventListener('click', function() { $('avatar-file-input').click(); });
+    $('avatar-file-input').addEventListener('change', function(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      ev.target.value = '';
+      if (f) startAvatarCropperWithFile(f);
+    });
+    $('btn-avatar-skip-first').addEventListener('click', function() { closeModal('modal-avatar'); });
+    $('btn-avatar-remove').addEventListener('click', function() {
+      showConfirm('恢復預設動物頭像', '確定要移除上傳的照片，改回可愛動物角色插圖嗎？', '確定恢復')
+        .then(function(ok) {
+          if (!ok) return;
+          return callServer('apiRemoveAvatar', state.token).then(function(res) {
+            state.currentMember = res.member;
+            state.memberMap[res.member.member_id] = res.member;
+            delete state.avatarCache[res.member.member_id];
+            updateAvatarInDom(res.member.member_id, '');
+            showToast('已恢復預設動物頭像！');
+            closeModal('modal-avatar');
+          });
+        })
+        .catch(function(err) { showToast(err.message || '操作失敗', 'error'); });
+    });
+
+    $('cropper-zoom').addEventListener('input', function(ev) {
+      state.cropper.zoom = parseFloat(ev.target.value) || 1;
+      drawCropperCanvas();
+    });
+    $('btn-crop-cancel').addEventListener('click', function() {
+      $('avatar-crop-mode').classList.add('hidden');
+      $('avatar-preview-mode').classList.remove('hidden');
+    });
+    $('btn-crop-upload').addEventListener('click', uploadCroppedAvatar);
+
+    const stage = $('cropper-stage');
+    function onDragStart(x, y) { state.cropper.dragging = true; state.cropper.lastX = x; state.cropper.lastY = y; }
+    function onDragMove(x, y) {
+      if (!state.cropper.dragging) return;
+      state.cropper.offsetX += (x - state.cropper.lastX) * 1.3;
+      state.cropper.offsetY += (y - state.cropper.lastY) * 1.3;
+      state.cropper.lastX = x; state.cropper.lastY = y;
+      drawCropperCanvas();
+    }
+    function onDragEnd() { state.cropper.dragging = false; }
+    stage.addEventListener('mousedown', function(e) { onDragStart(e.clientX, e.clientY); });
+    window.addEventListener('mousemove', function(e) { onDragMove(e.clientX, e.clientY); });
+    window.addEventListener('mouseup', onDragEnd);
+    stage.addEventListener('touchstart', function(e) {
+      if (e.touches[0]) onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchmove', function(e) {
+      if (e.touches[0]) onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    stage.addEventListener('touchend', onDragEnd);
+
+    // 書寫區事件
+    $('btn-write-back').addEventListener('click', function() {
+      Object.keys(state.dirtyTextMap).forEach(function(rid) {
+        if (hasUnsavedChanges(rid) && getMsg(rid).status !== 'submitted') autoSaveDraft(rid, null);
+      });
+      navigateTo('home');
+    });
+    $('btn-open-batch-submit').addEventListener('click', openBatchSubmitModal);
+    $('btn-confirm-batch-submit').addEventListener('click', executeBatchSubmit);
+    document.querySelectorAll('#view-write .mode-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() { switchWriteMode(tab.getAttribute('data-mode')); });
+    });
+    $('write-search').addEventListener('input', function(ev) { state.writeSearch = ev.target.value; renderFullMode(); });
+    document.querySelectorAll('#write-status-filters .chip').forEach(function(c) {
+      c.addEventListener('click', function() {
+        state.writeStatusFilter = c.getAttribute('data-status');
+        document.querySelectorAll('#write-status-filters .chip').forEach(function(x) { x.classList.toggle('active', x === c); });
+        renderFullMode();
+      });
+    });
+
+    // 信箱事件
+    $('btn-inbox-back').addEventListener('click', function() { navigateTo('home'); });
+    $('btn-open-memory-book').addEventListener('click', openMemoryBook);
+
+    // 彈窗關閉
+    document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+      btn.addEventListener('click', function() { closeModal(btn.getAttribute('data-close-modal')); });
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(function(bd) {
+      bd.addEventListener('click', function(ev) {
+        if (ev.target === bd && bd.id !== 'modal-confirm') bd.classList.add('hidden');
+      });
+    });
+
+    // 離線提示
+    function updateNet() {
+      const b = $('network-banner');
+      if (!navigator.onLine) {
+        b.textContent = '⚠️ 目前網路中斷：你輸入的文字會先暫存於此裝置，待恢復連線後即可儲存或送出。';
+        b.classList.remove('hidden');
+      } else b.classList.add('hidden');
+    }
+    window.addEventListener('online', updateNet);
+    window.addEventListener('offline', updateNet);
+    updateNet();
+  }
+
+  function bootstrap() {
+    initAmbient();
+    bindEvents();
+
+    const savedToken = safeStoreGet(STORAGE.MEMBER_TOKEN) || '';
+    callServer('apiGetPublicInit')
+      .then(function(data) {
+        state.publicInit = data;
+        state.members = data.members || [];
+        state.memberMap = {};
+        state.members.forEach(function(m) { state.memberMap[m.member_id] = m; });
+        state.writingPrompts = data.writing_prompts || [];
+        state.settings = Object.assign({}, data);
+
+        $('landing-theme-pill').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
+        $('header-theme-sub').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
+        $('landing-year-label').textContent = '和平實驗國民小學 · ' + (data.event_year || '115冬');
+        if (data.home_intro_text) $('landing-intro-quote').textContent = '「' + data.home_intro_text + '」';
+        if (global.__GAS_API_URL__) {
+          $('link-admin-console').href = 'admin.html';
+          $('link-admin-console').removeAttribute('target');
+        } else if (data.admin_url) {
+          $('link-admin-console').href = data.admin_url;
+        }
+
+        if (savedToken) {
+          return callServer('apiValidateSession', savedToken)
+            .then(function(summary) {
+              applyMemberSummary(summary);
+              const h = $('landing-resume-hint');
+              h.textContent = '歡迎回來，' + summary.member.name + ' 長老！點擊上方按鈕即可直接進入個人主頁。';
+              h.classList.remove('hidden');
+              syncHeaderUser();
+            })
+            .catch(function() { clearLocalSession(); });
+        }
+      })
+      .catch(function(err) {
+        showToast(err.message || '載入系統資料失敗，請重新整理。', 'error');
+      });
+  }
+
+  document.addEventListener('DOMContentLoaded', bootstrap);
+})(window);
+</script>
+
+</body>
+</html>

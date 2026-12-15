@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2C5243">
+  <title>管理員後台｜冬日拾暖｜想對你說的話</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --cream: #FAF5EB;
+    --paper: #FFFDF8;
+    --paper-soft: #F4EBDD;
+    --wood-tint: rgba(139, 90, 60, 0.05);
+    --warm-yellow: #F3C66E;
+    --warm-yellow-soft: #FDF1D3;
+    --caramel: #8B5A3C;
+    --caramel-dark: #4A3123;
+    --caramel-muted: #7C6657;
+    --forest: #2C5243;
+    --forest-mid: #467360;
+    --forest-soft: #E5EFE8;
+    --brick: #C76152;
+    --brick-soft: #FCEAE6;
+    --border: rgba(139, 90, 60, 0.18);
+    --shadow-sm: 0 4px 14px rgba(74, 49, 35, 0.06);
+    --shadow-md: 0 10px 28px rgba(74, 49, 35, 0.10);
+    --shadow-lg: 0 18px 46px rgba(44, 82, 67, 0.14);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+    --font-display: 'LXGW WenKai TC', 'Klee One', 'PingFang TC', 'Noto Serif TC', serif;
+    --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      repeating-linear-gradient(90deg, rgba(139, 90, 60, 0.018) 0px, rgba(139, 90, 60, 0.018) 2px, transparent 2px, transparent 28px),
+      radial-gradient(circle at 15% 10%, #FFF7E4 0%, #FAF5EB 48%, #EEE5D5 100%);
+    color: var(--caramel-dark);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .hidden { display: none !important; }
+  .muted { color: var(--caramel-muted); }
+  .tiny-hint { font-size: 0.84rem; color: var(--caramel-muted); margin: 0.55rem 0 0; }
+
+  /* ================= 漂浮氛圍背景（支援減少動畫） ================= */
+  .ambient-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .ambient-particle {
+    position: absolute;
+    top: -10%;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: wwFloat var(--dur, 19s) linear var(--delay, 0s) infinite;
+    font-size: var(--size, 14px);
+    filter: drop-shadow(0 0 6px rgba(243, 198, 110, 0.4));
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243, 198, 110, 0.42) 0%, rgba(243, 198, 110, 0) 70%);
+    animation: wwOrb var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
+  }
+  @keyframes wwFloat {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.58; }
+    85% { opacity: 0.5; }
+    100% { transform: translate3d(var(--drift, 28px), 115vh, 0) rotate(130deg); opacity: 0; }
+  }
+  @keyframes wwOrb {
+    0% { transform: scale(0.92); opacity: 0.24; }
+    100% { transform: scale(1.14); opacity: 0.52; }
+  }
+
+  body.reduced-motion .ambient-layer { display: none; }
+  body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  @media (prefers-reduced-motion: reduce) { .ambient-layer { display: none; } }
+
+  /* ================= 頂部導覽列 ================= */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250, 245, 235, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: none;
+    border: none;
+    padding: 0.2rem 0.35rem;
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--forest);
+  }
+  .brand-chip:hover { background: rgba(44, 82, 67, 0.06); }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-text strong { font-family: var(--font-display); font-size: 1.08rem; letter-spacing: 0.04em; }
+  .brand-text small { font-size: 0.74rem; color: var(--caramel-muted); }
+
+  .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+  .icon-pill, .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    border: 1px solid var(--border);
+    background: var(--paper);
+    color: var(--caramel-dark);
+    border-radius: 999px;
+    padding: 0.42rem 0.8rem;
+    min-height: 38px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .user-pill { padding: 0.25rem 0.85rem 0.25rem 0.28rem; }
+  .mini-avatar { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; display: inline-flex; flex-shrink: 0; }
+  .user-pill-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+
+  .network-banner {
+    position: sticky;
+    top: 56px;
+    z-index: 29;
+    background: var(--brick);
+    color: #fff;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  /* ================= 主容器 ================= */
+  .app-main {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.2rem 1rem 6rem; /* 預留底部空間避免手機鍵盤遮住輸入區 */
+  }
+  .view { animation: fadeSlideIn 0.26s ease; }
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= 首頁 ================= */
+  .view-landing {
+    min-height: calc(100vh - 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .landing-card {
+    width: 100%;
+    max-width: 680px;
+    background: linear-gradient(180deg, rgba(255, 253, 248, 0.97) 0%, rgba(249, 242, 229, 0.97) 100%);
+    border: 1.5px solid rgba(139, 90, 60, 0.2);
+    border-radius: 32px;
+    padding: 1.5rem 1.75rem 1.8rem;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .landing-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .school-pill {
+    display: inline-flex;
+    align-items: center;
+    background: var(--forest-soft);
+    color: var(--forest);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+  }
+  .text-chip {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--caramel-muted);
+    border-radius: 999px;
+    padding: 0.3rem 0.78rem;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .hero-illustration { max-width: 420px; margin: 0.7rem auto 0.25rem; }
+  .eyebrow { font-size: 0.86rem; letter-spacing: 0.16em; color: var(--caramel); margin: 0.2rem 0; font-weight: 500; }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 3.1rem);
+    color: var(--forest);
+    margin: 0.15rem 0 0;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+  .hero-subtitle {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+    color: var(--brick);
+    margin: 0.25rem 0 1.2rem;
+    letter-spacing: 0.08em;
+  }
+  .hero-quote {
+    margin: 0 auto 1.6rem;
+    max-width: 520px;
+    background: rgba(255, 253, 248, 0.88);
+    border: 1px dashed rgba(139, 90, 60, 0.3);
+    border-radius: 20px;
+    padding: 1.15rem 1.35rem;
+    font-size: 1.02rem;
+    color: var(--caramel-dark);
+    line-height: 1.85;
+  }
+  .landing-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 1.3rem;
+    font-size: 0.83rem;
+    color: var(--caramel-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  .privacy-note {
+    font-size: 0.78rem;
+    color: var(--caramel-muted);
+    max-width: 520px;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  /* ================= 按鈕（手機觸控友善 >= 44px） ================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 0.96rem;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    padding: 0.62rem 1.3rem;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #2C5243 0%, #3E6C59 100%);
+    color: #FFFDF8;
+    box-shadow: 0 8px 22px rgba(44, 82, 67, 0.24);
+  }
+  .btn-primary:hover:not(:disabled) { box-shadow: 0 10px 26px rgba(44, 82, 67, 0.34); transform: translateY(-1px); }
+  .btn-warm {
+    background: linear-gradient(135deg, #C76152 0%, #D97A67 100%);
+    color: #FFFDF8;
+    box-shadow: 0 6px 18px rgba(199, 97, 82, 0.24);
+  }
+  .btn-soft { background: var(--paper-soft); color: var(--caramel-dark); border-color: var(--border); }
+  .btn-soft:hover:not(:disabled) { background: var(--warm-yellow-soft); }
+  .btn-ghost { background: transparent; color: var(--caramel); border-color: var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: rgba(139, 90, 60, 0.07); }
+  .btn-danger { background: var(--brick); color: #fff; }
+  .btn-xl { min-height: 54px; padding: 0.9rem 2.4rem; font-size: 1.12rem; font-weight: 700; letter-spacing: 0.08em; }
+  .btn-sm { min-height: 38px; padding: 0.42rem 0.95rem; font-size: 0.87rem; }
+  .btn-xs { min-height: 32px; padding: 0.28rem 0.68rem; font-size: 0.8rem; }
+  .btn-block { width: 100%; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .link-btn {
+    background: none;
+    border: none;
+    color: var(--caramel);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0.2rem 0.3rem;
+  }
+
+  /* ================= 頭像 ================= */
+  .avatar-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--warm-yellow-soft);
+    border: 2.5px solid #FFFDF8;
+    box-shadow: 0 4px 12px rgba(74, 49, 35, 0.12);
+    flex-shrink: 0;
+  }
+  .avatar-wrap img, .avatar-wrap svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar-xs { width: 38px; height: 38px; }
+  .avatar-sm { width: 50px; height: 50px; }
+  .avatar-md { width: 72px; height: 72px; }
+  .avatar-lg { width: 88px; height: 88px; }
+  .avatar-xl { width: 122px; height: 122px; }
+
+  /* ================= 表單與篩選列 ================= */
+  .section-header { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; margin-bottom: 1.2rem; }
+  .section-title-group h2 { font-family: var(--font-display); color: var(--forest); font-size: 1.65rem; margin: 0; }
+  .section-title-group p { margin: 0.25rem 0 0; }
+
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.15rem;
+    background: rgba(255, 253, 248, 0.84);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+  }
+  .search-wrap { position: relative; width: 100%; }
+  .search-icon { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); opacity: 0.6; pointer-events: none; }
+
+  .input-search, .input-text, .input-textarea, .input-select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--caramel-dark);
+    background: var(--paper);
+    border: 1.5px solid rgba(139, 90, 60, 0.24);
+    border-radius: 14px;
+    padding: 0.72rem 0.95rem;
+    min-height: 44px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .input-search { padding-left: 2.45rem; }
+  .input-search:focus, .input-text:focus, .input-textarea:focus, .input-select:focus {
+    outline: none;
+    border-color: var(--forest-mid);
+    box-shadow: 0 0 0 3px rgba(44, 82, 67, 0.12);
+  }
+  .input-textarea { resize: vertical; min-height: 122px; line-height: 1.75; }
+  .input-otp { text-align: center; letter-spacing: 0.35em; font-size: 1.4rem; font-weight: 700; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--caramel-dark);
+    border-radius: 999px;
+    padding: 0.38rem 0.9rem;
+    min-height: 36px;
+    font-size: 0.87rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+
+  /* ================= 14 位長老選擇格線 ================= */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+    gap: 1rem;
+  }
+  .identity-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .identity-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--forest-mid); }
+  .identity-card:active { transform: scale(0.97); }
+  .identity-name { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; color: var(--forest); }
+
+  /* ================= 個人主頁 ================= */
+  .home-hero-card {
+    background: linear-gradient(135deg, #FFFDF8 0%, #FBF2E1 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .home-profile { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
+  .avatar-edit-trigger { position: relative; background: none; border: none; padding: 0; cursor: pointer; border-radius: 50%; }
+  .avatar-edit-badge {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--forest);
+    color: #fff;
+    font-size: 0.72rem;
+    padding: 0.14rem 0.56rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .home-greeting h2 { font-family: var(--font-display); color: var(--forest); margin: 0.1rem 0 0.25rem; font-size: clamp(1.38rem, 4vw, 1.85rem); }
+  .home-greeting p { margin: 0; }
+  .home-quick-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; padding-top: 0.85rem; border-top: 1px dashed var(--border); }
+
+  .portal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; margin-bottom: 1.4rem; }
+  .portal-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .portal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .portal-write { border-color: rgba(44, 82, 67, 0.24); }
+  .portal-inbox { border-color: rgba(199, 97, 82, 0.28); background: linear-gradient(135deg, #FFFDF8 0%, #FFF4EE 100%); }
+  .portal-art { width: 74px; height: 74px; flex-shrink: 0; }
+  .portal-body { flex: 1; }
+  .portal-tag { display: inline-block; font-size: 0.76rem; color: var(--caramel); background: var(--warm-yellow-soft); padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.35rem; }
+  .portal-body h3 { font-family: var(--font-display); font-size: 1.42rem; color: var(--forest); margin: 0 0 0.3rem; }
+  .portal-inbox .portal-body h3 { color: var(--brick); }
+  .portal-body p { font-size: 0.92rem; color: var(--caramel-muted); margin: 0 0 0.65rem; }
+  .portal-meta { font-size: 0.85rem; font-weight: 500; color: var(--forest-mid); }
+  .portal-go { font-size: 1.4rem; color: var(--caramel-muted); opacity: 0.55; }
+
+  /* ================= 書寫工作坊 ================= */
+  .write-top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1rem; }
+  .warmth-progress-pill {
+    background: var(--warm-yellow-soft);
+    color: var(--caramel-dark);
+    border: 1px solid rgba(243, 198, 110, 0.7);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .mode-tabs {
+    display: flex;
+    gap: 0.45rem;
+    background: rgba(255, 253, 248, 0.8);
+    border: 1px solid var(--border);
+    padding: 0.35rem;
+    border-radius: 18px;
+    margin-bottom: 1.1rem;
+    overflow-x: auto;
+  }
+  .mode-tab {
+    flex: 1;
+    min-width: max-content;
+    border: none;
+    background: transparent;
+    color: var(--caramel-muted);
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 0.55rem 0.95rem;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+  .mode-tab.active { background: var(--forest); color: #fff; box-shadow: var(--shadow-sm); }
+
+  .notice-banner { border-radius: 16px; padding: 0.85rem 1.1rem; margin-bottom: 1rem; font-size: 0.92rem; line-height: 1.6; }
+  .notice-warm { background: var(--warm-yellow-soft); border: 1px solid rgba(243, 198, 110, 0.72); color: var(--caramel-dark); }
+  .notice-forest { background: var(--forest-soft); border: 1px solid rgba(44, 82, 67, 0.24); color: var(--forest); }
+  .notice-danger { background: var(--brick-soft); border: 1px solid rgba(199, 97, 82, 0.32); color: #8A2D22; }
+
+  .write-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.1rem; }
+  .member-write-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.78rem;
+  }
+  .member-write-card.status-submitted { border-color: rgba(44, 82, 67, 0.35); background: linear-gradient(180deg, #FFFDF8 0%, #F5FBF6 100%); }
+  .member-write-card.status-draft { border-color: rgba(243, 198, 110, 0.85); background: linear-gradient(180deg, #FFFDF8 0%, #FFF9EC 100%); }
+
+  .card-member-head { display: flex; align-items: center; gap: 0.78rem; }
+  .card-member-info { flex: 1; min-width: 0; }
+  .card-member-name { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--forest); }
+
+  .status-pill { font-size: 0.76rem; padding: 0.18rem 0.65rem; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+  .status-pill-empty { background: #F1EAE0; color: var(--caramel-muted); }
+  .status-pill-draft { background: var(--warm-yellow-soft); color: #8A5A10; }
+  .status-pill-submitted { background: var(--forest-soft); color: var(--forest); }
+  .status-pill-locked { background: var(--brick-soft); color: var(--brick); }
+
+  .prompt-strip {
+    background: #FBF5E9;
+    border-left: 3px solid var(--warm-yellow);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.86rem;
+    color: var(--caramel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .prompt-shuffle-btn {
+    background: none;
+    border: none;
+    color: var(--forest-mid);
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    padding: 0.2rem 0.4rem;
+    border-radius: 8px;
+  }
+
+  /* 圖片上傳、順序調整與失敗重試 */
+  .photo-section { display: flex; flex-direction: column; gap: 0.55rem; }
+  .photo-thumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .photo-thumb-item {
+    position: relative;
+    width: 86px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--paper-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-thumb-box { width: 86px; height: 76px; position: relative; }
+  .photo-thumb-box img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+  .photo-thumb-loading { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--caramel-muted); text-align: center; padding: 0.25rem; }
+  .photo-remove-btn {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(45, 29, 20, 0.78);
+    color: #fff;
+    font-size: 0.74rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-order-bar {
+    display: flex;
+    justify-content: space-between;
+    background: rgba(250, 245, 235, 0.95);
+    border-top: 1px solid var(--border);
+  }
+  .photo-order-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--caramel);
+    font-size: 0.74rem;
+    padding: 0.18rem 0;
+    cursor: pointer;
+  }
+  .photo-order-btn:disabled { opacity: 0.28; cursor: default; }
+
+  .photo-upload-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+  .hidden-file-input { display: none; }
+  .card-save-meta { font-size: 0.82rem; color: var(--caramel-muted); min-height: 1.25em; }
+  .card-save-meta.saving { color: var(--forest-mid); }
+  .card-save-meta.error { color: var(--brick); }
+  .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.25rem; }
+
+  /* 隨機暖語翻牌動畫 */
+  .random-stage { max-width: 640px; margin: 0 auto; perspective: 1000px; }
+  .random-card {
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.65rem 1.45rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    animation: cardFlipIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes cardFlipIn {
+    from { opacity: 0; transform: rotateY(-8deg) translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: rotateY(0) translateY(0) scale(1); }
+  }
+  .random-recipient { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.45rem; }
+  .random-recipient h3 { font-family: var(--font-display); font-size: 1.7rem; color: var(--forest); margin: 0.2rem 0 0; }
+  .random-prompt-box {
+    background: linear-gradient(135deg, #FDF6E5 0%, #FAF0D7 100%);
+    border: 1px dashed rgba(139, 90, 60, 0.3);
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    text-align: center;
+    color: var(--caramel-dark);
+    font-size: 0.97rem;
+  }
+  .random-nav-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .random-sub-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding-top: 0.45rem; border-top: 1px dashed var(--border); }
+
+  /* ================= 頭像互動裁切器 ================= */
+  .cropper-stage {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 0.85rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--forest);
+    background: var(--paper-soft);
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: var(--shadow-md);
+  }
+  .cropper-stage:active { cursor: grabbing; }
+  .cropper-stage canvas { width: 100%; height: 100%; display: block; }
+  .cropper-controls { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.8rem; }
+  .cropper-controls input[type="range"] { flex: 1; accent-color: var(--forest); }
+
+  /* ================= 我的冬日暖語信箱 ================= */
+  .inbox-hero {
+    text-align: center;
+    background: linear-gradient(135deg, #FFFDF8 0%, #FCEEE4 100%);
+    border: 1px solid rgba(199, 97, 82, 0.22);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem 1.2rem;
+    margin-bottom: 1.4rem;
+  }
+  .inbox-hero h2 { font-family: var(--font-display); color: var(--forest); font-size: clamp(1.35rem, 4vw, 1.8rem); margin: 0.25rem 0 0.4rem; }
+
+  .sealed-box, .empty-card {
+    background: var(--paper);
+    border: 1.5px dashed rgba(139, 90, 60, 0.26);
+    border-radius: var(--radius-lg);
+    padding: 2.3rem 1.4rem;
+    text-align: center;
+    max-width: 560px;
+    margin: 1rem auto;
+    box-shadow: var(--shadow-sm);
+  }
+  .sealed-box h3, .empty-card h3 { font-family: var(--font-display); color: var(--forest); font-size: 1.42rem; margin: 0.75rem 0 0.5rem; }
+  .sealed-art { max-width: 186px; margin: 0 auto; }
+
+  .inbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.2rem; }
+  .envelope-card {
+    background: linear-gradient(160deg, #FFFDF8 0%, #FBF0DF 100%);
+    border: 1.5px solid rgba(199, 97, 82, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 1.45rem 1.25rem;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .envelope-card.is-closed {
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 245px;
+    gap: 0.65rem;
+  }
+  .envelope-card.is-closed:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .envelope-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 68px;
+    background: linear-gradient(180deg, rgba(243, 198, 110, 0.28) 0%, rgba(243, 198, 110, 0.04) 100%);
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 0.42s ease;
+    transform-origin: top center;
+  }
+  .envelope-card.is-opening .envelope-flap { transform: rotateX(180deg); }
+  .wax-seal {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #DF7A6A 0%, #B84F41 100%);
+    color: #FFF7E8;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    box-shadow: 0 4px 12px rgba(184, 79, 65, 0.34);
+  }
+  .letter-opened { animation: letterReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes letterReveal {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .letter-sender-row { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.8rem; border-bottom: 1px dashed rgba(139, 90, 60, 0.22); margin-bottom: 0.85rem; }
+  .letter-body-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 1.02rem;
+    line-height: 1.88;
+    color: var(--caramel-dark);
+    margin: 0 0 0.9rem;
+    animation: textFloatIn 0.7s ease;
+  }
+  @keyframes textFloatIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .letter-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin-bottom: 0.9rem; }
+  .letter-photo-frame { aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--paper-soft); border: 1px solid var(--border); cursor: zoom-in; }
+  .letter-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .letter-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; padding-top: 0.65rem; border-top: 1px solid rgba(139, 90, 60, 0.12); font-size: 0.83rem; color: var(--caramel-muted); }
+
+  /* ================= 管理員後台專用樣式 ================= */
+  .admin-login-card {
+    max-width: 470px;
+    margin: 2.2rem auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .admin-badge { display: inline-block; background: var(--forest); color: #fff; font-size: 0.78rem; padding: 0.2rem 0.72rem; border-radius: 999px; }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0.85rem; margin-bottom: 1.15rem; }
+  .stat-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+  .stat-label { font-size: 0.84rem; color: var(--caramel-muted); }
+  .stat-value { font-size: 1.85rem; font-weight: 700; color: var(--forest); line-height: 1.25; margin-top: 0.18rem; }
+  .stat-sub { font-size: 0.78rem; color: var(--caramel-muted); margin-top: 0.15rem; }
+
+  .admin-panel-card { background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); margin-bottom: 1rem; }
+  .admin-panel-card h3 { font-family: var(--font-display); color: var(--forest); margin: 0 0 0.85rem; font-size: 1.2rem; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+  .field-label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 500; color: var(--caramel-dark); }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.68rem 0.88rem; background: var(--cream); border-radius: 12px; border: 1px solid var(--border); }
+  .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--forest); cursor: pointer; flex-shrink: 0; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--paper); }
+  .data-table th, .data-table td { padding: 0.62rem 0.72rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .data-table th { background: var(--forest-soft); color: var(--forest); font-weight: 600; }
+
+  .matrix-cell { text-align: center !important; min-width: 34px; font-size: 0.8rem; }
+  .matrix-self { background: #F1ECE3; color: #BBB; }
+  .matrix-submitted { background: #E3F2E7; color: #2C5243; font-weight: 700; }
+  .matrix-draft { background: #FDF3D7; color: #9A6412; }
+
+  .qr-box { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .qr-canvas-frame { background: #fff; padding: 12px; border-radius: 16px; border: 1px solid var(--border); display: inline-flex; box-shadow: var(--shadow-sm); }
+
+  /* ================= 彈窗、燈箱、Toast ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(34, 24, 18, 0.58);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.55rem;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+  }
+  .modal-sm { max-width: 440px; }
+  .modal-md { max-width: 640px; }
+  .modal-close {
+    position: absolute; top: 0.85rem; right: 0.85rem;
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: var(--paper-soft); color: var(--caramel-dark); font-size: 1rem; cursor: pointer;
+  }
+  .auth-member-preview { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1rem; }
+  .auth-member-preview h3 { font-family: var(--font-display); color: var(--forest); margin: 0.55rem 0 0.15rem; font-size: 1.5rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.15rem; flex-wrap: wrap; }
+
+  .lightbox-inner { position: relative; max-width: 94vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; }
+  .lightbox-inner img { max-width: 92vw; max-height: 80vh; border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); background: #fff; }
+  .lightbox-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; border: none; background: #fff; color: var(--caramel-dark); font-size: 1.1rem; cursor: pointer; box-shadow: var(--shadow-md); }
+  .lightbox-caption { color: #FAF5EB; font-size: 0.88rem; margin-top: 0.6rem; }
+
+  .stack-sm { display: flex; flex-direction: column; gap: 0.55rem; }
+  .stack-md { display: flex; flex-direction: column; gap: 0.9rem; }
+  .form-error { color: var(--brick); font-size: 0.88rem; margin: 0; line-height: 1.5; }
+
+  .toast-container {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: min(92vw, 420px);
+    pointer-events: none;
+  }
+  .toast { background: rgba(44, 82, 67, 0.96); color: #FFFDF8; padding: 0.75rem 1.05rem; border-radius: 14px; box-shadow: var(--shadow-md); font-size: 0.92rem; text-align: center; }
+  .toast.toast-error { background: rgba(186, 73, 59, 0.97); }
+  .toast.toast-warm { background: rgba(124, 79, 51, 0.97); }
+
+  /* ================= 個人冬日回憶冊（預覽與列印） ================= */
+  .memory-book-overlay { position: fixed; inset: 0; z-index: 75; background: var(--cream); overflow-y: auto; padding: 1.5rem 1rem 3rem; }
+  .memory-book-toolbar { max-width: 780px; margin: 0 auto 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--border); padding: 0.85rem 1.1rem; border-radius: 16px; }
+  .memory-book-sheet { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.35rem; }
+  .book-cover {
+    background: linear-gradient(155deg, #2C5243 0%, #3F6D59 100%);
+    color: #FAF5EB;
+    border-radius: 26px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    page-break-after: always;
+  }
+  .book-cover h1 { font-family: var(--font-display); font-size: 2.15rem; margin: 0.6rem 0 0.3rem; }
+  .book-entry { background: var(--paper); border: 1px solid var(--border); border-radius: 20px; padding: 1.45rem; page-break-inside: avoid; }
+
+  @media print {
+    body > *:not(#memory-book-overlay) { display: none !important; }
+    #memory-book-overlay { position: static !important; display: block !important; padding: 0 !important; background: #fff !important; }
+    .memory-book-toolbar { display: none !important; }
+    .book-cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .hide-xs { display: none; }
+    .landing-card { padding: 1.25rem 1.1rem 1.45rem; border-radius: 24px; }
+    .identity-grid { grid-template-columns: repeat(2, 1fr); gap: 0.78rem; }
+    .write-cards-grid, .inbox-grid { grid-template-columns: 1fr; }
+    .random-nav-actions { grid-template-columns: 1fr; }
+    .portal-card { flex-direction: column; text-align: center; }
+    .portal-go { display: none; }
+  }
+</style>
+
+<script>window.__GAS_API_URL__ = "https://script.google.com/macros/s/AKfycbyr7Y6ei1WvylStARuehlEAzZHraOZWNPZrMZoPGQ2TOI4whsbU9xUZ4EitGJBGZD68wg/exec";</script>
+
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-chip" style="cursor:default;">
+        <span id="admin-brand-icon"></span>
+        <span class="brand-text">
+          <strong>管理員後台（赫曼陸龜）｜冬日拾暖</strong>
+          <small>和平魔法森林 冬至慶典 · 獨立權限管理</small>
+        </span>
+      </div>
+      <div class="header-actions">
+        <a id="link-back-user-site" class="btn btn-ghost btn-sm" href="./">← 前往長老前台</a>
+        <button type="button" class="btn btn-soft btn-sm hidden" id="btn-admin-logout">登出管理員</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 管理員獨立登入表單 -->
+    <section id="admin-login-section" class="admin-login-card">
+      <span class="admin-badge">🔐 獨立管理員驗證</span>
+      <h2 style="font-family:var(--font-display); color:var(--forest); margin:0.65rem 0 0.35rem;">冬日拾暖｜活動管理後台</h2>
+      <p class="muted" style="margin-top:0; font-size:0.92rem;">
+        本平台活動管理員與試算表擁有者皆為赫曼陸龜。管理員後台與一般長老前台分開驗證，請透過獨立管理員帳密登入。
+      </p>
+      <form id="admin-login-form" class="stack-md">
+        <label class="field-label">
+          <span>管理員帳號</span>
+          <input type="text" id="admin-account-input" class="input-text" value="admin" autocomplete="username" required>
+        </label>
+        <label class="field-label">
+          <span>管理員密碼</span>
+          <input type="password" id="admin-password-input" class="input-text" placeholder="請輸入管理員密碼" autocomplete="current-password" required>
+        </label>
+        <p class="form-error hidden" id="admin-login-error"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-admin-login-submit">驗證並進入後台</button>
+      </form>
+      <p class="tiny-hint" style="text-align:center;">忘記管理員密碼？請於 Google 試算表「🌲 冬日拾暖管理」選單重設。</p>
+    </section>
+
+    <!-- 管理員主控台 -->
+    <section id="admin-console-section" class="hidden">
+      <div class="write-top-bar">
+        <div>
+          <span class="admin-badge" id="admin-whoami-badge">🌲 管理員</span>
+          <h2 style="display:inline-block; margin:0 0 0 0.5rem; font-family:var(--font-display); color:var(--forest);">和平魔法森林 冬至慶典｜活動管理</h2>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-admin-refresh">↻ 重新整理最新資料</button>
+      </div>
+
+      <div class="notice-banner notice-forest">
+        🛡️ 隱私原則：後台預設僅檢視綁定狀態、參與統計、寄收配對進度與系統設定，不展示私人留言文字及照片。所有重置、鎖定與設定異動皆自動寫入 <code>AdminLogs</code> 操作紀錄。
+      </div>
+
+      <div class="mode-tabs" id="admin-nav-tabs" role="tablist">
+        <button type="button" class="mode-tab active" data-tab="overview">A. 活動總覽 & QR</button>
+        <button type="button" class="mode-tab" data-tab="members">B. 成員與信箱配對</button>
+        <button type="button" class="mode-tab" data-tab="messages">C. 留言配對狀態</button>
+        <button type="button" class="mode-tab" data-tab="settings">D. 活動與安全設定</button>
+        <button type="button" class="mode-tab" data-tab="backup">E. 備份與系統紀錄</button>
+      </div>
+
+      <div id="tab-overview" class="admin-tab-pane"></div>
+      <div id="tab-members" class="admin-tab-pane hidden"></div>
+      <div id="tab-messages" class="admin-tab-pane hidden"></div>
+      <div id="tab-settings" class="admin-tab-pane hidden"></div>
+      <div id="tab-backup" class="admin-tab-pane hidden"></div>
+    </section>
+  </main>
+
+  <!-- 管理員通用彈窗 -->
+  <div id="modal-admin" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-md">
+      <button type="button" class="modal-close" data-close-admin-modal aria-label="關閉">✕</button>
+      <div id="modal-admin-body"></div>
+    </div>
+  </div>
+
+  <!-- 二次確認對話框 -->
+  <div id="modal-admin-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <h3 id="ac-title" style="margin-top:0; font-family:var(--font-display); color:var(--forest);">請確認</h3>
+      <p id="ac-message" class="muted"></p>
+      <div id="ac-reason-wrap" class="hidden" style="margin:0.7rem 0;">
+        <label class="field-label">
+          <span>操作原因（將寫入 AdminLogs）</span>
+          <input type="text" id="ac-reason-input" class="input-text" placeholder="例如：長老填錯信箱申請重置">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-ac-cancel">取消</button>
+        <button type="button" class="btn btn-danger" id="btn-ac-ok">確認執行</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script>
+/**
+ * 冬日拾暖｜想對你說的話
+ * Avatars.html — 14 位正式長老統一畫風繪本感 SVG 動物頭像、森林插畫與安全跳脫工具
+ * （絕不使用不同風格的 Emoji 作為正式預設頭像）
+ */
+(function(global) {
+  'use strict';
+
+  function escapeHtml(str) {
+    return String(str === null || str === undefined ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // 共用柔和眼頰與外框輔助（維持全 14 隻動物高度一致的溫暖繪本畫風）
+  function wrapPortrait(bg, innerSvg) {
+    return (
+      '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+        '<circle cx="50" cy="50" r="48" fill="' + bg + '"/>' +
+        '<circle cx="50" cy="50" r="44" fill="none" stroke="#8B5A3C" stroke-opacity="0.16" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+        innerSvg +
+      '</svg>'
+    );
+  }
+
+  const ANIMAL_SVGS = {
+    // M001 獨角獸
+    '獨角獸': wrapPortrait('#F5ECF7', `
+      <path d="M29 36 Q24 22 36 28 Z" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M71 36 Q76 22 64 28 Z" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44 29 L50 8 L56 29 Z" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M46 23 L54 21 M47.5 17 L52.5 15.5" stroke="#FFFDF8" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M35 30 Q43 22 50 28 Q58 21 66 31 Q62 39 50 37 Q38 39 35 30 Z" fill="#E397A8"/>
+      <ellipse cx="50" cy="56" rx="24" ry="23" fill="#FFFDF8" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="64" rx="15" ry="11" fill="#FBEAE4"/>
+      <circle cx="40" cy="51" r="2.8" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.8" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4.2" ry="2.6" fill="#F1A7A0" opacity="0.7"/>
+      <ellipse cx="67" cy="58" rx="4.2" ry="2.6" fill="#F1A7A0" opacity="0.7"/>
+      <circle cx="45" cy="62" r="1.4" fill="#8B5A3C"/><circle cx="55" cy="62" r="1.4" fill="#8B5A3C"/>
+      <path d="M44 68 Q50 72 56 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M002 橘貓（橘色貓咪）
+    '橘色貓咪': wrapPortrait('#FDF0DC', `
+      <polygon points="24,44 27,20 44,32" fill="#E89A4F" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="29,39 31,26 40,33" fill="#F7C2B6"/>
+      <polygon points="76,44 73,20 56,32" fill="#E89A4F" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="71,39 69,26 60,33" fill="#F7C2B6"/>
+      <ellipse cx="50" cy="56" rx="27" ry="23" fill="#F2AE63" stroke="#5A3E32" stroke-width="2"/>
+      <path d="M50 34 V43 M43 36 L45 43 M57 36 L55 43" stroke="#C76B2C" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="50" cy="65" rx="14" ry="10" fill="#FFF7EB"/>
+      <circle cx="39" cy="53" r="3" fill="#4A3123"/><circle cx="38" cy="52" r="1" fill="#fff"/>
+      <circle cx="61" cy="53" r="3" fill="#4A3123"/><circle cx="60" cy="52" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="59" rx="4" ry="2.4" fill="#E99686" opacity="0.65"/>
+      <ellipse cx="68" cy="59" rx="4" ry="2.4" fill="#E99686" opacity="0.65"/>
+      <polygon points="47,59 53,59 50,62.5" fill="#D9726A"/>
+      <path d="M44 65 Q47 68 50 64 Q53 68 56 65" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M20 57 L31 59 M19 63 L31 63 M80 57 L69 59 M81 63 L69 63" stroke="#7C5338" stroke-width="1.5" stroke-linecap="round"/>
+    `),
+
+    // M003 水鹿
+    '水鹿': wrapPortrait('#E8F0E5', `
+      <path d="M36 33 L30 14 M32 23 L23 19 M33 19 L39 14" stroke="#7A5237" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <path d="M64 33 L70 14 M68 23 L77 19 M67 19 L61 14" stroke="#7A5237" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      <ellipse cx="26" cy="41" rx="9" ry="5" transform="rotate(-22 26 41)" fill="#B58258" stroke="#5A3E32" stroke-width="1.8"/>
+      <ellipse cx="74" cy="41" rx="9" ry="5" transform="rotate(22 74 41)" fill="#B58258" stroke="#5A3E32" stroke-width="1.8"/>
+      <ellipse cx="50" cy="56" rx="23" ry="24" fill="#C49166" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="13" ry="11" fill="#F8EBD7"/>
+      <circle cx="40" cy="51" r="2.9" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.9" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="67" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="50" cy="61" rx="4.5" ry="3.2" fill="#4A3123"/>
+      <path d="M45 68 Q50 72 55 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M004 狸貓（森林狸貓／貉：圓潤暖棕毛色、頭頂招牌小綠葉、柔和雙頰斑紋，絕非黑眼罩浣熊）
+    '狸貓': wrapPortrait('#F3ECE0', `
+      <circle cx="29" cy="34" r="8.5" fill="#9E734E" stroke="#533928" stroke-width="2"/>
+      <circle cx="29" cy="34" r="4" fill="#6B472E"/>
+      <circle cx="71" cy="34" r="8.5" fill="#9E734E" stroke="#533928" stroke-width="2"/>
+      <circle cx="71" cy="34" r="4" fill="#6B472E"/>
+      <ellipse cx="50" cy="57" rx="27" ry="23" fill="#B98D63" stroke="#533928" stroke-width="2"/>
+      <!-- 狸貓柔和茶棕額頭與臉頰毛色（無浣熊黑眼罩） -->
+      <path d="M27 52 Q36 42 50 47 Q64 42 73 52 Q70 73 50 76 Q30 73 27 52 Z" fill="#E9D6BE"/>
+      <ellipse cx="37" cy="54" rx="6.2" ry="5.5" fill="#8C623F" opacity="0.58"/>
+      <ellipse cx="63" cy="54" rx="6.2" ry="5.5" fill="#8C623F" opacity="0.58"/>
+      <ellipse cx="50" cy="65" rx="12" ry="9" fill="#FFF8EE"/>
+      <circle cx="38.5" cy="53" r="2.9" fill="#3B2518"/><circle cx="37.5" cy="52" r="1" fill="#fff"/>
+      <circle cx="61.5" cy="53" r="2.9" fill="#3B2518"/><circle cx="60.5" cy="52" r="1" fill="#fff"/>
+      <ellipse cx="30" cy="61" rx="3.8" ry="2.2" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="70" cy="61" rx="3.8" ry="2.2" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="60.5" rx="3.8" ry="2.8" fill="#533928"/>
+      <path d="M45 66.5 Q50 70.5 55 66.5" fill="none" stroke="#533928" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- 森林狸貓招牌頭頂小綠葉 -->
+      <path d="M50 34 C46 24, 57 18, 63 24 C60 31, 54 34, 50 34 Z" fill="#5B8F63" stroke="#2C5243" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M50 34 Q55 28 60 25" fill="none" stroke="#C9E3C5" stroke-width="1.2" stroke-linecap="round"/>
+    `),
+
+    // M005 花栗鼠
+    '花栗鼠': wrapPortrait('#FCEEE0', `
+      <ellipse cx="31" cy="32" rx="7" ry="9" fill="#C98A55" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="69" cy="32" rx="7" ry="9" fill="#C98A55" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="56" rx="26" ry="23" fill="#D99B66" stroke="#5A3E32" stroke-width="2"/>
+      <path d="M50 33 V44" stroke="#6E4429" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M38 35 Q41 42 43 45 M62 35 Q59 42 57 45" stroke="#FAF2E4" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="34" cy="62" rx="10" ry="8" fill="#FBEBD6"/>
+      <ellipse cx="66" cy="62" rx="10" ry="8" fill="#FBEBD6"/>
+      <ellipse cx="50" cy="64" rx="12" ry="9" fill="#FFF8EE"/>
+      <circle cx="39" cy="51" r="2.9" fill="#4A3123"/><circle cx="38" cy="50" r="1" fill="#fff"/>
+      <circle cx="61" cy="51" r="2.9" fill="#4A3123"/><circle cx="60" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="59" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="68" cy="59" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="59" rx="3.5" ry="2.6" fill="#6E4429"/>
+      <path d="M45 65 Q50 69 55 65" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M006 灰狼
+    '灰狼': wrapPortrait('#E7EDF0', `
+      <polygon points="24,45 28,17 44,33" fill="#8C979E" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="29,40 31,24 40,34" fill="#DCE3E7"/>
+      <polygon points="76,45 72,17 56,33" fill="#8C979E" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="71,40 69,24 60,34" fill="#DCE3E7"/>
+      <path d="M23 58 Q22 33 50 33 Q78 33 77 58 L81 63 L72 67 Q66 79 50 79 Q34 79 28 67 L19 63 Z" fill="#9BA6AD" stroke="#465056" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 61 Q38 52 50 56 Q62 52 69 61 Q66 78 50 78 Q34 78 31 61 Z" fill="#F4F6F7"/>
+      <circle cx="39" cy="50" r="2.9" fill="#3E3834"/><circle cx="38" cy="49" r="1" fill="#F3C66E"/>
+      <circle cx="61" cy="50" r="2.9" fill="#3E3834"/><circle cx="60" cy="49" r="1" fill="#F3C66E"/>
+      <polygon points="46,61 54,61 50,66" fill="#3D464C"/>
+      <path d="M44 70 Q50 73.5 56 70" fill="none" stroke="#465056" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M007 赫曼陸龜
+    '赫曼陸龜': wrapPortrait('#E3EFE6', `
+      <path d="M20 62 C20 28, 72 28, 72 62 Z" fill="#5D7D5B" stroke="#3B4F3B" stroke-width="2"/>
+      <path d="M30 58 C33 40, 59 40, 62 58" fill="none" stroke="#E8BF6B" stroke-width="2.6"/>
+      <path d="M39 39 L46 49 L53 39" fill="none" stroke="#E8BF6B" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="18" y="59" width="56" height="8" rx="4" fill="#3F6652" stroke="#3B4F3B" stroke-width="1.8"/>
+      <circle cx="72" cy="51" r="14" fill="#9BB88E" stroke="#3B4F3B" stroke-width="2"/>
+      <circle cx="76" cy="48" r="2.6" fill="#2E3B2F"/><circle cx="75.2" cy="47.2" r="0.9" fill="#fff"/>
+      <ellipse cx="79" cy="54" rx="3.2" ry="2" fill="#E99B8E" opacity="0.78"/>
+      <path d="M72 56 Q76 59 80 56" fill="none" stroke="#2E3B2F" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M58 58 Q68 65 79 60" stroke="#C76152" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      <path d="M62 61 L58 74" stroke="#C76152" stroke-width="4.5" stroke-linecap="round"/>
+      <ellipse cx="31" cy="70" rx="7" ry="4.8" fill="#89A87E" stroke="#3B4F3B" stroke-width="1.8"/>
+      <ellipse cx="56" cy="70" rx="7" ry="4.8" fill="#89A87E" stroke="#3B4F3B" stroke-width="1.8"/>
+    `),
+
+    // M008 鱷魚
+    '鱷魚': wrapPortrait('#E2F0E8', `
+      <circle cx="37" cy="36" r="9" fill="#6FA378" stroke="#36573D" stroke-width="2"/>
+      <circle cx="63" cy="36" r="9" fill="#6FA378" stroke="#36573D" stroke-width="2"/>
+      <circle cx="37" cy="36" r="4" fill="#FFFDF8"/><circle cx="37" cy="36" r="2.2" fill="#2A3E2E"/>
+      <circle cx="63" cy="36" r="4" fill="#FFFDF8"/><circle cx="63" cy="36" r="2.2" fill="#2A3E2E"/>
+      <rect x="20" y="42" width="60" height="33" rx="16" fill="#7DB386" stroke="#36573D" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="22" ry="9" fill="#DDF0CE"/>
+      <circle cx="39" cy="51" r="2" fill="#36573D"/><circle cx="61" cy="51" r="2" fill="#36573D"/>
+      <ellipse cx="29" cy="56" rx="4" ry="2.4" fill="#E99B8E" opacity="0.65"/>
+      <ellipse cx="71" cy="56" rx="4" ry="2.4" fill="#E99B8E" opacity="0.65"/>
+      <path d="M31 61 Q50 69 69 61" fill="none" stroke="#36573D" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="39,63 42,67 45,64" fill="#FFFDF8"/>
+      <polygon points="55,64 58,67 61,63" fill="#FFFDF8"/>
+    `),
+
+    // M009 台灣黑熊（招牌胸前白色 V 字領）
+    '台灣黑熊': wrapPortrait('#EAE6DF', `
+      <circle cx="28" cy="30" r="10" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <circle cx="28" cy="30" r="4.8" fill="#7D6B62"/>
+      <circle cx="72" cy="30" r="10" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <circle cx="72" cy="30" r="4.8" fill="#7D6B62"/>
+      <path d="M24 84 Q24 67 50 67 Q76 67 76 84 Z" fill="#3A3837"/>
+      <path d="M38 72 L50 82 L62 72" fill="none" stroke="#FFFDF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="52" rx="26" ry="22" fill="#3A3837" stroke="#242222" stroke-width="2"/>
+      <ellipse cx="50" cy="59" rx="12" ry="9" fill="#E6D2BC"/>
+      <circle cx="39" cy="48" r="2.7" fill="#FFFDF8"/><circle cx="39" cy="48" r="1.6" fill="#1F1D1D"/>
+      <circle cx="61" cy="48" r="2.7" fill="#FFFDF8"/><circle cx="61" cy="48" r="1.6" fill="#1F1D1D"/>
+      <ellipse cx="32" cy="55" rx="4" ry="2.4" fill="#E99B8E" opacity="0.6"/>
+      <ellipse cx="68" cy="55" rx="4" ry="2.4" fill="#E99B8E" opacity="0.6"/>
+      <ellipse cx="50" cy="56" rx="4.2" ry="3" fill="#242222"/>
+      <path d="M45 62 Q50 65.5 55 62" fill="none" stroke="#4A3123" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M010 刺蝟
+    '刺蝟': wrapPortrait('#F7EFE3', `
+      <path d="M18 58 L16 44 L26 39 L24 27 L36 28 L42 18 L50 24 L58 18 L64 28 L76 27 L74 39 L84 44 L82 58 Z" fill="#8C654A" stroke="#533928" stroke-width="2" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="59" rx="25" ry="20" fill="#F8E9D4" stroke="#533928" stroke-width="2"/>
+      <circle cx="29" cy="45" r="5.5" fill="#DFC3A6" stroke="#533928" stroke-width="1.8"/>
+      <circle cx="71" cy="45" r="5.5" fill="#DFC3A6" stroke="#533928" stroke-width="1.8"/>
+      <circle cx="40" cy="55" r="2.9" fill="#4A3123"/><circle cx="39" cy="54" r="1" fill="#fff"/>
+      <circle cx="60" cy="55" r="2.9" fill="#4A3123"/><circle cx="59" cy="54" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="62" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="67" cy="62" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <circle cx="50" cy="61" r="3.4" fill="#533928"/>
+      <path d="M45 67 Q50 71 55 67" fill="none" stroke="#533928" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M011 小雨蛙
+    '小雨蛙': wrapPortrait('#E5F3E6', `
+      <circle cx="35" cy="36" r="10.5" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <circle cx="65" cy="36" r="10.5" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <ellipse cx="50" cy="57" rx="28" ry="21" fill="#8CC474" stroke="#3F6638" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="18" ry="9" fill="#E7F6D5"/>
+      <circle cx="35" cy="36" r="4.8" fill="#FFFDF8"/><circle cx="35" cy="36" r="2.7" fill="#2A3E26"/><circle cx="34" cy="35" r="0.9" fill="#fff"/>
+      <circle cx="65" cy="36" r="4.8" fill="#FFFDF8"/><circle cx="65" cy="36" r="2.7" fill="#2A3E26"/><circle cx="64" cy="35" r="0.9" fill="#fff"/>
+      <ellipse cx="31" cy="58" rx="4.5" ry="2.8" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="69" cy="58" rx="4.5" ry="2.8" fill="#F0A197" opacity="0.72"/>
+      <path d="M39 58 Q50 66 61 58" fill="none" stroke="#3F6638" stroke-width="2" stroke-linecap="round"/>
+    `),
+
+    // M012 羽龍（帶有羽毛或翅膀的龍）
+    '帶有羽毛或翅膀的龍': wrapPortrait('#E3F1EE', `
+      <path d="M26 56 Q8 38 18 26 Q26 34 31 44 Z" fill="#F3C66E" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M74 56 Q92 38 82 26 Q74 34 69 44 Z" fill="#F3C66E" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M37 32 L32 16 L44 28 Z" fill="#E8B85C" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M63 32 L68 16 L56 28 Z" fill="#E8B85C" stroke="#3A5F57" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="55" rx="23" ry="22" fill="#5CA395" stroke="#2D524B" stroke-width="2"/>
+      <ellipse cx="50" cy="65" rx="14" ry="10" fill="#F8ECCB"/>
+      <circle cx="40" cy="50" r="3" fill="#243B36"/><circle cx="39" cy="49" r="1" fill="#F3C66E"/>
+      <circle cx="60" cy="50" r="3" fill="#243B36"/><circle cx="59" cy="49" r="1" fill="#F3C66E"/>
+      <ellipse cx="33" cy="57" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.7"/>
+      <ellipse cx="67" cy="57" rx="3.8" ry="2.3" fill="#E99B8E" opacity="0.7"/>
+      <circle cx="46" cy="59" r="1.4" fill="#2D524B"/><circle cx="54" cy="59" r="1.4" fill="#2D524B"/>
+      <path d="M43 65 Q50 70 57 65" fill="none" stroke="#2D524B" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M013 河狸
+    '河狸': wrapPortrait('#F5EBDF', `
+      <circle cx="29" cy="35" r="7.5" fill="#8C5C3E" stroke="#4F3322" stroke-width="2"/>
+      <circle cx="71" cy="35" r="7.5" fill="#8C5C3E" stroke="#4F3322" stroke-width="2"/>
+      <ellipse cx="50" cy="56" rx="26" ry="23" fill="#A6714E" stroke="#4F3322" stroke-width="2"/>
+      <ellipse cx="42" cy="63" rx="9" ry="7.5" fill="#F7E7D2"/>
+      <ellipse cx="58" cy="63" rx="9" ry="7.5" fill="#F7E7D2"/>
+      <rect x="45.5" y="65" width="4.2" height="7" rx="1.4" fill="#FFFDF8" stroke="#4F3322" stroke-width="1.4"/>
+      <rect x="50.3" y="65" width="4.2" height="7" rx="1.4" fill="#FFFDF8" stroke="#4F3322" stroke-width="1.4"/>
+      <circle cx="39" cy="50" r="2.9" fill="#3B2518"/><circle cx="38" cy="49" r="1" fill="#fff"/>
+      <circle cx="61" cy="50" r="2.9" fill="#3B2518"/><circle cx="60" cy="49" r="1" fill="#fff"/>
+      <ellipse cx="32" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="68" cy="58" rx="4" ry="2.5" fill="#E99B8E" opacity="0.72"/>
+      <ellipse cx="50" cy="58" rx="4.5" ry="3.2" fill="#4F3322"/>
+    `),
+
+    // M014 袋鼠
+    '袋鼠': wrapPortrait('#FBF0DF', `
+      <ellipse cx="34" cy="24" rx="7" ry="15" transform="rotate(-14 34 24)" fill="#D29A67" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="34" cy="25" rx="3.4" ry="9" transform="rotate(-14 34 25)" fill="#F7D3C5"/>
+      <ellipse cx="66" cy="24" rx="7" ry="15" transform="rotate(14 66 24)" fill="#D29A67" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="66" cy="25" rx="3.4" ry="9" transform="rotate(14 66 25)" fill="#F7D3C5"/>
+      <ellipse cx="50" cy="57" rx="23" ry="23" fill="#DCA573" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="66" rx="13" ry="11" fill="#FAF0E1"/>
+      <circle cx="40" cy="51" r="2.9" fill="#4A3123"/><circle cx="39" cy="50" r="1" fill="#fff"/>
+      <circle cx="60" cy="51" r="2.9" fill="#4A3123"/><circle cx="59" cy="50" r="1" fill="#fff"/>
+      <ellipse cx="33" cy="58" rx="4" ry="2.4" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="67" cy="58" rx="4" ry="2.4" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="50" cy="61" rx="4.6" ry="3.2" fill="#5A3E32"/>
+      <path d="M45 68 Q50 71.5 55 68" fill="none" stroke="#5A3E32" stroke-width="1.8" stroke-linecap="round"/>
+    `),
+
+    // M015 大熊（溫暖厚實的焦糖棕森林大熊，與台灣黑熊清楚區隔）
+    '大熊': wrapPortrait('#F5E9D8', `
+      <circle cx="26" cy="30" r="11" fill="#9E6B47" stroke="#4F3321" stroke-width="2"/>
+      <circle cx="26" cy="30" r="5.5" fill="#DFC0A0"/>
+      <circle cx="74" cy="30" r="11" fill="#9E6B47" stroke="#4F3321" stroke-width="2"/>
+      <circle cx="74" cy="30" r="5.5" fill="#DFC0A0"/>
+      <path d="M22 86 Q24 68 50 68 Q76 68 78 86 Z" fill="#8C5B39"/>
+      <path d="M35 72 Q50 79 65 72" fill="none" stroke="#2C5243" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="50" cy="53" rx="28" ry="24" fill="#A9744F" stroke="#4F3321" stroke-width="2"/>
+      <ellipse cx="50" cy="61" rx="14.5" ry="11" fill="#F8E9D2"/>
+      <circle cx="38" cy="48" r="3" fill="#3B2518"/><circle cx="37" cy="47" r="1" fill="#fff"/>
+      <circle cx="62" cy="48" r="3" fill="#3B2518"/><circle cx="61" cy="47" r="1" fill="#fff"/>
+      <ellipse cx="30" cy="56" rx="4.2" ry="2.6" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="70" cy="56" rx="4.2" ry="2.6" fill="#E99B8E" opacity="0.68"/>
+      <ellipse cx="50" cy="57" rx="5.2" ry="3.8" fill="#4F3321"/>
+      <path d="M44 64 Q50 68.5 56 64" fill="none" stroke="#4F3321" stroke-width="2" stroke-linecap="round"/>
+    `),
+
+    // M016 吉娃娃（招牌大大立耳、圓蘋果頭與水亮大眼）
+    '吉娃娃': wrapPortrait('#FDF3E3', `
+      <path d="M32 45 L13 21 Q11 16 17 18 L43 32 Z" fill="#DFB68B" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M31 41 L18 24 L38 33 Z" fill="#F5C7BA"/>
+      <path d="M68 45 L87 21 Q89 16 83 18 L57 32 Z" fill="#DFB68B" stroke="#5A3E32" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M69 41 L82 24 L62 33 Z" fill="#F5C7BA"/>
+      <ellipse cx="50" cy="56" rx="23" ry="21" fill="#E8C39B" stroke="#5A3E32" stroke-width="2"/>
+      <ellipse cx="50" cy="64" rx="14" ry="10.5" fill="#FFF7EB"/>
+      <circle cx="39" cy="53" r="4.2" fill="#3B2518"/><circle cx="37.6" cy="51.4" r="1.4" fill="#fff"/>
+      <circle cx="61" cy="53" r="4.2" fill="#3B2518"/><circle cx="59.6" cy="51.4" r="1.4" fill="#fff"/>
+      <ellipse cx="32" cy="60" rx="3.8" ry="2.3" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="68" cy="60" rx="3.8" ry="2.3" fill="#F0A197" opacity="0.72"/>
+      <ellipse cx="50" cy="61" rx="3.6" ry="2.6" fill="#4A3123"/>
+      <path d="M45.5 66.5 Q50 70 54.5 66.5" fill="none" stroke="#5A3E32" stroke-width="1.7" stroke-linecap="round"/>
+    `)
+  };
+
+  // 別名對照（允許用長老名稱或 default_avatar 欄位對應）
+  const ALIAS_MAP = {
+    '橘貓': '橘色貓咪',
+    '羽龍': '帶有羽毛或翅膀的龍'
+  };
+
+  function buildDefaultAvatarSvg(member) {
+    const rawKey = (member && (member.default_avatar || member.name)) || '赫曼陸龜';
+    const mapped = ALIAS_MAP[rawKey] || rawKey;
+    if (ANIMAL_SVGS[mapped]) return ANIMAL_SVGS[mapped];
+    // 後續管理員新增自訂成員時的統一畫風森林徽章頭像
+    const ch = escapeHtml(String((member && member.name) || '暖').slice(0, 2));
+    return wrapPortrait('#E5EFE8', `
+      <circle cx="50" cy="50" r="30" fill="#FFFDF8" stroke="#2C5243" stroke-width="2"/>
+      <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#2C5243" font-family="LXGW WenKai TC, Noto Sans TC, serif">${ch}</text>
+    `);
+  }
+
+  // 頂部導覽列森林徽章 SVG
+  const BRAND_MINI_SVG = `
+    <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#E5EFE8"/>
+      <polygon points="24,8 12,31 36,31" fill="#2C5243"/>
+      <polygon points="24,14 15,31 33,31" fill="#467360"/>
+      <rect x="21.5" y="31" width="5" height="7" rx="1.5" fill="#8B5A3C"/>
+      <circle cx="24" cy="9" r="3" fill="#F3C66E"/>
+      <path d="M35 16 C35 16 31.5 13.4 31.5 11.7 C31.5 10.6 32.4 9.8 33.4 9.8 C34.1 9.8 34.7 10.3 35 10.9 C35.3 10.3 35.9 9.8 36.6 9.8 C37.6 9.8 38.5 10.6 38.5 11.7 C38.5 13.4 35 16 35 16Z" fill="#C76152"/>
+    </svg>
+  `;
+
+  // 首頁和平魔法森林冬季慶典主插畫
+  const HERO_FOREST_SVG = `
+    <svg viewBox="0 0 440 220" width="100%" height="auto" aria-hidden="true">
+      <defs>
+        <radialGradient id="wwGlow" cx="50%" cy="48%" r="50%">
+          <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.95"/>
+          <stop offset="58%" stop-color="#F3C66E" stop-opacity="0.32"/>
+          <stop offset="100%" stop-color="#F3C66E" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="wwSnowHill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E7F0E9"/>
+          <stop offset="100%" stop-color="#D2E2D7"/>
+        </linearGradient>
+      </defs>
+      <circle cx="220" cy="96" r="88" fill="url(#wwGlow)"/>
+      <g fill="#F3C66E" opacity="0.9">
+        <circle cx="64" cy="36" r="2.5"/><circle cx="144" cy="24" r="2"/>
+        <circle cx="308" cy="30" r="2.5"/><circle cx="372" cy="48" r="2"/>
+        <path d="M104 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M336 62l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/>
+      </g>
+      <g fill="#467360" opacity="0.45">
+        <polygon points="50,164 80,86 110,164"/>
+        <polygon points="90,168 116,106 142,168"/>
+        <polygon points="298,168 326,100 354,168"/>
+        <polygon points="340,164 370,82 400,164"/>
+      </g>
+      <g fill="#2C5243">
+        <polygon points="22,178 56,94 90,178"/>
+        <polygon points="350,178 384,92 418,178"/>
+      </g>
+      <g fill="#FFFDF8" opacity="0.9">
+        <polygon points="47,116 56,94 65,116 56,111"/>
+        <polygon points="375,114 384,92 393,114 384,109"/>
+      </g>
+      <path d="M10 184 Q126 144 220 162 Q324 180 430 156 L430 214 L10 214 Z" fill="url(#wwSnowHill)"/>
+      <!-- 暖燈串 -->
+      <path d="M114 58 Q220 84 326 56" stroke="#8B5A3C" stroke-width="1.8" fill="none" stroke-dasharray="4 4" opacity="0.55"/>
+      <g>
+        <rect x="209" y="66" width="22" height="26" rx="9" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8"/>
+        <line x1="220" y1="54" x2="220" y2="66" stroke="#8B5A3C" stroke-width="1.8"/>
+        <circle cx="220" cy="79" r="5.5" fill="#FFFDF8" opacity="0.88"/>
+      </g>
+      <!-- 中央森林信箱與戴圍巾小陸龜 -->
+      <g transform="translate(152, 114)">
+        <ellipse cx="64" cy="64" rx="56" ry="8" fill="rgba(44,82,67,0.16)"/>
+        <path d="M26 54 C26 22, 92 22, 92 54 Z" fill="#2C5243"/>
+        <path d="M36 50 C39 34, 79 34, 82 50" stroke="#F3C66E" stroke-width="2.2" fill="none" opacity="0.78"/>
+        <path d="M49 32 L59 44 L69 32" stroke="#F3C66E" stroke-width="2.2" fill="none" opacity="0.78"/>
+        <rect x="24" y="50" width="70" height="7" rx="3.5" fill="#467360"/>
+        <ellipse cx="40" cy="59" rx="9" ry="5.5" fill="#7EA189"/>
+        <ellipse cx="78" cy="59" rx="9" ry="5.5" fill="#7EA189"/>
+        <circle cx="100" cy="42" r="12" fill="#8FB39B"/>
+        <circle cx="104" cy="40" r="2.2" fill="#2B3D34"/>
+        <circle cx="107" cy="44" r="2.4" fill="#E89D91" opacity="0.78"/>
+        <path d="M101 46 Q105 49 108 46" stroke="#2B3D34" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M87 48 Q96 54 106 49" stroke="#C76152" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M91 50 L86 62" stroke="#C76152" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(-14, 34) rotate(-10)">
+          <rect x="0" y="0" width="34" height="23" rx="4.5" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="1.6"/>
+          <path d="M1 2 L17 13.5 L33 2" stroke="#8B5A3C" stroke-width="1.4" fill="none"/>
+          <path d="M17 15 C17 15 12 11.6 12 9.2 C12 7.8 13.2 6.8 14.4 6.8 C15.5 6.8 16.4 7.5 17 8.4 C17.6 7.5 18.5 6.8 19.6 6.8 C20.8 6.8 22 7.8 22 9.2 C22 11.6 17 15 17 15Z" fill="#C76152"/>
+        </g>
+      </g>
+    </svg>
+  `;
+
+  const PORTAL_WRITE_SVG = `
+    <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#E5EFE8"/>
+      <rect x="18" y="20" width="38" height="44" rx="8" fill="#FFFDF8" stroke="#2C5243" stroke-width="2"/>
+      <line x1="25" y1="32" x2="49" y2="32" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="25" y1="41" x2="46" y2="41" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="25" y1="50" x2="40" y2="50" stroke="#D5C6B5" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M47 52 L61 30 L67 34 L53 56 L45 58 Z" fill="#F3C66E" stroke="#8B5A3C" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="62" cy="24" r="4" fill="#C76152"/>
+    </svg>
+  `;
+
+  const PORTAL_INBOX_SVG = `
+    <svg viewBox="0 0 80 80" width="74" height="74" aria-hidden="true">
+      <circle cx="40" cy="40" r="36" fill="#FCEAE6"/>
+      <rect x="14" y="26" width="52" height="34" rx="7" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="2"/>
+      <path d="M16 28 L40 46 L64 28" fill="none" stroke="#8B5A3C" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="40" cy="45" r="7.5" fill="#C76152"/>
+      <path d="M40 48.5 C40 48.5 36.4 45.8 36.4 43.9 C36.4 42.8 37.3 42 38.3 42 C39.1 42 39.7 42.5 40 43.2 C40.3 42.5 40.9 42 41.7 42 C42.7 42 43.6 42.8 43.6 43.9 C43.6 45.8 40 48.5 40 48.5Z" fill="#FFFDF8"/>
+    </svg>
+  `;
+
+  const SEALED_INBOX_SVG = `
+    <svg viewBox="0 0 180 130" width="180" height="130" aria-hidden="true">
+      <circle cx="90" cy="65" r="56" fill="#FDF1D3"/>
+      <rect x="34" y="38" width="112" height="70" rx="12" fill="#FFFDF8" stroke="#8B5A3C" stroke-width="2.4"/>
+      <path d="M36 42 L90 80 L144 42" fill="none" stroke="#8B5A3C" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="90" cy="76" r="14" fill="#C76152"/>
+      <path d="M90 81 C90 81 84.5 77 84.5 74.2 C84.5 72.5 85.8 71.2 87.3 71.2 C88.5 71.2 89.4 71.9 90 72.9 C90.6 71.9 91.5 71.2 92.7 71.2 C94.2 71.2 95.5 72.5 95.5 74.2 C95.5 77 90 81 90 81Z" fill="#FFFDF8"/>
+      <circle cx="34" cy="26" r="4" fill="#F3C66E"/>
+      <circle cx="150" cy="24" r="3" fill="#467360"/>
+    </svg>
+  `;
+
+  global.WWArt = {
+    escapeHtml: escapeHtml,
+    BRAND_MINI_SVG: BRAND_MINI_SVG,
+    HERO_FOREST_SVG: HERO_FOREST_SVG,
+    PORTAL_WRITE_SVG: PORTAL_WRITE_SVG,
+    PORTAL_INBOX_SVG: PORTAL_INBOX_SVG,
+    SEALED_INBOX_SVG: SEALED_INBOX_SVG,
+    ANIMAL_NAMES: Object.keys(ANIMAL_SVGS),
+    buildDefaultAvatarSvg: buildDefaultAvatarSvg
+  };
+})(window);
+</script>
+
+  <script>
+/**
+ * 冬日拾暖｜想對你說的話
+ * AdminScripts.html — 獨立管理員後台互動邏輯與純 JS QR Code 產生器
+ */
+(function(global) {
+  'use strict';
+
+  const STORAGE_KEY = 'ww2_admin_token';
+  const state = {
+    token: '',
+    dashboard: null,
+    activeTab: 'overview'
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  const memStore = {};
+  function safeStoreGet(k) {
+    try { return global.localStorage.getItem(k); } catch (e) {}
+    try { return global.sessionStorage.getItem(k); } catch (e) {}
+    return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null;
+  }
+  function safeStoreSet(k, v) {
+    memStore[k] = String(v);
+    try { global.localStorage.setItem(k, String(v)); return; } catch (e) {}
+    try { global.sessionStorage.setItem(k, String(v)); } catch (e) {}
+  }
+  function safeStoreRemove(k) {
+    delete memStore[k];
+    try { global.localStorage.removeItem(k); } catch (e) {}
+    try { global.sessionStorage.removeItem(k); } catch (e) {}
+  }
+
+  /* ============================================================================
+   * 內建純 JS QR Code 產生器（免外部付費服務與 CDN）
+   * ============================================================================ */
+  const SimpleQR = (function() {
+    const EXP = new Uint8Array(512);
+    const LOG = new Uint8Array(256);
+    (function initGF() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    })();
+    function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function rsPoly(ec) {
+      let p = [1];
+      for (let i = 0; i < ec; i++) {
+        const next = new Array(p.length + 1).fill(0);
+        const f = EXP[i];
+        for (let j = 0; j < p.length; j++) { next[j] ^= p[j]; next[j + 1] ^= gfMul(p[j], f); }
+        p = next;
+      }
+      return p;
+    }
+    function rsEncode(data, ec) {
+      const gen = rsPoly(ec), res = new Uint8Array(ec);
+      for (let i = 0; i < data.length; i++) {
+        const f = data[i] ^ res[0];
+        for (let j = 0; j < ec - 1; j++) res[j] = res[j + 1];
+        res[ec - 1] = 0;
+        if (f) for (let j = 0; j < ec; j++) res[j] ^= gfMul(gen[j + 1], f);
+      }
+      return res;
+    }
+    const VERS = {
+      2: [34, 10, 1, 34, 0, 0, [6, 18]],
+      3: [55, 15, 1, 55, 0, 0, [6, 22]],
+      4: [80, 20, 1, 80, 0, 0, [6, 26]],
+      5: [108, 26, 1, 108, 0, 0, [6, 30]],
+      6: [136, 18, 2, 68, 0, 0, [6, 34]],
+      7: [156, 20, 2, 78, 0, 0, [6, 22, 38]],
+      8: [194, 24, 2, 97, 0, 0, [6, 24, 42]],
+      9: [232, 30, 2, 116, 0, 0, [6, 26, 46]],
+      10: [274, 18, 2, 68, 2, 69, [6, 28, 50]]
+    };
+    function encode(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 0;
+      const ks = Object.keys(VERS).map(Number);
+      for (let i = 0; i < ks.length; i++) {
+        if (bytes.length <= VERS[ks[i]][0] - (ks[i] < 10 ? 2 : 3)) { ver = ks[i]; break; }
+      }
+      if (!ver) return null;
+      const [totalData, ecPer, b1, d1, b2, d2, aligns] = VERS[ver];
+      const size = ver * 4 + 17;
+      const bits = [];
+      function push(v, n) { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); }
+      push(4, 4); push(bytes.length, ver < 10 ? 8 : 16);
+      bytes.forEach(function(b) { push(b, 8); });
+      const maxBits = totalData * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      let pi = 0;
+      while (bits.length < maxBits) { push(pi % 2 ? 0x11 : 0xec, 8); pi++; }
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; cw.push(b); }
+      const dbs = [], ebs = []; let off = 0;
+      for (let i = 0; i < b1; i++) { const blk = cw.slice(off, off + d1); off += d1; dbs.push(blk); ebs.push(rsEncode(blk, ecPer)); }
+      for (let i = 0; i < b2; i++) { const blk = cw.slice(off, off + d2); off += d2; dbs.push(blk); ebs.push(rsEncode(blk, ecPer)); }
+      const inter = [], maxD = Math.max(d1, d2);
+      for (let i = 0; i < maxD; i++) for (let j = 0; j < dbs.length; j++) if (i < dbs[j].length) inter.push(dbs[j][i]);
+      for (let i = 0; i < ecPer; i++) for (let j = 0; j < ebs.length; j++) inter.push(ebs[j][i]);
+
+      const mod = Array.from({ length: size }, function() { return new Int8Array(size); });
+      const res = Array.from({ length: size }, function() { return new Uint8Array(size); });
+      function set(r, c, d, rsv) { if (r >= 0 && r < size && c >= 0 && c < size) { mod[r][c] = d ? 1 : 0; if (rsv) res[r][c] = 1; } }
+      function finder(r, c) {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const inO = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const bdr = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const ctr = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          set(r + dr, c + dc, inO && (bdr || ctr), true);
+        }
+      }
+      finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0, true); set(i, 6, i % 2 === 0, true); }
+      for (let i = 0; i < aligns.length; i++) for (let j = 0; j < aligns.length; j++) {
+        const r = aligns[i], c = aligns[j];
+        if (res[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+      }
+      for (let i = 0; i < 9; i++) if (i !== 6) { res[8][i] = 1; res[i][8] = 1; }
+      for (let i = 0; i < 8; i++) { res[8][size - 1 - i] = 1; res[size - 1 - i][8] = 1; }
+      set(size - 8, 8, true, true);
+      if (ver >= 7) {
+        let vi = ver << 12, rem = vi;
+        for (let i = 5; i >= 0; i--) if (rem & (1 << (i + 12))) rem ^= (0x1f25 << i);
+        vi |= rem;
+        for (let i = 0; i < 18; i++) {
+          const b = (vi >> i) & 1, a = Math.floor(i / 3), c = size - 11 + (i % 3);
+          set(a, c, b === 1, true); set(c, a, b === 1, true);
+        }
+      }
+      let bi = 0, up = true;
+      const totBits = inter.length * 8;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const row = up ? (size - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (res[row][c]) continue;
+            let bit = bi < totBits ? ((inter[bi >> 3] >> (7 - (bi & 7))) & 1) : 0;
+            bi++;
+            if ((row + c) % 2 === 0) bit ^= 1;
+            mod[row][c] = bit;
+          }
+        }
+        up = !up;
+      }
+      const fBits = 0x77c4;
+      const fc = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      for (let i = 0; i < 15; i++) {
+        const b = (fBits >> (14 - i)) & 1;
+        mod[fc[i][0]][fc[i][1]] = b;
+        if (i < 7) mod[size - 1 - i][8] = b; else mod[8][size - 15 + i] = b;
+      }
+      return { size: size, modules: mod };
+    }
+    function drawToCanvas(canvas, text, px) {
+      const qr = encode(text); if (!qr) return false;
+      const q = 4, tot = qr.size + q * 2, sc = Math.max(3, Math.floor((px || 220) / tot)), dim = tot * sc;
+      canvas.width = dim; canvas.height = dim;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, dim, dim);
+      ctx.fillStyle = '#2C5243';
+      for (let r = 0; r < qr.size; r++) for (let c = 0; c < qr.size; c++) if (qr.modules[r][c]) ctx.fillRect((c + q) * sc, (r + q) * sc, sc, sc);
+      return true;
+    }
+    return { encode: encode, drawToCanvas: drawToCanvas };
+  })();
+
+  /* ============================================================================
+   * 伺服器呼叫與共用工具
+   * ============================================================================ */
+  function callServer(fnName) {
+    const args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function(resolve, reject) {
+      if (global.__MOCK_GAS__ && typeof global.__MOCK_GAS__[fnName] === 'function') {
+        setTimeout(function() {
+          try { handleRes(global.__MOCK_GAS__[fnName].apply(null, args), resolve, reject); }
+          catch (e) { reject(e); }
+        }, 100);
+        return;
+      }
+      if (global.__GAS_API_URL__) {
+        fetch(global.__GAS_API_URL__, {
+          method: 'POST',
+          credentials: 'omit',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ fn: fnName, args: args })
+        })
+          .then(function(resp) {
+            if (!resp.ok) throw new Error('伺服器暫時無法回應（HTTP ' + resp.status + '）');
+            return resp.json();
+          })
+          .then(function(res) { handleRes(res, resolve, reject); })
+          .catch(function(err) { reject(new Error((err && err.message) || '伺服器連線失敗')); });
+        return;
+      }
+      if (!global.google || !global.google.script || !global.google.script.run) {
+        reject(new Error('無法連線至 Google Apps Script 後端。'));
+        return;
+      }
+      const r = global.google.script.run
+        .withSuccessHandler(function(res) { handleRes(res, resolve, reject); })
+        .withFailureHandler(function(err) { reject(new Error((err && err.message) || '伺服器連線失敗')); });
+      r[fnName].apply(r, args);
+    });
+  }
+
+  function handleRes(res, resolve, reject) {
+    if (!res) { reject(new Error('伺服器沒有回應。')); return; }
+    if (res.ok) { resolve(res.data); return; }
+    if (res.code === 'ADMIN_AUTH_REQUIRED') {
+      clearAdminSession();
+      showLoginView();
+      showToast(res.error || '管理員憑證已過期，請重新登入。', 'error');
+    }
+    reject(new Error(res.error || '操作失敗'));
+  }
+
+  function showToast(msg, type) {
+    const box = $('toast-container');
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' toast-error' : (type === 'warm' ? ' toast-warm' : ''));
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3400);
+  }
+
+  function askConfirm(title, message, okLabel, askReason, defaultReason) {
+    return new Promise(function(resolve) {
+      $('ac-title').textContent = title;
+      $('ac-message').textContent = message;
+      $('btn-ac-ok').textContent = okLabel || '確認執行';
+      $('ac-reason-wrap').classList.toggle('hidden', !askReason);
+      $('ac-reason-input').value = defaultReason || '';
+      $('modal-admin-confirm').classList.remove('hidden');
+
+      function finish(confirmed) {
+        const reason = $('ac-reason-input').value.trim();
+        $('modal-admin-confirm').classList.add('hidden');
+        $('btn-ac-ok').removeEventListener('click', onOk);
+        $('btn-ac-cancel').removeEventListener('click', onCancel);
+        resolve(confirmed ? { confirmed: true, reason: reason } : { confirmed: false, reason: '' });
+      }
+      function onOk() { finish(true); }
+      function onCancel() { finish(false); }
+      $('btn-ac-ok').addEventListener('click', onOk);
+      $('btn-ac-cancel').addEventListener('click', onCancel);
+    });
+  }
+
+  function formatDt(iso) {
+    if (!iso) return '-';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const p = function(n) { return ('0' + n).slice(-2); };
+      return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return String(iso); }
+  }
+
+  function toLocalInput(iso) {
+    if (!iso) return '';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const p = function(n) { return ('0' + n).slice(-2); };
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return ''; }
+  }
+
+  function fromLocalInput(v) {
+    if (!v) return '';
+    return v.length === 16 ? (v + ':00+08:00') : v;
+  }
+
+  function downloadFile(content, fileName, mime) {
+    const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    const u = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = u; a.download = fileName; a.click();
+    setTimeout(function() { URL.revokeObjectURL(u); }, 1000);
+  }
+
+  function clearAdminSession() {
+    state.token = '';
+    state.dashboard = null;
+    safeStoreRemove(STORAGE_KEY);
+  }
+
+  function showLoginView() {
+    $('admin-login-section').classList.remove('hidden');
+    $('admin-console-section').classList.add('hidden');
+    $('btn-admin-logout').classList.add('hidden');
+  }
+
+  function showConsoleView() {
+    $('admin-login-section').classList.add('hidden');
+    $('admin-console-section').classList.remove('hidden');
+    $('btn-admin-logout').classList.remove('hidden');
+  }
+
+  function loadDashboard() {
+    return callServer('apiAdminGetDashboard', state.token).then(function(data) {
+      state.dashboard = data;
+      $('admin-whoami-badge').textContent = '🌲 管理員：' + (data.admin_id || 'admin');
+      if (global.__GAS_API_URL__) {
+        $('link-back-user-site').href = './';
+        $('link-back-user-site').removeAttribute('target');
+      } else if (data.web_app_url) {
+        $('link-back-user-site').href = data.web_app_url;
+      }
+      showConsoleView();
+      renderActiveTab();
+      return data;
+    });
+  }
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('#admin-nav-tabs .mode-tab').forEach(function(b) {
+      b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+    });
+    ['overview', 'members', 'messages', 'settings', 'backup'].forEach(function(t) {
+      $('tab-' + t).classList.toggle('hidden', t !== tab);
+    });
+    renderActiveTab();
+  }
+
+  function renderActiveTab() {
+    if (!state.dashboard) return;
+    if (state.activeTab === 'overview') renderTabOverview();
+    if (state.activeTab === 'members') renderTabMembers();
+    if (state.activeTab === 'messages') renderTabMessages();
+    if (state.activeTab === 'settings') renderTabSettings();
+    if (state.activeTab === 'backup') renderTabBackup();
+  }
+
+  function saveSettingsPatch(patch) {
+    return callServer('apiAdminSaveSettings', state.token, patch)
+      .then(function() {
+        showToast('活動設定已更新並記錄於 AdminLogs！');
+        return loadDashboard();
+      })
+      .catch(function(err) { showToast(err.message, 'error'); });
+  }
+
+  /* ============================================================================
+   * 分頁 A：活動總覽 & 入口 QR Code
+   * ============================================================================ */
+  function renderTabOverview() {
+    const d = state.dashboard;
+    const s = d.stats;
+    const qrUrl = global.__GAS_API_URL__
+      ? new URL('./', window.location.href).href
+      : (d.web_app_url || window.location.href.split('?')[0]);
+
+    $('tab-overview').innerHTML =
+      '<div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">長老總數（啟用）</div><div class="stat-value">' + s.total_elders + '</div><div class="stat-sub">共 ' + s.all_members_count + ' 筆名單</div></div>' +
+        '<div class="stat-card"><div class="stat-label">已完成信箱綁定</div><div class="stat-value">' + s.bound_count + '</div><div class="stat-sub">尚未綁定 ' + s.unbound_count + '｜待審 ' + s.pending_count + '｜鎖定 ' + s.locked_count + '</div></div>' +
+        '<div class="stat-card"><div class="stat-label">已參與送出人數</div><div class="stat-value">' + s.participating_senders + '</div><div class="stat-sub">總配對上限 ' + (s.total_elders * Math.max(0, s.total_elders - 1)) + ' 組</div></div>' +
+        '<div class="stat-card"><div class="stat-label">已送出暖語總數</div><div class="stat-value">' + s.submitted_total + '</div><div class="stat-sub">草稿 ' + s.draft_total + ' 則</div></div>' +
+        '<div class="stat-card"><div class="stat-label">已上傳圖片附件</div><div class="stat-value">' + s.attachments_total + '</div><div class="stat-sub">留言圖 ' + WWArt.escapeHtml(d.storage.message_images.totalMb) + ' MB</div></div>' +
+        '<div class="stat-card"><div class="stat-label">登入安全模式</div><div class="stat-value" style="font-size:1.2rem;">' + (d.settings.login_mode === 'otp' ? '📧 驗證碼模式' : '⚡ 簡易登入') + '</div><div class="stat-sub">今日剩餘寄信額度：' + (s.remaining_mail_quota >= 0 ? s.remaining_mail_quota : '未知') + '</div></div>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>⚡ 目前填寫與揭曉狀態</h3>' +
+        '<div class="btn-row" style="margin-bottom:0.85rem;">' +
+          '<span class="status-pill ' + (s.writing_open_now ? 'status-pill-submitted' : 'status-pill-draft') + '">' + (s.writing_open_now ? '✍️ 留言填寫：開放中' : '🔒 留言填寫：已關閉') + '</span>' +
+          '<span class="status-pill ' + (d.settings.allow_edit ? 'status-pill-submitted' : 'status-pill-draft') + '">' + (d.settings.allow_edit ? '✎ 修改已送出：開放' : '🔒 修改已送出：鎖定') + '</span>' +
+          '<span class="status-pill ' + (s.inbox_revealed ? 'status-pill-submitted' : 'status-pill-draft') + '">' + (s.inbox_revealed ? '💌 暖語信箱：已揭曉可閱讀' : '🎁 暖語信箱：統一揭曉等待中') + '</span>' +
+          (s.reveal_datetime ? '<span class="muted" style="font-size:0.86rem;">預定揭曉（Asia/Taipei）：' + WWArt.escapeHtml(formatDt(s.reveal_datetime)) + '</span>' : '') +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btn-ov-toggle-write">' + (d.settings.is_writing_open ? '關閉留言填寫' : '開放留言填寫') + '</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btn-ov-toggle-edit">' + (d.settings.allow_edit ? '鎖定已送出修改' : '開放已送出修改') + '</button>' +
+          (!s.inbox_revealed
+            ? '<button type="button" class="btn btn-warm btn-sm" id="btn-ov-open-inbox">🎉 立即手動提前開放暖語信箱</button>'
+            : '<button type="button" class="btn btn-ghost btn-sm" id="btn-ov-seal-inbox">🔒 恢復為統一揭曉封存狀態</button>') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>📱 活動專屬入口 QR Code</h3>' +
+        '<div class="qr-box">' +
+          '<div class="qr-canvas-frame"><canvas id="admin-qr-canvas" width="220" height="220"></canvas></div>' +
+          '<div style="flex:1; min-width:240px;" class="stack-sm">' +
+            '<label class="field-label"><span>長老入口網址（/exec 或學校短網址）</span><input type="url" id="admin-qr-url" class="input-text" value="' + WWArt.escapeHtml(qrUrl) + '"></label>' +
+            '<div class="btn-row">' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btn-qr-update">更新 QR Code</button>' +
+              '<button type="button" class="btn btn-soft btn-sm" id="btn-qr-copy">📋 複製網址</button>' +
+              '<button type="button" class="btn btn-soft btn-sm" id="btn-qr-download">⬇️ 下載 QR 圖檔</button>' +
+            '</div>' +
+            '<p class="muted" style="font-size:0.84rem; margin:0;">全體長老共用同一網址或 QR Code 進入，無須開放試算表權限。</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    function drawQr() {
+      const u = $('admin-qr-url').value.trim();
+      if (u && !SimpleQR.drawToCanvas($('admin-qr-canvas'), u, 220)) {
+        showToast('網址過長無法繪製 QR，請改用短網址。', 'error');
+      }
+    }
+    drawQr();
+    $('btn-qr-update').addEventListener('click', drawQr);
+    $('btn-qr-copy').addEventListener('click', function() {
+      if (navigator.clipboard) navigator.clipboard.writeText($('admin-qr-url').value.trim()).then(function() { showToast('已複製網址！'); });
+    });
+    $('btn-qr-download').addEventListener('click', function() {
+      const a = document.createElement('a');
+      a.href = $('admin-qr-canvas').toDataURL('image/png');
+      a.download = '冬日拾暖_115冬_入口QR.png';
+      a.click();
+    });
+    $('btn-ov-toggle-write').addEventListener('click', function() { saveSettingsPatch({ is_writing_open: String(!d.settings.is_writing_open) }); });
+    $('btn-ov-toggle-edit').addEventListener('click', function() { saveSettingsPatch({ allow_edit: String(!d.settings.allow_edit) }); });
+    if ($('btn-ov-open-inbox')) {
+      $('btn-ov-open-inbox').addEventListener('click', function() {
+        askConfirm('手動開放暖語信箱', '確定要立即開啟全體長老的「我的冬日暖語信箱」嗎？開放後所有人都能拆開收到的已送出留言！', '立即揭曉', false)
+          .then(function(r) { if (r.confirmed) saveSettingsPatch({ is_reading_open: 'true' }); });
+      });
+    }
+    if ($('btn-ov-seal-inbox')) {
+      $('btn-ov-seal-inbox').addEventListener('click', function() {
+        saveSettingsPatch({ reveal_mode: 'unified', is_reading_open: 'false', reveal_datetime: '' });
+      });
+    }
+  }
+
+  /* ============================================================================
+   * 分頁 B：成員與電子郵件配對管理（含安全重置、審核、鎖定、強制登出、獨立重置頭像）
+   * ============================================================================ */
+  function renderTabMembers() {
+    const members = state.dashboard.members || [];
+    const statusBadge = function(st) {
+      if (st === 'bound') return '<span class="status-pill status-pill-submitted">已綁定</span>';
+      if (st === 'pending') return '<span class="status-pill status-pill-draft">待審核</span>';
+      if (st === 'locked') return '<span class="status-pill status-pill-locked">已鎖定</span>';
+      return '<span class="status-pill status-pill-empty">未綁定</span>';
+    };
+
+    const rowsHtml = members.map(function(m) {
+      return (
+        '<tr>' +
+          '<td><code>' + WWArt.escapeHtml(m.member_id) + '</code></td>' +
+          '<td>' + WWArt.escapeHtml(m.display_order) + '</td>' +
+          '<td><div style="display:flex; align-items:center; gap:0.5rem;">' +
+            '<span class="avatar-wrap avatar-xs">' + WWArt.buildDefaultAvatarSvg(m) + '</span>' +
+            '<strong>' + WWArt.escapeHtml(m.name) + '</strong>' +
+            (m.has_avatar ? '<span title="已上傳自訂頭像">📷</span>' : '') +
+          '</div></td>' +
+          '<td>' + (m.email ? '<code>' + WWArt.escapeHtml(m.email) + '</code>' : '<span class="muted">（未綁定）</span>') + '</td>' +
+          '<td>' + statusBadge(m.binding_status) + (m.is_active ? '' : ' <span class="status-pill status-pill-empty">停用</span>') + '</td>' +
+          '<td style="font-size:0.8rem;">' + WWArt.escapeHtml(formatDt(m.bound_at)) + '</td>' +
+          '<td style="font-size:0.8rem;">' + WWArt.escapeHtml(formatDt(m.last_login_at)) + '</td>' +
+          '<td>' +
+            '<div class="btn-row">' +
+              (m.binding_status === 'pending'
+                ? '<button type="button" class="btn btn-primary btn-xs" data-act="approve" data-id="' + m.member_id + '">✓ 核准</button>' +
+                  '<button type="button" class="btn btn-danger btn-xs" data-act="reject" data-id="' + m.member_id + '">✕ 拒絕</button>'
+                : '') +
+              '<button type="button" class="btn btn-soft btn-xs" data-act="bind" data-id="' + m.member_id + '">' + (m.email ? '修改信箱' : '指定信箱') + '</button>' +
+              (m.email ? '<button type="button" class="btn btn-ghost btn-xs" data-act="unbind" data-id="' + m.member_id + '">解除綁定</button>' : '') +
+              '<button type="button" class="btn btn-ghost btn-xs" data-act="lock" data-id="' + m.member_id + '">' + (m.binding_status === 'locked' ? '解鎖' : '鎖定') + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-xs" data-act="logout" data-id="' + m.member_id + '">強制登出</button>' +
+              (m.has_avatar ? '<button type="button" class="btn btn-ghost btn-xs" data-act="reset_avatar" data-id="' + m.member_id + '">重置頭像</button>' : '') +
+              '<button type="button" class="btn btn-ghost btn-xs" data-act="edit" data-id="' + m.member_id + '">編輯</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>'
+      );
+    }).join('');
+
+    $('tab-members').innerHTML =
+      '<div class="admin-panel-card">' +
+        '<h3>👥 成員與電子郵件配對管理</h3>' +
+        '<div class="notice-banner notice-warm" style="font-size:0.86rem;">' +
+          '🔒 帳號重置保護原則：「修改信箱」與「解除綁定」只會變更電子郵件並立即撤銷舊登入憑證（遞增 <code>account_version</code>），<strong>絕不變更 member_id，也絕不刪除任何已送出留言、收到留言、草稿、圖片或頭像</strong>。「重置頭像」為獨立操作。' +
+        '</div>' +
+        '<div class="btn-row" style="margin-bottom:0.9rem;">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btn-m-add">＋ 新增成員</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btn-m-import">📥 批次匯入成員／預先配對信箱</button>' +
+        '</div>' +
+        '<div class="table-wrap">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>ID</th><th>排序</th><th>長老名稱</th><th>綁定電子郵件</th><th>狀態</th><th>綁定時間</th><th>最近登入</th><th>管理操作</th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+
+    $('btn-m-add').addEventListener('click', function() { openEditMemberModal(null); });
+    $('btn-m-import').addEventListener('click', openBulkImportModal);
+
+    $('tab-members').querySelectorAll('[data-act]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const act = btn.getAttribute('data-act');
+        const id = btn.getAttribute('data-id');
+        const m = members.find(function(x) { return x.member_id === id; });
+        if (!m) return;
+
+        if (act === 'bind') openBindEmailModal(m);
+        else if (act === 'edit') openEditMemberModal(m);
+        else if (act === 'approve') {
+          askConfirm('核准綁定申請', '確定核准「' + m.name + '（' + m.email + '）」的首次電子郵件綁定嗎？', '確認核准', true, '管理員核准註冊')
+            .then(function(r) {
+              if (r.confirmed) callServer('apiAdminReviewPending', state.token, id, true, r.reason).then(function() { showToast('已核准綁定！'); loadDashboard(); }).catch(function(e) { showToast(e.message, 'error'); });
+            });
+        } else if (act === 'reject') {
+          askConfirm('拒絕綁定申請', '拒絕後將清除「' + m.name + '」的申請信箱並恢復為未綁定狀態。確定嗎？', '確認拒絕', true, '資料不符拒絕申請')
+            .then(function(r) {
+              if (r.confirmed) callServer('apiAdminReviewPending', state.token, id, false, r.reason).then(function() { showToast('已拒絕申請並恢復未綁定'); loadDashboard(); }).catch(function(e) { showToast(e.message, 'error'); });
+            });
+        } else if (act === 'unbind') {
+          askConfirm(
+            '解除電子郵件綁定（安全重置）',
+            '確定要解除「' + m.name + '（' + m.member_id + '）」的電子郵件綁定嗎？\n・舊登入憑證將立即全部失效\n・原本已送出／收到的留言、草稿、圖片與個人頭像皆會完整保留\n・解除後可讓長老重新首次綁定，或由管理員手動指定新信箱',
+            '確認解除綁定',
+            true,
+            '長老忘記信箱或填錯申請重置'
+          ).then(function(r) {
+            if (r.confirmed) {
+              callServer('apiAdminUnbindEmail', state.token, id, r.reason)
+                .then(function(res) { showToast('已解除綁定並撤銷 ' + res.revoked_sessions + ' 筆舊憑證（所有留言皆保留）'); loadDashboard(); })
+                .catch(function(e) { showToast(e.message, 'error'); });
+            }
+          });
+        } else if (act === 'lock') {
+          const willLock = m.binding_status !== 'locked';
+          askConfirm(willLock ? '鎖定帳號' : '解鎖帳號', (willLock ? '鎖定「' + m.name + '」將立即使其無法登入並撤銷現有憑證。' : '確定解除「' + m.name + '」的鎖定狀態嗎？'), willLock ? '確認鎖定' : '確認解鎖', true)
+            .then(function(r) {
+              if (r.confirmed) callServer('apiAdminSetLockState', state.token, id, willLock, r.reason).then(function() { showToast(willLock ? '已鎖定帳號' : '已解除鎖定'); loadDashboard(); }).catch(function(e) { showToast(e.message, 'error'); });
+            });
+        } else if (act === 'logout') {
+          askConfirm('強制登出帳號', '確定要立即撤銷「' + m.name + '」在所有裝置的登入憑證嗎？', '確認強制登出', true, '安全檢查強制登出')
+            .then(function(r) {
+              if (r.confirmed) callServer('apiAdminForceLogout', state.token, id, r.reason).then(function(res) { showToast('已強制登出（撤銷 ' + res.revoked_sessions + ' 筆憑證）'); loadDashboard(); }).catch(function(e) { showToast(e.message, 'error'); });
+            });
+        } else if (act === 'reset_avatar') {
+          askConfirm('獨立操作：重置個人頭像', '僅移除「' + m.name + '」上傳的照片並恢復預設動物頭像，不影響信箱綁定與留言。確定嗎？', '確認重置頭像', true, '管理員協助重置頭像')
+            .then(function(r) {
+              if (r.confirmed) callServer('apiAdminResetAvatar', state.token, id, r.reason).then(function() { showToast('已重置頭像為預設動物插圖'); loadDashboard(); }).catch(function(e) { showToast(e.message, 'error'); });
+            });
+        }
+      });
+    });
+  }
+
+  function openBindEmailModal(m) {
+    const body = $('modal-admin-body');
+    body.innerHTML =
+      '<h3 style="margin-top:0; font-family:var(--font-display); color:var(--forest);">📧 ' + (m.email ? '修改' : '手動指定') + '電子郵件：' + WWArt.escapeHtml(m.name) + '（' + m.member_id + '）</h3>' +
+      '<p class="muted" style="font-size:0.88rem;">變更電子郵件不會遺失任何留言、草稿、照片或頭像；若修改原本的信箱，舊登入憑證將立即失效。</p>' +
+      '<form id="form-admin-bind" class="stack-md">' +
+        '<label class="field-label"><span>專屬電子郵件</span><input type="email" id="ab-email" class="input-text" value="' + WWArt.escapeHtml(m.email || '') + '" required></label>' +
+        '<label class="field-label"><span>操作原因（寫入 AdminLogs）</span><input type="text" id="ab-reason" class="input-text" value="' + (m.email ? '協助長老更換信箱' : '管理員預先配對信箱') + '"></label>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close-admin-modal>取消</button>' +
+          '<button type="submit" class="btn btn-primary">確認儲存配對</button>' +
+        '</div>' +
+      '</form>';
+    openAdminModal();
+    $('form-admin-bind').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      callServer('apiAdminBindEmail', state.token, m.member_id, $('ab-email').value.trim(), $('ab-reason').value.trim())
+        .then(function() { closeAdminModal(); showToast('已更新長老電子郵件配對！'); loadDashboard(); })
+        .catch(function(e) { showToast(e.message, 'error'); });
+    });
+  }
+
+  function openEditMemberModal(m) {
+    const isEdit = Boolean(m);
+    const animalOptions = WWArt.ANIMAL_NAMES.map(function(name) {
+      const sel = (m && m.default_avatar === name) ? ' selected' : '';
+      return '<option value="' + WWArt.escapeHtml(name) + '"' + sel + '>' + WWArt.escapeHtml(name) + '</option>';
+    }).join('');
+
+    $('modal-admin-body').innerHTML =
+      '<h3 style="margin-top:0; font-family:var(--font-display); color:var(--forest);">' + (isEdit ? '編輯成員資料：' + m.member_id : '新增成員') + '</h3>' +
+      '<form id="form-admin-member" class="stack-md">' +
+        '<label class="field-label"><span>長老名稱 *</span><input type="text" id="am-name" class="input-text" value="' + WWArt.escapeHtml(m ? m.name : '') + '" required></label>' +
+        '<label class="field-label"><span>預設動物角色插圖</span><select id="am-avatar" class="input-select">' + animalOptions + '</select></label>' +
+        '<label class="field-label"><span>顯示順序</span><input type="number" id="am-order" class="input-text" value="' + WWArt.escapeHtml(m ? m.display_order : (state.dashboard.members.length + 1)) + '"></label>' +
+        '<label class="toggle-row"><span>啟用帳號</span><input type="checkbox" id="am-active" ' + (!m || m.is_active ? 'checked' : '') + '></label>' +
+        '<div class="modal-actions">' +
+          '<button type="button" class="btn btn-ghost" data-close-admin-modal>取消</button>' +
+          '<button type="submit" class="btn btn-primary">儲存</button>' +
+        '</div>' +
+      '</form>';
+    openAdminModal();
+    $('form-admin-member').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      callServer('apiAdminUpsertMember', state.token, {
+        member_id: isEdit ? m.member_id : '',
+        name: $('am-name').value.trim(),
+        default_avatar: $('am-avatar').value,
+        display_order: $('am-order').value,
+        is_active: $('am-active').checked
+      }).then(function() { closeAdminModal(); showToast('成員資料已儲存！'); loadDashboard(); })
+        .catch(function(e) { showToast(e.message, 'error'); });
+    });
+  }
+
+  function openBulkImportModal() {
+    $('modal-admin-body').innerHTML =
+      '<h3 style="margin-top:0; font-family:var(--font-display); color:var(--forest);">📥 批次匯入成員／預先配對電子郵件</h3>' +
+      '<p class="muted" style="font-size:0.88rem;">每行欄位：<code>member_id(選填), 長老名稱, 預設頭像(選填), 電子郵件(選填), 排序(選填)</code>。若提供已存在的 <code>member_id</code>（例如 <code>M001</code>），可批次預先配對 14 位長老的電子郵件！</p>' +
+      '<textarea id="bulk-textarea" class="input-textarea" rows="8" placeholder="M001, 獨角獸, 獨角獸, unicorn@example.com, 1\nM002, 橘貓, 橘色貓咪, cat@example.com, 2"></textarea>' +
+      '<div class="modal-actions">' +
+        '<button type="button" class="btn btn-ghost" data-close-admin-modal>取消</button>' +
+        '<button type="button" class="btn btn-primary" id="btn-run-import">開始匯入</button>' +
+      '</div>';
+    openAdminModal();
+    $('btn-run-import').addEventListener('click', function() {
+      const lines = $('bulk-textarea').value.trim().split(/\r?\n/);
+      const rows = [];
+      lines.forEach(function(line, idx) {
+        const t = line.trim(); if (!t) return;
+        const c = (t.indexOf('\t') !== -1 ? t.split('\t') : t.split(',')).map(function(x) { return x.trim().replace(/^"|"$/g, ''); });
+        if (idx === 0 && (c[0] === 'member_id' || c[0] === '姓名' || c[1] === 'name')) return;
+        if (c[0] && /^M\d+$/i.test(c[0])) {
+          rows.push({ member_id: c[0].toUpperCase(), name: c[1] || '', default_avatar: c[2] || '', email: c[3] || '', display_order: c[4] || '' });
+        } else {
+          rows.push({ name: c[0], default_avatar: c[1] || c[0], email: c[2] || '', display_order: c[3] || '' });
+        }
+      });
+      if (!rows.length) { showToast('請輸入至少一筆有效資料。', 'error'); return; }
+      callServer('apiAdminBulkImportMembers', state.token, rows)
+        .then(function(res) { closeAdminModal(); showToast('匯入完成：新增 ' + res.created + ' 筆、更新 ' + res.updated + ' 筆！'); loadDashboard(); })
+        .catch(function(e) { showToast(e.message, 'error'); });
+    });
+  }
+
+  /* ============================================================================
+   * 分頁 C：留言管理（僅顯示配對狀態與圖片數量，絕不展示私人留言文字與照片）
+   * ============================================================================ */
+  function renderTabMessages() {
+    const d = state.dashboard;
+    const activeMembers = (d.members || []).filter(function(m) { return m.is_active; });
+    const pairMap = {};
+    (d.pair_status_list || []).forEach(function(p) {
+      pairMap[p.sender_id + '->' + p.recipient_id] = p;
+    });
+
+    const headerCells = activeMembers.map(function(m) {
+      return '<th class="matrix-cell" title="' + WWArt.escapeHtml(m.name) + '">' + WWArt.escapeHtml(m.name.slice(0, 2)) + '</th>';
+    }).join('');
+
+    const bodyRows = activeMembers.map(function(sender) {
+      const cells = activeMembers.map(function(rec) {
+        if (sender.member_id === rec.member_id) return '<td class="matrix-cell matrix-self">—</td>';
+        const p = pairMap[sender.member_id + '->' + rec.member_id];
+        if (!p) return '<td class="matrix-cell muted">·</td>';
+        const pic = p.attachment_count > 0 ? '📷' + p.attachment_count : '';
+        if (p.status === 'submitted') return '<td class="matrix-cell matrix-submitted" title="已送出 ' + pic + '">✓' + (pic ? '<small>' + p.attachment_count + '</small>' : '') + '</td>';
+        return '<td class="matrix-cell matrix-draft" title="草稿 ' + pic + '">✎</td>';
+      }).join('');
+      return '<tr><th>' + WWArt.escapeHtml(sender.name) + '</th>' + cells + '</tr>';
+    }).join('');
+
+    $('tab-messages').innerHTML =
+      '<div class="admin-panel-card">' +
+        '<h3>💌 寄件 × 收件配對完成狀態（僅限管理員檢視，不含私人內容）</h3>' +
+        '<p class="muted" style="font-size:0.88rem; margin-top:0;">橫列為「寄件長老」、直欄為「收件長老」。符號說明：<code>✓</code> 已送出（數字為照片數）、<code>✎</code> 草稿、<code>·</code> 未填寫。此表絕不開放給一般使用者。</p>' +
+        '<div class="table-wrap">' +
+          '<table class="data-table">' +
+            '<thead><tr><th>寄 ＼ 收</th>' + headerCells + '</tr></thead>' +
+            '<tbody>' + bodyRows + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ============================================================================
+   * 分頁 D：活動與安全設定（含雙登入模式安全說明、揭曉設定與帳密變更）
+   * ============================================================================ */
+  function renderTabSettings() {
+    const s = state.dashboard.settings;
+    $('tab-settings').innerHTML =
+      '<form id="form-admin-settings" class="stack-md">' +
+        '<div class="admin-panel-card">' +
+          '<h3>🏡 活動名稱與首頁引導文字</h3>' +
+          '<div class="form-grid" style="margin-bottom:0.85rem;">' +
+            '<label class="field-label"><span>網頁名稱</span><input type="text" id="s-title" class="input-text" value="' + WWArt.escapeHtml(s.app_title) + '"></label>' +
+            '<label class="field-label"><span>活動主題名稱</span><input type="text" id="s-theme" class="input-text" value="' + WWArt.escapeHtml(s.activity_theme) + '"></label>' +
+            '<label class="field-label"><span>活動年度</span><input type="text" id="s-year" class="input-text" value="' + WWArt.escapeHtml(s.event_year) + '"></label>' +
+          '</div>' +
+          '<label class="field-label"><span>首頁引導文字</span><textarea id="s-intro" class="input-textarea" rows="2">' + WWArt.escapeHtml(s.home_intro_text) + '</textarea></label>' +
+        '</div>' +
+
+        '<div class="admin-panel-card">' +
+          '<h3>🔐 帳號註冊與登入安全模式</h3>' +
+          '<div class="notice-banner notice-warm" style="font-size:0.86rem;">' +
+            '⚠️ <strong>安全模式說明</strong>：「簡易登入模式」讓長老輸入綁定電子郵件即可快速登入，適合信任度高的內部慶典，但電子郵件本身不具密碼等級防護；若需較高安全性（確認信箱控制權），請切換為「電子郵件驗證模式（寄送一次性 6 碼 OTP）」。' +
+          '</div>' +
+          '<div class="stack-sm">' +
+            '<label class="field-label"><span>登入驗證模式</span>' +
+              '<select id="s-login-mode" class="input-select">' +
+                '<option value="simple" ' + (s.login_mode === 'simple' ? 'selected' : '') + '>簡易登入模式（輸入綁定電子郵件比對登入）</option>' +
+                '<option value="otp" ' + (s.login_mode === 'otp' ? 'selected' : '') + '>電子郵件驗證模式（寄送 6 碼一次性驗證碼）</option>' +
+              '</select>' +
+            '</label>' +
+            '<label class="toggle-row"><span>開放首次自行綁定電子郵件（關閉時改由管理員預先配對）</span><input type="checkbox" id="s-self-bind" ' + (s.allow_self_binding ? 'checked' : '') + '></label>' +
+            '<label class="toggle-row"><span>首次註冊綁定須經管理員核准（降低冒用風險）</span><input type="checkbox" id="s-approval" ' + (s.require_admin_approval ? 'checked' : '') + '></label>' +
+            '<label class="toggle-row"><span>首次綁定時強制寄送電子郵件驗證碼</span><input type="checkbox" id="s-verify-bind" ' + (s.verify_email_on_bind ? 'checked' : '') + '></label>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="admin-panel-card">' +
+          '<h3>✍️ 留言填寫、修改與統一揭曉（Asia/Taipei）</h3>' +
+          '<div class="stack-sm" style="margin-bottom:0.85rem;">' +
+            '<label class="toggle-row"><span>開放留言填寫</span><input type="checkbox" id="s-write-open" ' + (s.is_writing_open ? 'checked' : '') + '></label>' +
+            '<label class="toggle-row"><span>開放修改已送出的留言</span><input type="checkbox" id="s-allow-edit" ' + (s.allow_edit ? 'checked' : '') + '></label>' +
+          '</div>' +
+          '<div class="form-grid" style="margin-bottom:0.85rem;">' +
+            '<label class="field-label"><span>填寫開始時間（選填）</span><input type="datetime-local" id="s-w-start" class="input-text" value="' + WWArt.escapeHtml(toLocalInput(s.writing_start_at)) + '"></label>' +
+            '<label class="field-label"><span>填寫截止時間（選填）</span><input type="datetime-local" id="s-w-end" class="input-text" value="' + WWArt.escapeHtml(toLocalInput(s.writing_end_at)) + '"></label>' +
+          '</div>' +
+          '<div class="form-grid" style="margin-bottom:0.85rem;">' +
+            '<label class="field-label"><span>閱讀揭曉模式</span>' +
+              '<select id="s-reveal-mode" class="input-select">' +
+                '<option value="unified" ' + (s.reveal_mode === 'unified' ? 'selected' : '') + '>統一揭曉（揭曉前隱藏所有內容與數量）</option>' +
+                '<option value="instant" ' + (s.reveal_mode === 'instant' ? 'selected' : '') + '>即時閱讀（送出後立即可讀）</option>' +
+              '</select>' +
+            '</label>' +
+            '<label class="field-label"><span>統一揭曉日期與時間</span><input type="datetime-local" id="s-reveal-dt" class="input-text" value="' + WWArt.escapeHtml(toLocalInput(s.reveal_datetime)) + '"></label>' +
+          '</div>' +
+          '<label class="toggle-row"><span>手動提前開放閱讀（統一揭曉模式下勾選即立即揭曉）</span><input type="checkbox" id="s-read-open" ' + (s.is_reading_open ? 'checked' : '') + '></label>' +
+        '</div>' +
+
+        '<div class="admin-panel-card">' +
+          '<h3>📷 留言圖片限制</h3>' +
+          '<div class="form-grid">' +
+            '<label class="field-label"><span>每則留言圖片張數上限（1~6 張）</span><input type="number" min="1" max="6" id="s-max-imgs" class="input-text" value="' + s.max_images_per_message + '"></label>' +
+            '<label class="field-label"><span>單張圖片容量上限（MB）</span><input type="number" min="1" max="15" step="0.5" id="s-max-mb" class="input-text" value="' + s.max_image_size_mb + '"></label>' +
+          '</div>' +
+        '</div>' +
+
+        '<div><button type="submit" class="btn btn-primary">💾 儲存所有活動設定</button></div>' +
+      '</form>' +
+
+      '<div class="admin-panel-card" style="margin-top:1.2rem;">' +
+        '<h3>🔑 變更管理員帳號與密碼</h3>' +
+        '<form id="form-admin-creds" class="form-grid">' +
+          '<label class="field-label"><span>目前管理員密碼</span><input type="password" id="c-cur" class="input-text" required></label>' +
+          '<label class="field-label"><span>管理員帳號</span><input type="text" id="c-acc" class="input-text" value="' + WWArt.escapeHtml(state.dashboard.admin_id || 'admin') + '" required></label>' +
+          '<label class="field-label"><span>新密碼（至少 8 碼）</span><input type="password" id="c-new" class="input-text" minlength="8" required></label>' +
+          '<div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-soft">更新管理員帳密</button></div>' +
+        '</form>' +
+      '</div>';
+
+    $('form-admin-settings').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      saveSettingsPatch({
+        app_title: $('s-title').value.trim(),
+        activity_theme: $('s-theme').value.trim(),
+        event_year: $('s-year').value.trim(),
+        home_intro_text: $('s-intro').value.trim(),
+        login_mode: $('s-login-mode').value,
+        allow_self_binding: String($('s-self-bind').checked),
+        require_admin_approval: String($('s-approval').checked),
+        verify_email_on_bind: String($('s-verify-bind').checked),
+        is_writing_open: String($('s-write-open').checked),
+        allow_edit: String($('s-allow-edit').checked),
+        writing_start_at: fromLocalInput($('s-w-start').value),
+        writing_end_at: fromLocalInput($('s-w-end').value),
+        reveal_mode: $('s-reveal-mode').value,
+        reveal_datetime: fromLocalInput($('s-reveal-dt').value),
+        is_reading_open: String($('s-read-open').checked),
+        max_images_per_message: $('s-max-imgs').value,
+        max_image_size_mb: $('s-max-mb').value
+      });
+    });
+
+    $('form-admin-creds').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      callServer('apiAdminChangeCredentials', state.token, $('c-cur').value, $('c-acc').value.trim(), $('c-new').value)
+        .then(function() { $('c-cur').value = ''; $('c-new').value = ''; showToast('管理員帳號與密碼已更新！'); loadDashboard(); })
+        .catch(function(e) { showToast(e.message, 'error'); });
+    });
+  }
+
+  /* ============================================================================
+   * 分頁 E：資料備份、孤兒圖片清理、操作紀錄（AdminLogs）與異常紀錄
+   * ============================================================================ */
+  function renderTabBackup() {
+    const d = state.dashboard;
+    const logsHtml = (d.admin_logs || []).map(function(l) {
+      return '<tr><td>' + WWArt.escapeHtml(formatDt(l.created_at)) + '</td><td>' + WWArt.escapeHtml(l.admin_id) + '</td><td><code>' + WWArt.escapeHtml(l.action_type) + '</code></td><td>' + WWArt.escapeHtml(l.target_member_id || '-') + '</td><td style="white-space:normal;">' + WWArt.escapeHtml(l.description) + '</td></tr>';
+    }).join('');
+    const errHtml = (d.error_logs || []).map(function(e) {
+      return '<tr><td>' + WWArt.escapeHtml(formatDt(e.created_at)) + '</td><td><code>' + WWArt.escapeHtml(e.scope) + '</code></td><td style="white-space:normal;">' + WWArt.escapeHtml(e.message) + '</td></tr>';
+    }).join('');
+
+    $('tab-backup').innerHTML =
+      '<div class="stat-grid">' +
+        '<div class="stat-card"><div class="stat-label">01_個人頭像</div><div class="stat-value">' + WWArt.escapeHtml(d.storage.avatars.totalMb) + ' MB</div><div class="stat-sub">' + d.storage.avatars.fileCount + ' 檔</div></div>' +
+        '<div class="stat-card"><div class="stat-label">02_暖語留言圖片</div><div class="stat-value">' + WWArt.escapeHtml(d.storage.message_images.totalMb) + ' MB</div><div class="stat-sub">' + d.storage.message_images.fileCount + ' 檔</div></div>' +
+        '<div class="stat-card"><div class="stat-label">03_資料備份</div><div class="stat-value">' + WWArt.escapeHtml(d.storage.backups.totalMb) + ' MB</div><div class="stat-sub">' + d.storage.backups.fileCount + ' 檔</div></div>' +
+        '<div class="stat-card"><div class="stat-label">04_冬日回憶冊</div><div class="stat-value">' + WWArt.escapeHtml(d.storage.memory_books.totalMb) + ' MB</div><div class="stat-sub">' + d.storage.memory_books.fileCount + ' 檔</div></div>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>💾 資料備份與完整活動封存</h3>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btn-drive-archive">☁️ 建立完整活動封存（存入 03_資料備份）</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-csv="members">⬇️ 匯出成員名單 CSV</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-csv="messages_meta">⬇️ 匯出留言狀態 CSV</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-csv="attachments">⬇️ 匯出圖片附件清冊 CSV</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" data-csv="admin_logs">⬇️ 匯出管理操作紀錄 CSV</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>🧹 儲存空間清理（二次確認保護）</h3>' +
+        '<p class="muted" style="font-size:0.88rem;">清除沒有對應有效留言或頭像的殘留孤兒圖片檔（移至 Drive 垃圾桶）。執行前建議先建立一次完整活動封存。</p>' +
+        '<button type="button" class="btn btn-danger btn-sm" id="btn-clean-orphans">🧹 掃描並清理孤兒圖片檔案</button>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>📋 最近管理員操作紀錄（AdminLogs）</h3>' +
+        '<div class="table-wrap" style="max-height:260px; overflow-y:auto;">' +
+          '<table class="data-table"><thead><tr><th>時間</th><th>管理員</th><th>動作</th><th>對象</th><th>說明</th></tr></thead>' +
+          '<tbody>' + (logsHtml || '<tr><td colspan="5" style="text-align:center;">尚無紀錄</td></tr>') + '</tbody></table>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="admin-panel-card">' +
+        '<h3>⚠️ 最近系統異常與失敗紀錄</h3>' +
+        '<div class="table-wrap" style="max-height:220px; overflow-y:auto;">' +
+          '<table class="data-table"><thead><tr><th>時間</th><th>模組</th><th>錯誤訊息</th></tr></thead>' +
+          '<tbody>' + (errHtml || '<tr><td colspan="3" style="text-align:center;">目前無系統異常紀錄 🎉</td></tr>') + '</tbody></table>' +
+        '</div>' +
+      '</div>';
+
+    $('btn-drive-archive').addEventListener('click', function() {
+      const b = $('btn-drive-archive');
+      b.disabled = true; b.textContent = '封存備份中…';
+      callServer('apiAdminCreateDriveArchive', state.token)
+        .then(function(res) { showToast('已完成封存：' + res.folderName + '（複製 ' + res.copiedImages + ' 張照片）'); loadDashboard(); })
+        .catch(function(e) { showToast(e.message, 'error'); })
+        .finally(function() { b.disabled = false; b.textContent = '☁️ 建立完整活動封存（存入 03_資料備份）'; });
+    });
+
+    $('tab-backup').querySelectorAll('[data-csv]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        callServer('apiAdminExportCsv', state.token, btn.getAttribute('data-csv'))
+          .then(function(res) { downloadFile(res.content, res.file_name, 'text/csv;charset=utf-8'); showToast('已下載 ' + res.file_name); })
+          .catch(function(e) { showToast(e.message, 'error'); });
+      });
+    });
+
+    $('btn-clean-orphans').addEventListener('click', function() {
+      askConfirm('第一次確認：清理孤兒圖片', '建議先點選上方「建立完整活動封存」再執行清理。確定要繼續掃描並移除未被引用的圖片檔案嗎？', '下一步確認', false)
+        .then(function(r1) {
+          if (!r1.confirmed) return;
+          return askConfirm('第二次確認：移至垃圾桶', '此操作會將所有無對應有效留言／頭像的圖片移至 Google Drive 垃圾桶，確定執行？', '確認清理', false);
+        })
+        .then(function(r2) {
+          if (!r2 || !r2.confirmed) return;
+          return callServer('apiAdminCleanupOrphans', state.token).then(function(res) {
+            showToast('清理完成：移至垃圾桶 ' + (res.trashedAvatars + res.trashedMessageImages) + ' 個檔案。');
+            loadDashboard();
+          });
+        })
+        .catch(function(e) { showToast(e.message, 'error'); });
+    });
+  }
+
+  function openAdminModal() {
+    $('modal-admin').classList.remove('hidden');
+    $('modal-admin').querySelectorAll('[data-close-admin-modal]').forEach(function(b) {
+      b.addEventListener('click', closeAdminModal);
+    });
+  }
+  function closeAdminModal() { $('modal-admin').classList.add('hidden'); }
+
+  function bindGlobal() {
+    $('admin-brand-icon').innerHTML = WWArt.BRAND_MINI_SVG;
+    $('admin-login-form').addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      const errEl = $('admin-login-error');
+      errEl.classList.add('hidden');
+      const btn = $('btn-admin-login-submit');
+      btn.disabled = true; btn.textContent = '驗證中…';
+
+      callServer('apiAdminLogin', $('admin-account-input').value.trim(), $('admin-password-input').value.trim())
+        .then(function(res) {
+          state.token = res.token;
+          safeStoreSet(STORAGE_KEY, res.token);
+          $('admin-password-input').value = '';
+          showToast('管理員登入成功！');
+          return loadDashboard();
+        })
+        .catch(function(e) { errEl.textContent = e.message; errEl.classList.remove('hidden'); })
+        .finally(function() { btn.disabled = false; btn.textContent = '驗證並進入後台'; });
+    });
+
+    $('btn-admin-logout').addEventListener('click', function() {
+      const tok = state.token;
+      clearAdminSession();
+      if (tok) callServer('apiLogout', tok).catch(function() {});
+      showLoginView();
+      showToast('已安全登出管理員後台', 'warm');
+    });
+
+    $('btn-admin-refresh').addEventListener('click', function() {
+      loadDashboard().then(function() { showToast('已刷新最新資料'); }).catch(function() {});
+    });
+
+    document.querySelectorAll('#admin-nav-tabs .mode-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() { switchTab(tab.getAttribute('data-tab')); });
+    });
+
+    document.querySelectorAll('[data-close-admin-modal]').forEach(function(b) {
+      b.addEventListener('click', closeAdminModal);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    bindGlobal();
+    const saved = safeStoreGet(STORAGE_KEY) || '';
+    if (saved) {
+      state.token = saved;
+      loadDashboard().catch(function() { clearAdminSession(); showLoginView(); });
+    } else {
+      showLoginView();
+    }
+  });
+})(window);
+</script>
+
+</body>
+</html>
