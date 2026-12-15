@@ -1617,11 +1617,14 @@
   const STORAGE = {
     MEMBER_TOKEN: 'ww2_member_token',
     REDUCED_MOTION: 'ww2_reduced_motion',
-    DRAFT_PREFIX: 'ww2_draft_backup:'
+    DRAFT_PREFIX: 'ww2_draft_backup:',
+    PUBLIC_CACHE: 'ww2_public_init_cache_v1'
   };
 
   const state = {
     publicInit: null,
+    initLoading: true,
+    initError: '',
     members: [],
     memberMap: {},
     writingPrompts: [],
@@ -2055,6 +2058,25 @@
    * ============================================================================ */
   function renderIdentityGrid() {
     const grid = $('identity-grid');
+    if (state.members.length === 0) {
+      if (state.initLoading) {
+        grid.innerHTML =
+          '<div class="empty-card" style="grid-column:1 / -1;">' +
+            '<p style="font-size:1.05rem; color:var(--forest); margin:0 0 0.4rem;">🌲 正在呼喚和平魔法森林的長老們…</p>' +
+            '<p class="muted" style="margin:0; font-size:0.9rem;">初次連線約需 1～2 秒，馬上就會出現全部長老頭像喔！</p>' +
+          '</div>';
+        return;
+      }
+      grid.innerHTML =
+        '<div class="empty-card" style="grid-column:1 / -1;">' +
+          '<p style="color:var(--brick); margin:0 0 0.6rem;">⚠️ 暫時無法載入長老名單：' + WWArt.escapeHtml(state.initError || '請檢查網路連線') + '</p>' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btn-retry-init">↻ 重新載入長老名單</button>' +
+        '</div>';
+      const retryBtn = $('btn-retry-init');
+      if (retryBtn) retryBtn.addEventListener('click', function() { loadPublicInit(false); });
+      return;
+    }
+
     grid.innerHTML = state.members.map(function(m) {
       return (
         '<button type="button" class="identity-card" data-elder-id="' + WWArt.escapeHtml(m.member_id) + '">' +
@@ -3566,30 +3588,41 @@
     updateNet();
   }
 
-  function bootstrap() {
-    initAmbient();
-    bindEvents();
+  function applyPublicInitData(data) {
+    state.publicInit = data;
+    state.members = data.members || [];
+    state.memberMap = {};
+    state.members.forEach(function(m) { state.memberMap[m.member_id] = m; });
+    state.writingPrompts = data.writing_prompts || [];
+    state.settings = Object.assign({}, data);
 
-    const savedToken = safeStoreGet(STORAGE.MEMBER_TOKEN) || '';
-    callServer('apiGetPublicInit')
+    $('landing-theme-pill').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
+    $('header-theme-sub').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
+    $('landing-year-label').textContent = '和平實驗國民小學 · ' + (data.event_year || '115冬');
+    if (data.home_intro_text) $('landing-intro-quote').textContent = '「' + data.home_intro_text + '」';
+    if (global.__GAS_API_URL__) {
+      $('link-admin-console').href = 'admin.html';
+      $('link-admin-console').removeAttribute('target');
+    } else if (data.admin_url) {
+      $('link-admin-console').href = data.admin_url;
+    }
+
+    if (state.currentView === 'identity') {
+      renderIdentityGrid();
+    }
+  }
+
+  function loadPublicInit(restoreSession) {
+    state.initLoading = true;
+    state.initError = '';
+    if (state.currentView === 'identity') renderIdentityGrid();
+
+    const savedToken = restoreSession ? (safeStoreGet(STORAGE.MEMBER_TOKEN) || '') : '';
+    return callServer('apiGetPublicInit')
       .then(function(data) {
-        state.publicInit = data;
-        state.members = data.members || [];
-        state.memberMap = {};
-        state.members.forEach(function(m) { state.memberMap[m.member_id] = m; });
-        state.writingPrompts = data.writing_prompts || [];
-        state.settings = Object.assign({}, data);
-
-        $('landing-theme-pill').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
-        $('header-theme-sub').textContent = data.activity_theme || '和平魔法森林 冬至慶典';
-        $('landing-year-label').textContent = '和平實驗國民小學 · ' + (data.event_year || '115冬');
-        if (data.home_intro_text) $('landing-intro-quote').textContent = '「' + data.home_intro_text + '」';
-        if (global.__GAS_API_URL__) {
-          $('link-admin-console').href = 'admin.html';
-          $('link-admin-console').removeAttribute('target');
-        } else if (data.admin_url) {
-          $('link-admin-console').href = data.admin_url;
-        }
+        state.initLoading = false;
+        applyPublicInitData(data);
+        try { safeStoreSet(STORAGE.PUBLIC_CACHE, JSON.stringify(data)); } catch (e) {}
 
         if (savedToken) {
           return callServer('apiValidateSession', savedToken)
@@ -3604,8 +3637,29 @@
         }
       })
       .catch(function(err) {
+        state.initLoading = false;
+        state.initError = (err && err.message) ? err.message : '無法連線至伺服器';
+        if (state.currentView === 'identity') renderIdentityGrid();
         showToast(err.message || '載入系統資料失敗，請重新整理。', 'error');
       });
+  }
+
+  function bootstrap() {
+    initAmbient();
+    bindEvents();
+
+    // 先讀取快取讓二次造訪 0 秒顯示長老頭像，同時背景向後端更新最新資料
+    try {
+      const cachedRaw = safeStoreGet(STORAGE.PUBLIC_CACHE);
+      if (cachedRaw) {
+        const cachedData = JSON.parse(cachedRaw);
+        if (cachedData && Array.isArray(cachedData.members) && cachedData.members.length > 0) {
+          applyPublicInitData(cachedData);
+        }
+      }
+    } catch (e) {}
+
+    loadPublicInit(true);
   }
 
   document.addEventListener('DOMContentLoaded', bootstrap);
