@@ -7,7 +7,7 @@
   <title>冬日拾暖｜想對你說的話</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet">
   <style>
   :root {
     --cream: #FAF5EB;
@@ -31,8 +31,8 @@
     --radius-sm: 12px;
     --radius-md: 18px;
     --radius-lg: 26px;
-    --font-display: 'LXGW WenKai TC', 'Klee One', 'PingFang TC', 'Noto Serif TC', serif;
-    --font-body: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    --font-body: 'Iansui', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -1493,7 +1493,7 @@
     const ch = escapeHtml(String((member && member.name) || '暖').slice(0, 2));
     return wrapPortrait('#E5EFE8', `
       <circle cx="50" cy="50" r="30" fill="#FFFDF8" stroke="#2C5243" stroke-width="2"/>
-      <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#2C5243" font-family="LXGW WenKai TC, Noto Sans TC, serif">${ch}</text>
+      <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700" fill="#2C5243" font-family="Iansui, PingFang TC, sans-serif">${ch}</text>
     `);
   }
 
@@ -3346,7 +3346,7 @@
     const W = 900;
     const text = item.message_text || '（附上了溫暖的冬日回憶照片）';
     const ctx = canvas.getContext('2d');
-    ctx.font = '28px "Noto Sans TC", "PingFang TC", sans-serif';
+    ctx.font = '28px "Iansui", "PingFang TC", sans-serif';
     const lines = wrapCjkLines(ctx, text, W - 180);
     const H = Math.max(660, 340 + lines.length * 46 + 135);
     canvas.width = W;
@@ -3362,31 +3362,31 @@
     ctx.strokeStyle = 'rgba(139, 90, 60, 0.35)'; ctx.lineWidth = 2; ctx.strokeRect(42, 42, W - 84, H - 84);
 
     ctx.fillStyle = '#2C5243';
-    ctx.font = 'bold 34px "LXGW WenKai TC", "Noto Sans TC", serif';
+    ctx.font = 'bold 34px "Iansui", "PingFang TC", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText((state.inboxData && state.inboxData.app_title) || '冬日拾暖｜想對你說的話', W / 2, 110);
 
     ctx.fillStyle = '#8B5A3C';
-    ctx.font = '20px "Noto Sans TC", sans-serif';
+    ctx.font = '20px "Iansui", "PingFang TC", sans-serif';
     ctx.fillText(((state.inboxData && state.inboxData.event_year) || '115冬') + ' · ' + ((state.inboxData && state.inboxData.activity_theme) || '和平魔法森林 冬至慶典'), W / 2, 148);
 
     const recName = state.currentMember ? state.currentMember.name : '';
     ctx.textAlign = 'left';
     ctx.fillStyle = '#C76152';
-    ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+    ctx.font = 'bold 26px "Iansui", "PingFang TC", sans-serif';
     ctx.fillText('給親愛的 ' + recName + ' 長老：', 90, 218);
 
     ctx.fillStyle = '#4A3123';
-    ctx.font = '28px "Noto Sans TC", "PingFang TC", sans-serif';
+    ctx.font = '28px "Iansui", "PingFang TC", sans-serif';
     let y = 276;
     lines.forEach(function(ln) { ctx.fillText(ln, 90, y); y += 46; });
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#2C5243';
-    ctx.font = 'bold 26px "Noto Sans TC", sans-serif';
+    ctx.font = 'bold 26px "Iansui", "PingFang TC", sans-serif';
     ctx.fillText('—— ' + item.sender.name + ' 留', W - 90, H - 110);
     ctx.fillStyle = '#7C6657';
-    ctx.font = '20px "Noto Sans TC", sans-serif';
+    ctx.font = '20px "Iansui", "PingFang TC", sans-serif';
     ctx.fillText(formatShortDate(item.submitted_at) + ' · 傳承暖意，讓愛延續', W - 90, H - 72);
 
     const a = document.createElement('a');
