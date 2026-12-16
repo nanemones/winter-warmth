@@ -368,6 +368,25 @@
   .input-textarea { resize: vertical; min-height: 122px; line-height: 1.75; }
   .input-otp { text-align: center; letter-spacing: 0.35em; font-size: 1.4rem; font-weight: 700; }
 
+  .password-wrap { position: relative; display: flex; align-items: center; }
+  .password-wrap .input-text { padding-right: 4.5rem; }
+  .password-toggle-btn {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--paper-soft);
+    color: var(--caramel);
+    border-radius: 10px;
+    padding: 0.32rem 0.62rem;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .password-toggle-btn:hover { background: var(--warm-yellow-soft); }
+
   .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip {
     background: var(--paper);

@@ -368,6 +368,25 @@
   .input-textarea { resize: vertical; min-height: 122px; line-height: 1.75; }
   .input-otp { text-align: center; letter-spacing: 0.35em; font-size: 1.4rem; font-weight: 700; }
 
+  .password-wrap { position: relative; display: flex; align-items: center; }
+  .password-wrap .input-text { padding-right: 4.5rem; }
+  .password-toggle-btn {
+    position: absolute;
+    right: 0.45rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--paper-soft);
+    color: var(--caramel);
+    border-radius: 10px;
+    padding: 0.32rem 0.62rem;
+    font-size: 0.82rem;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .password-toggle-btn:hover { background: var(--warm-yellow-soft); }
+
   .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip {
     background: var(--paper);
@@ -915,7 +934,10 @@
         </label>
         <label class="field-label">
           <span>管理員密碼</span>
-          <input type="password" id="admin-password-input" class="input-text" placeholder="請輸入管理員密碼" autocomplete="current-password" required>
+          <div class="password-wrap">
+            <input type="password" id="admin-password-input" class="input-text" placeholder="請輸入管理員密碼" autocomplete="current-password" required>
+            <button type="button" class="password-toggle-btn" id="btn-toggle-admin-pwd" aria-label="顯示或隱藏密碼">👁️ 顯示</button>
+          </div>
         </label>
         <p class="form-error hidden" id="admin-login-error"></p>
         <button type="submit" class="btn btn-primary btn-block" id="btn-admin-login-submit">驗證並進入後台</button>
@@ -2174,9 +2196,9 @@
       '<div class="admin-panel-card" style="margin-top:1.2rem;">' +
         '<h3>🔑 變更管理員帳號與密碼</h3>' +
         '<form id="form-admin-creds" class="form-grid">' +
-          '<label class="field-label"><span>目前管理員密碼</span><input type="password" id="c-cur" class="input-text" required></label>' +
+          '<label class="field-label"><span>目前管理員密碼</span><div class="password-wrap"><input type="password" id="c-cur" class="input-text" required><button type="button" class="password-toggle-btn" data-toggle-pwd="c-cur">👁️ 顯示</button></div></label>' +
           '<label class="field-label"><span>管理員帳號</span><input type="text" id="c-acc" class="input-text" value="' + WWArt.escapeHtml(state.dashboard.admin_id || 'admin') + '" required></label>' +
-          '<label class="field-label"><span>新密碼（至少 8 碼）</span><input type="password" id="c-new" class="input-text" minlength="8" required></label>' +
+          '<label class="field-label"><span>新密碼（至少 8 碼）</span><div class="password-wrap"><input type="password" id="c-new" class="input-text" minlength="8" required><button type="button" class="password-toggle-btn" data-toggle-pwd="c-new">👁️ 顯示</button></div></label>' +
           '<div style="display:flex; align-items:flex-end;"><button type="submit" class="btn btn-soft">更新管理員帳密</button></div>' +
         '</form>' +
       '</div>';
@@ -2201,6 +2223,16 @@
         is_reading_open: String($('s-read-open').checked),
         max_images_per_message: $('s-max-imgs').value,
         max_image_size_mb: $('s-max-mb').value
+      });
+    });
+
+    $('form-admin-creds').querySelectorAll('[data-toggle-pwd]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const inp = $(btn.getAttribute('data-toggle-pwd'));
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        btn.textContent = show ? '🙈 隱藏' : '👁️ 顯示';
       });
     });
 
@@ -2309,6 +2341,15 @@
 
   function bindGlobal() {
     $('admin-brand-icon').innerHTML = WWArt.BRAND_MINI_SVG;
+    const toggleLoginPwd = $('btn-toggle-admin-pwd');
+    if (toggleLoginPwd) {
+      toggleLoginPwd.addEventListener('click', function() {
+        const inp = $('admin-password-input');
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        toggleLoginPwd.textContent = show ? '🙈 隱藏' : '👁️ 顯示';
+      });
+    }
     $('admin-login-form').addEventListener('submit', function(ev) {
       ev.preventDefault();
       const errEl = $('admin-login-error');
