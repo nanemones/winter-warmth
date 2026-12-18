@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正在前往｜冬日拾暖</title>
+  <script>
+    (function() {
+      var p = (window.location.pathname || '').toLowerCase();
+      var q = (window.location.search || '').toLowerCase();
+      var base = '/winter-warmth/';
+      if (p.indexOf('admin') !== -1 || q.indexOf('page=admin') !== -1) {
+        window.location.replace(base + 'admin.html');
+      } else {
+        window.location.replace(base);
+      }
+    })();
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 3rem; background: #FAF5EB; color: #2C5243;">
+  <p>正在為你導向「冬日拾暖｜想對你說的話」…</p>
+  <p><a href="/winter-warmth/">點此進入長老前台</a> ｜ <a href="/winter-warmth/admin.html">點此進入管理員後台</a></p>
+</body>
+</html>
